@@ -2069,7 +2069,7 @@ def admin_dashboard():
         ("페이지뷰", hv_sum()),
         ("가입 폼이 보임", ev_sum(ev=("view_form",))),
         ("입력 시작", ev_sum(ev=("start",))),
-        ("무료 프로필 신청", fr_sum()),
+        ("제출 클릭", ev_sum(ev=("submit",))),
         ("유료 안내가 보임", ev_sum(ev=("res_up_view",))),
         ("연간·프리미엄 클릭", ev_sum(ev=("res_up_paid", "res_up_premium"))),
         ("결제 완료", ev_sum(ev=("order_paid",))),
@@ -2085,7 +2085,7 @@ def admin_dashboard():
     fun_rows = ""
     for _i, (_lbl, _n) in enumerate(fun_steps):
         _prev = fun_steps[_i - 1][1] if _i else None
-        _rate = "" if _prev is None else (f"{100 * _n / _prev:.0f}%" if _prev else "–")
+        _rate = "" if _prev is None else (f"{100 * _n / _prev:.0f}%" if _prev and _n <= _prev else "–")
         _lost = "" if _prev is None else max(_prev - _n, 0)
         _w = min(100, 100 * _n / _top)
         _hot = ' style="background:#fde8e2"' if _i == _worst_i else ""
@@ -2103,7 +2103,8 @@ th,td{{text-align:right;padding:6px 8px;border-bottom:1px solid #d9cfbd}} th:fir
 .k b{{font-size:24px;display:block}} small{{color:#7a6f60}} .w{{overflow-x:auto}}</style></head><body>
 <h1>Palja 통계 · 최근 {days}일 (UTC)</h1>
 <div class="k"><div><b>{tv}</b>페이지뷰</div><div><b>{ts}</b>무료 프로필</div><div><b>{to}</b>주문(전체, 기존 포함)</div><div><b>{_cv}</b>유형 카드 표시</div><div><b>{sh_rate}</b>카드 공유율</div></div>
-<h2>전환 깔때기 · 전체 사이트 합산 <small>(앞 단계 대비 %, 이탈 = 앞 단계에서 빠진 수, 표본 5 미만 단계는 병목 판정 제외)</small></h2><div class="w"><table>{th("단계","수","앞 단계 대비","이탈","")}{fun_rows}</table></div>
+<h2>전환 깔때기 · 전체 사이트 합산 <small>(앞 단계 대비 %, 이탈 = 앞 단계에서 빠진 수, 표본 5 미만 단계는 병목 판정 제외. 모두 같은 이벤트 기록 기준)</small></h2><div class="w"><table>{th("단계","수","앞 단계 대비","이탈","")}{fun_rows}</table></div>
+<p><small>참고: 무료 프로필 신청 {ts}건은 신청 DB 기준이라 위 이벤트 집계와 기간·기준이 달라 깔때기에 넣지 않았어요(이벤트 기록이 시작되기 전의 신청이 포함될 수 있음).</small></p>
 <h2>사이트별 합계</h2><div class="w"><table>{th("사이트","페이지뷰","무료 프로필","구매 관련 이벤트 횟수(중복 포함)","결제 완료")}{tot_rows}</table></div>
 <h2>일별 접속자(페이지뷰) · 사이트별</h2><div class="w"><table>{th("날짜","DE","EN","FR","ES","합계","무료","구매 관련 이벤트 횟수(중복 포함)","결제 완료(신규)","주문(기존 합계)")}{day_rows or '<tr><td colspan=10>–</td></tr>'}</table></div>
 <h2>접속 루트(src) × 사이트 (페이지뷰)</h2><div class="w"><table>{th("src","DE","EN","FR","ES","합계")}{src_rows or '<tr><td colspan=6>–</td></tr>'}</table></div>
