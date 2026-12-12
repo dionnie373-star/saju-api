@@ -2064,6 +2064,34 @@ def admin_dashboard():
         v = [ev_sum(day=d, ev=("card_view",)), ev_sum(day=d, ev=SH_ACT), ev_sum(day=d, ev=("card_page",)), hv_sum(day=d, src="share")]
         if any(v):
             sh_day_rows += td(d, *v)
+    # 0) 전환 깔때기(전체 사이트 합산): 앞 단계 대비 비율과 이탈, 가장 많이 빠지는 단계를 강조.
+    fun_steps = [
+        ("페이지뷰", hv_sum()),
+        ("가입 폼이 보임", ev_sum(ev=("view_form",))),
+        ("입력 시작", ev_sum(ev=("start",))),
+        ("무료 프로필 신청", fr_sum()),
+        ("유료 안내가 보임", ev_sum(ev=("res_up_view",))),
+        ("연간·프리미엄 클릭", ev_sum(ev=("res_up_paid", "res_up_premium"))),
+        ("결제 완료", ev_sum(ev=("order_paid",))),
+    ]
+    _worst, _worst_i = 101.0, -1
+    for _i in range(1, len(fun_steps)):
+        _prev = fun_steps[_i - 1][1]
+        if _prev >= 5:  # 표본이 너무 작은 단계는 병목 판정에서 제외
+            _r = 100.0 * fun_steps[_i][1] / _prev
+            if _r < _worst:
+                _worst, _worst_i = _r, _i
+    _top = max(fun_steps[0][1], 1)
+    fun_rows = ""
+    for _i, (_lbl, _n) in enumerate(fun_steps):
+        _prev = fun_steps[_i - 1][1] if _i else None
+        _rate = "" if _prev is None else (f"{100 * _n / _prev:.0f}%" if _prev else "–")
+        _lost = "" if _prev is None else max(_prev - _n, 0)
+        _w = min(100, 100 * _n / _top)
+        _hot = ' style="background:#fde8e2"' if _i == _worst_i else ""
+        _tag = " ← 병목" if _i == _worst_i else ""
+        fun_rows += (f"<tr{_hot}><td>{e(_lbl)}{e(_tag)}</td><td>{_n}</td><td>{e(_rate)}</td><td>{e(_lost)}</td>"
+                     f'<td style="width:38%"><div style="background:#c1442e;height:12px;width:{_w:.1f}%;min-width:2px;border-radius:6px"></div></td></tr>')
     ts = fr_sum(); tv = hv_sum(); to = ev_sum(ev=("order_paid",)) + sum(legacy_orders.values())
     page = f"""<!doctype html><html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
@@ -2075,6 +2103,7 @@ th,td{{text-align:right;padding:6px 8px;border-bottom:1px solid #d9cfbd}} th:fir
 .k b{{font-size:24px;display:block}} small{{color:#7a6f60}} .w{{overflow-x:auto}}</style></head><body>
 <h1>Palja 통계 · 최근 {days}일 (UTC)</h1>
 <div class="k"><div><b>{tv}</b>페이지뷰</div><div><b>{ts}</b>무료 프로필</div><div><b>{to}</b>주문(전체, 기존 포함)</div><div><b>{_cv}</b>유형 카드 표시</div><div><b>{sh_rate}</b>카드 공유율</div></div>
+<h2>전환 깔때기 · 전체 사이트 합산 <small>(앞 단계 대비 %, 이탈 = 앞 단계에서 빠진 수, 표본 5 미만 단계는 병목 판정 제외)</small></h2><div class="w"><table>{th("단계","수","앞 단계 대비","이탈","")}{fun_rows}</table></div>
 <h2>사이트별 합계</h2><div class="w"><table>{th("사이트","페이지뷰","무료 프로필","구매 관련 이벤트 횟수(중복 포함)","결제 완료")}{tot_rows}</table></div>
 <h2>일별 접속자(페이지뷰) · 사이트별</h2><div class="w"><table>{th("날짜","DE","EN","FR","ES","합계","무료","구매 관련 이벤트 횟수(중복 포함)","결제 완료(신규)","주문(기존 합계)")}{day_rows or '<tr><td colspan=10>–</td></tr>'}</table></div>
 <h2>접속 루트(src) × 사이트 (페이지뷰)</h2><div class="w"><table>{th("src","DE","EN","FR","ES","합계")}{src_rows or '<tr><td colspan=6>–</td></tr>'}</table></div>
