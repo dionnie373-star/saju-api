@@ -23,6 +23,7 @@ button:disabled { opacity:.6; cursor:default; }
 .msg { margin-top:16px; font-size:14px; }
 .hp { position:absolute; left:-9999px; }
 </style>
+<link rel="stylesheet" href="/assets/theme/ink.css?v=5"><script>document.documentElement.classList.add('ink')</script>
 </head>
 <body>
 <div class="wrap">
@@ -53,5 +54,6 @@ document.getElementById('f').addEventListener('submit', async function(ev) {
   } catch (e) { r.textContent = 'No se pudo enviar el mensaje. Escríbenos directamente por correo electrónico.'; b.disabled = false; }
 });
 </script>
+<script src="/assets/theme/ink.js?v=5" defer></script>
 </body>
 </html>

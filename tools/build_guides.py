@@ -56,6 +56,7 @@ def page(lang, mod, mods, key):
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
 <script type="application/ld+json">{ld}</script>
 {CSS}
+<link rel="stylesheet" href="/assets/theme/ink.css?v=5"><script>document.documentElement.classList.add('ink')</script>
 </head>
 <body>
 <div class="wrap">
@@ -76,6 +77,7 @@ def page(lang, mod, mods, key):
 <script>
 try {{ var s = "seo-{lang}-{SRC[key][4:]}"; var q = (new URLSearchParams(location.search).get('src') || '').toLowerCase(); if (q) s = q; if (localStorage.getItem('palja_nohit') !== '1' && navigator.sendBeacon) navigator.sendBeacon('/api/hit', new Blob([JSON.stringify({{src: s, path: location.pathname}})], {{type: 'application/json'}})); }} catch (e) {{}}
 </script>
+<script src="/assets/theme/ink.js?v=5" defer></script>
 </body>
 </html>
 '''
@@ -97,12 +99,12 @@ def index(lang, mod, mods):
   .wrap {{ max-width:720px; margin:0 auto; padding:48px 6vw 80px; }}
   li {{ margin:12px 0; }} .d {{ color:#6B625A; font-size:15px; display:block; }}
   .back {{ display:inline-block; margin-bottom:28px; font-size:14px; text-decoration:none; color:#6B625A; }}
-</style></head><body><div class="wrap">
+</style><link rel="stylesheet" href="/assets/theme/ink.css?v=5"><script>document.documentElement.classList.add('ink')</script></head><body><div class="wrap">
 <a class="back" href="{cfg["home"]}">{U["back"]}</a>
 <h1>{U["index_h1"]}</h1>
 <p>{U["index_intro"]}</p>
 <ul>{items}</ul>
-</div></body></html>
+</div><script src="/assets/theme/ink.js?v=5" defer></script></body></html>
 '''
 def main():
     mods = {l: importlib.import_module(f"guides_{l}") for l in LANGS}

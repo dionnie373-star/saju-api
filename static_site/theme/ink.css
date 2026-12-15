@@ -1,32 +1,60 @@
-/* Palja "먹(ink)" 테마 — 2026-12-16. 4개 언어 사이트 공통.
-   색: 먹 #22201E · 한지 크림 #F2E8D3 · 종이 #FBF6EA · 테라코타 #C1442E. 배경은 한지 베이지 하나, 강조는 테라코타 하나. 오행색은 데이터(오행·사주 글자)에만 쓴다.
-   기존 페이지가 인라인 스타일이 많아 !important로 덮는다. html.ink 를 지우면 원래 디자인으로 돌아간다. */
-html.ink{--ink:#22201E;--ink2:#2E2A27;--line:#4A433D;--cream:#F2E8D3;--paper:#FBF6EA;--terra:#C1442E;--soft:#D9CEB9}
+/* Palja 테마 v5 "모던 서울 블랙" — 2026-12-16. 4개 언어 + 가이드 + 기타 페이지 공통.
+   원칙: 배경은 처음부터 끝까지 검정 하나. 글자는 Pretendard(자체 호스팅, OFL). 강조색은 테라코타 하나.
+   오행색은 결과 데이터에만. 기존 페이지의 밝은 색(인라인 스타일 포함)은 ink.js가 검정 톤으로 바꾼다.
+   되돌리기: 각 페이지 <head>의 classList.add('ink') 한 줄을 지우면 원래 디자인. */
+@font-face{font-family:'Pretendard';font-weight:400;font-display:swap;src:url(/assets/theme/fonts/Pretendard-Regular.subset.woff2) format('woff2')}
+@font-face{font-family:'Pretendard';font-weight:600;font-display:swap;src:url(/assets/theme/fonts/Pretendard-SemiBold.subset.woff2) format('woff2')}
+@font-face{font-family:'Pretendard';font-weight:700;font-display:swap;src:url(/assets/theme/fonts/Pretendard-Bold.subset.woff2) format('woff2')}
+@font-face{font-family:'Pretendard';font-weight:800;font-display:swap;src:url(/assets/theme/fonts/Pretendard-ExtraBold.subset.woff2) format('woff2')}
 
-/* 첫 화면 먹색 면, 상품 영역 먹색 면은 2026-12-16 제거: 검정/베이지 배경이 번갈아 나오지 않도록 배경은 기존 한지 베이지 하나로 통일. 먹색은 카드에만. */
+html.ink{--bg:#0D0D0D;--s1:#161616;--s2:#1F1F1F;--line:#2B2B2B;--tx:#EDEAE4;--mu:#A39E96;--terra:#D24B32;color-scheme:dark;background:#0D0D0D}
+html.ink body{background:var(--bg)!important;color:var(--tx)!important;font-family:'Pretendard','Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif!important;-webkit-font-smoothing:antialiased}
+/* ink.js가 색을 바꾸기 전 밝은 화면이 번쩍이지 않게: 최대 1.2초 뒤에는 무조건 보인다. */
+html.ink body{opacity:0;animation:inkShow .2s 1.2s forwards}
+html.ink.ink-ready body{opacity:1;animation:none}
+@keyframes inkShow{to{opacity:1}}
 
-/* ── 무료 결과: 내 여덟 글자 ── */
+html.ink button,html.ink input,html.ink select,html.ink textarea,html.ink li,html.ink p,html.ink span,html.ink td,html.ink th,html.ink a,html.ink summary,html.ink label,html.ink div{font-family:'Pretendard','Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif!important}
+html.ink h1,html.ink h2,html.ink h3,html.ink h4,html.ink .display{font-family:'Pretendard','Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif!important;font-weight:800!important;letter-spacing:-.025em!important}
+html.ink h1{line-height:1.04!important}
+html.ink .hero-left h1{font-size:clamp(40px,6.2vw,74px)!important;color:#fff!important}
+html.ink h2{line-height:1.12!important}
+
+/* 첫 화면 */
+html.ink .hero-pad{background:var(--bg)!important;border-bottom:1px solid var(--line)!important}
+html.ink svg path[fill="#211D1A"]{fill:var(--tx)}
+.seoul-mark{display:none}
+html.ink .seoul-mark{display:flex;align-items:flex-end;gap:14px;margin-bottom:-6px}
+html.ink .seoul-mark b{font-family:'Pretendard',sans-serif!important;font-weight:800;font-size:clamp(84px,13vw,168px);line-height:.86;letter-spacing:-.06em;color:var(--terra)}
+html.ink .seoul-mark span{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--mu);padding-bottom:10px;line-height:1.6}
+
+/* 입력칸 */
+html.ink input,html.ink select,html.ink textarea{background:var(--s2)!important;color:var(--tx)!important;border:1px solid #3A3A3A!important}
+html.ink input::placeholder{color:#77726B!important}
+html.ink input::-webkit-calendar-picker-indicator{filter:invert(.85)}
+html.ink .lang-sw summary{background:var(--s1);color:var(--tx);border-color:#3A3A3A}
+html.ink .lang-sw ul{background:var(--s1);border-color:var(--line)}
+html.ink .lang-sw li a{color:var(--tx)}
+html.ink .lang-sw li a:hover,html.ink .lang-sw li a[aria-current]{background:var(--s2)}
+html.ink hr{border-color:var(--line)!important}
+
+/* 무료 결과: 내 여덟 글자 (한글 크게, 한자 작게) */
 .ink-big{display:none}
-html.ink .ink-big{display:block;background:var(--paper);border:1px solid #E6DFD2;border-radius:16px;padding:22px 16px 18px;color:var(--ink)}
-html.ink .ink-big h3{margin:0 0 16px;text-align:center;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:#8A8074}
+html.ink .ink-big{display:block;background:var(--s1);border:1px solid var(--line);border-radius:4px;padding:22px 16px 18px;color:var(--tx)}
+html.ink .ink-big h3{margin:0 0 16px;text-align:center;font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:600!important;color:var(--mu)}
 html.ink .ink-cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-html.ink .ink-col{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 4px 10px;border-radius:12px;border:1px solid #E6DFD2;background:#FFFDF9}
-html.ink .ink-col.me{border:2px solid var(--terra);background:#FFF6F1}
-html.ink .ink-col i{font-style:normal;font-family:'Noto Sans CJK KR','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif;font-weight:700;font-size:clamp(34px,9vw,52px);line-height:1.1}
-html.ink .ink-col u{text-decoration:none;font-size:13px;letter-spacing:.12em;color:#8A8074;font-family:'Noto Sans CJK KR','Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif}
-html.ink .ink-col small{font-size:11.5px;color:#8A8074;letter-spacing:.04em;text-align:center}
-html.ink .ink-col em{font-style:normal;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--terra);font-weight:700;min-height:13px}
-html.ink .ink-col.none i{color:#C9BFAE}
+html.ink .ink-col{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 4px 10px;border-radius:4px;border:1px solid var(--line)}
+html.ink .ink-col.me{border:2px solid var(--terra)}
+html.ink .ink-col i{font-style:normal;font-family:'Pretendard','Apple SD Gothic Neo','Malgun Gothic',sans-serif!important;font-weight:800;font-size:clamp(34px,9vw,54px);line-height:1.08}
+html.ink .ink-col u{text-decoration:none;font-size:13px;letter-spacing:.12em;color:var(--mu)}
+html.ink .ink-col small{font-size:11.5px;color:var(--mu);letter-spacing:.04em;text-align:center}
+html.ink .ink-col em{font-style:normal;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--terra);font-weight:700;min-height:13px}
+html.ink .ink-col.none i{color:#444}
 
-/* ── 상품 화면: 배경은 그대로, 연간 리포트 카드만 테라코타 ── */
-html.ink #pricing [style*="background: #FAF7F1"]{background:var(--paper)!important;border-color:transparent!important}
-html.ink #pricing [style*="background: #211D1A"]{background:var(--terra)!important;box-shadow:0 14px 34px rgba(193,68,46,.25)}
-html.ink #pricing [style*="background: #211D1A"] li,html.ink #pricing [style*="background: #211D1A"] ul{color:#FCEDE6!important}
-html.ink #pricing [style*="background: #211D1A"]>:last-child,html.ink #pricing [style*="background: #211D1A"]>:last-child *{color:#F8DCD3!important}
-html.ink #buyPaidBtn{background:var(--ink)!important;color:#fff!important}
-html.ink #pricing [style*="border: 2px solid #C1442E"]{background:var(--paper)!important;border-color:var(--paper)!important}
-
-/* 결과 화면 안 연간 리포트 카드도 상품 화면과 같은 테라코타 (검은 면 없음) */
-html.ink #resUpsell [style*="background:#211D1A"]{background:var(--terra)!important;box-shadow:0 14px 34px rgba(193,68,46,.25)}
-html.ink #resUpsell [style*="background:#211D1A"] li,html.ink #resUpsell [style*="background:#211D1A"] ul{color:#FCEDE6!important}
-html.ink #resBuyPaid{background:var(--ink)!important;color:#fff!important}
+/* 연간 리포트 카드: 테라코타 한 곳만, 버튼은 흰색 */
+html.ink #pricing [style*="background: #211D1A"],html.ink #resUpsell [style*="background:#211D1A"]{background:var(--terra)!important}
+html.ink #buyPaidBtn,html.ink #resBuyPaid{background:#fff!important;color:#111!important}
+/* 상태에 따라 색이 바뀌는 요소(JS 칠하기 이후 다시 밝아지는 것) */
+html.ink summary,html.ink summary:hover,html.ink details[open]>summary{background:var(--s2)!important;color:var(--tx)!important;border-color:var(--line)!important}
+html.ink #resCompatCard,html.ink #resCompatCard:hover{background:var(--s1)!important;color:var(--tx)!important}
+html.ink #resCompatCard.slim .cc-btn{background:transparent!important;color:#E2684F!important;border-color:#E2684F!important}
