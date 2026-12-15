@@ -1,36 +1,19 @@
 /* Palja "먹(ink)" 테마 — 2026-12-16. 4개 언어 공통.
-   1) 첫 화면 제목 위에 "四柱八字" 표지  2) 무료 결과 맨 위에 방문자의 사주 여덟 글자를 크게.
+   무료 결과 맨 위에 방문자의 사주 여덟 글자를 크게(한글 크게, 한자 작게). 첫 화면 한자 표지는 2026-12-16 제거.
    여덟 글자는 기존 #resPillars 카드에서 읽는다(페이지별 render 코드는 건드리지 않음). */
 (function () {
   var root = document.documentElement;
   if (!root.classList.contains('ink')) { return; }
   var lang = (root.getAttribute('lang') || 'de').slice(0, 2);
   var T = {
-    de: { mark: 'Saju · vier Säulen, acht Zeichen', big: 'Deine acht Zeichen', me: 'Du' },
-    fr: { mark: 'Saju · quatre piliers, huit caractères', big: 'Tes huit caractères', me: 'Toi' },
-    es: { mark: 'Saju · cuatro pilares, ocho caracteres', big: 'Tus ocho caracteres', me: 'Tú' },
-    en: { mark: 'Saju · four pillars, eight characters', big: 'Your eight characters', me: 'You' }
+    de: { big: 'Deine acht Zeichen', me: 'Du' },
+    fr: { big: 'Tes huit caractères', me: 'Toi' },
+    es: { big: 'Tus ocho caracteres', me: 'Tú' },
+    en: { big: 'Your eight characters', me: 'You' }
   }[lang] || null;
   if (!T) { return; }
-  /* 오행색: 먹색 바탕에서 읽히도록 조금 밝힌 저채도 색. 기존 페이지 색(#3F7A63 등)을 키로 찾는다. */
-  var ON_DARK = {
-    'rgb(63, 122, 99)': '#7DB59A',   /* 목 wood */
-    'rgb(193, 68, 46)': '#E2684F',   /* 화 fire */
-    'rgb(169, 126, 42)': '#D6AA4E',  /* 토 earth */
-    'rgb(117, 132, 146)': '#E6E1D6', /* 금 metal (백) */
-    'rgb(38, 54, 79)': '#8FA7CC'     /* 수 water */
-  };
-
-  function mark() {
-    var h1 = document.querySelector('.hero-left h1');
-    if (!h1 || document.querySelector('.ink-mark')) { return; }
-    var m = document.createElement('div'); m.className = 'ink-mark'; m.setAttribute('aria-hidden', 'true');
-    var b = document.createElement('b'); b.textContent = '四柱八字';
-    var s = document.createElement('span'); s.textContent = T.mark;
-    m.appendChild(b); m.appendChild(s);
-    h1.parentNode.insertBefore(m, h1);
-  }
-
+  var KO = { '甲':'갑','乙':'을','丙':'병','丁':'정','戊':'무','己':'기','庚':'경','辛':'신','壬':'임','癸':'계','子':'자','丑':'축','寅':'인','卯':'묘','辰':'진','巳':'사','午':'오','未':'미','申':'신','酉':'유','戌':'술','亥':'해' };
+  /* 오행색은 기존 결과 카드의 점 색(#3F7A63 등)을 그대로 쓴다. */
   function big() {
     var P = document.getElementById('resPillars');
     if (!P || !P.children.length) { return; }
@@ -51,17 +34,18 @@
       var em = document.createElement('em'); em.textContent = i === 2 ? T.me : ''; c.appendChild(em);
       [0, 1].forEach(function (j) {
         var ch = document.createElement('i');
-        ch.textContent = hanja.length === 2 ? hanja.charAt(j) : '–';
-        if (dots[j]) { var col = ON_DARK[getComputedStyle(dots[j]).backgroundColor]; if (col) { ch.style.color = col; } }
+        var hz = hanja.length === 2 ? hanja.charAt(j) : '';
+        ch.textContent = hz ? (KO[hz] || hz) : '–';
+        if (dots[j]) { ch.style.color = getComputedStyle(dots[j]).backgroundColor; }
         c.appendChild(ch);
       });
+      if (hanja.length === 2) { var hz2 = document.createElement('u'); hz2.textContent = hanja; c.appendChild(hz2); }
       var lb = document.createElement('small'); lb.textContent = label; c.appendChild(lb);
       cols.appendChild(c);
     });
   }
 
   function start() {
-    mark();
     var P = document.getElementById('resPillars');
     if (P && 'MutationObserver' in window) { new MutationObserver(big).observe(P, { childList: true }); }
     big();
