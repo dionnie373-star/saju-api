@@ -1876,7 +1876,9 @@ _EV_ALLOWED = {"view_form", "taste", "start", "val_err", "submit", "ok", "err", 
                "yr_show", "yr_form", "yr_compat",
                # 히어로 v2 (2026-11-21 KST 배포): 새 버전 로드 표식, 연도 입력 시작, 핵심 이벤트의 모바일분(_m)
                "hero_v2", "yr_start",
-               "hero_v2_m", "view_form_m", "start_m", "taste_m", "submit_m", "res_ok_m", "yr_start_m", "yr_show_m"}
+               "hero_v2_m", "view_form_m", "start_m", "taste_m", "submit_m", "res_ok_m", "yr_start_m", "yr_show_m",
+               # 디자인 초안 (2026-12-16): 결과 화면의 개인화된 2027 맛보기 카드 노출
+               "yr27_view"}
 
 
 @app.route("/api/ev", methods=["POST"])

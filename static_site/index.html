@@ -60,6 +60,36 @@
 }
 @media (min-width:641px){.hp-short{display:none}}
 </style>
+<style id="draft-v1">
+/* Entwurf 2026-12-16: Vertrauen, ein klarer nächster Schritt nach dem Ergebnis, Mobile-Header. */
+@media (max-width:420px){
+  .nav-paar>span:last-child{padding:6px 9px!important;letter-spacing:.03em!important;font-size:11px!important}
+  .brand-word{font-size:19px!important;letter-spacing:.05em!important}
+  .seal{width:26px;height:26px}
+}
+.trust-row{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center;font-size:13px;color:#5E564E}
+.trust-row span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.trust-row b{color:#211D1A;font-weight:600}
+#yr27{background:#FFFDF9;border:1px solid #E6DFD2;border-left:4px solid #C1442E;border-radius:12px;padding:22px 22px 20px;display:flex;flex-direction:column;gap:10px}
+#yr27 .fade{position:relative;max-height:4.9em;overflow:hidden}
+#yr27 .fade:after{content:"";position:absolute;left:0;right:0;bottom:0;height:3.2em;background:linear-gradient(rgba(255,253,249,0),#FFFDF9)}
+#resUpsell .lk-alt{display:none!important}
+.alt-links{display:flex;flex-direction:column;gap:10px;align-items:center;font-size:14px}
+.alt-links button{background:none;border:none;padding:4px;color:#4A4239;font:inherit;text-decoration:underline;cursor:pointer}
+.alt-links button:hover{color:#C1442E}
+#resCompatCard.slim{flex-direction:row!important;justify-content:space-between;text-align:left!important;padding:16px 18px!important;border-width:1px!important;gap:14px!important}
+#resCompatCard.slim .cc-long{display:none}
+#resCompatCard.slim .cc-title{font-size:17px!important}
+#resCompatCard.slim .cc-btn{margin-top:0!important;padding:10px 14px!important;font-size:14px!important;white-space:nowrap;background:#FFFDF9!important;color:#C1442E!important;border:1.5px solid #C1442E}
+@media (max-width:480px){#resCompatCard.slim{flex-direction:column!important;align-items:flex-start!important}}
+html.src-compat #resCompatCard.slim{flex-direction:column!important;text-align:center!important;border-width:2px!important}
+html.src-compat #resCompatCard.slim .cc-long{display:inline}
+html.src-compat #resCompatCard.slim .cc-btn{background:#C1442E!important;color:#fff!important}
+.about{display:flex;gap:28px;align-items:flex-start;flex-wrap:wrap}
+.about .seal-big{flex:0 0 72px;height:72px;border-radius:8px;background:#C1442E;color:#fff;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:600;font-family:'Noto Sans CJK KR','Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.05;text-align:center}
+@media (max-width:640px){.about{gap:16px}.about .seal-big{flex-basis:56px;height:56px;font-size:20px}}
+.draft-note{background:#FFF4CC;border:1px dashed #C9A227;color:#6B5200;font-size:12px;padding:2px 6px;border-radius:4px}
+</style>
 </head>
 <body>
 
@@ -72,7 +102,7 @@
     <div style="width: 100%; box-sizing: border-box; padding: 28px 6vw; display: flex; justify-content: space-between; align-items: center; gap: 16px;">
       <div style="display: flex; align-items: center; gap: 12px;">
         <svg class="seal" width="30" height="30" viewBox="0 0 32 32" role="img" aria-label="팔자" style="flex-shrink:0;"><rect width="32" height="32" rx="3" fill="#C1442E"/><path transform="translate(9.25 2.2) scale(0.0135)" fill="#FFFFFF" d="M449 139 482 123Q504 124 532 128Q560 132 574 137Q586 142 586 153Q586 169 578.5 181.5Q571 194 564 198Q555 197 537.5 196.5Q520 196 502 195.5Q484 195 472 195Q462 195 435.5 195.5Q409 196 374.5 197Q340 198 306 199Q272 200 246 201Q220 202 210 203Q195 204 172 208Q149 212 135 217Q113 207 90.5 192Q68 177 51 162Q46 155 49 151L56 138Q79 142 106.5 144Q134 146 152 146Q163 146 193 146Q223 146 261.5 145Q300 144 338.5 143Q377 142 407 141Q437 140 449 139ZM926 378 763 382V391Q763 419 759 451.5Q755 484 748 512.5Q741 541 732 560H675Q673 547 671 525Q669 503 668 480Q626 491 567.5 502Q509 513 444.5 523Q380 533 320 540.5Q260 548 216 551Q199 552 173 558Q147 564 132 569Q106 557 78.5 539Q51 521 31 503Q25 498 28 491L35 476Q61 481 91.5 483Q122 485 148 485L193 483L177 327Q164 302 128 286L138 261Q141 255 151 255Q175 257 205.5 264Q236 271 253 279Q264 284 264 297V338L272 479Q306 476 342 473Q378 470 414 466L412 293Q406 283 392 274Q378 265 362 260L370 233Q372 228 383 228Q406 228 439 231.5Q472 235 490 240Q502 244 502 258L499 302L494 457Q544 451 588.5 444Q633 437 666 430V417V116Q654 99 632.5 85Q611 71 585 61L595 30Q598 24 609 24Q630 25 657.5 29.5Q685 34 711 40.5Q737 47 753 54Q766 60 766 78L763 134V322L824 319L856 299Q878 298 905 299.5Q932 301 945 304Q962 309 964 324Q965 340 961 352.5Q957 365 952 370Q942 378 926 378ZM749 803 379 807V839V886Q379 905 397 905Q423 905 463 905Q503 905 547 905Q591 905 628.5 904Q666 903 688 902L719 887Q741 886 769 889Q797 892 812 895Q827 898 827 912Q827 928 823.5 939.5Q820 951 815 955Q809 961 799 961L362 963Q316 963 298 946Q280 929 280 892V807Q270 797 255 789.5Q240 782 223 777L227 755Q229 749 238 749Q255 749 282.5 749.5Q310 750 337.5 751Q365 752 380 754Q404 754 441 753.5Q478 753 517 752.5Q556 752 588 751.5Q620 751 633 750L651 746Q652 735 652.5 718Q653 701 653.5 684Q654 667 653 658Q630 658 592 658.5Q554 659 513.5 659.5Q473 660 440.5 660.5Q408 661 394 662Q378 663 353 667Q328 671 308 677Q284 666 261.5 651.5Q239 637 222 622Q216 617 219 611L226 598Q248 602 276.5 604.5Q305 607 324 607Q339 607 373 607Q407 607 450 606.5Q493 606 536 605Q579 604 614 603.5Q649 603 665 602L700 587Q708 582 718 587Q727 591 743 597.5Q759 604 767 609Q773 615 769 625L755 655Q754 675 747.5 703Q741 731 735 748L753 756Q760 760 760 767Q760 792 749 803Z"/><path transform="translate(9.25 16.3) scale(0.0135)" fill="#FFFFFF" d="M50 753 34 739Q28 733 34 726Q120 659 190.5 581Q261 503 313 421.5Q365 340 395 263Q368 262 334 262.5Q300 263 271 263.5Q242 264 230 265Q215 266 191 270.5Q167 275 152 281Q105 260 70 228Q64 223 67 217L74 204Q96 207 121.5 208.5Q147 210 167 210Q181 210 215 209.5Q249 209 289.5 208.5Q330 208 365.5 207.5Q401 207 419 206L458 189Q467 184 478 189Q489 193 508 202Q527 211 536 216Q544 221 537 231L515 262Q474 364 392 468L492 562L539 580Q551 597 564.5 621Q578 645 585 661Q594 686 589 696Q584 707 570 712Q556 717 545 713Q540 711 532.5 705Q525 699 519 693L351 517Q291 584 218 644Q145 704 63 751Q55 756 50 753ZM732 989H677Q675 974 673.5 947Q672 920 670.5 888.5Q669 857 668.5 829Q668 801 668 784V116Q656 99 633.5 85Q611 71 585 61L595 30Q597 27 599 25.5Q601 24 608 24Q630 25 658 29.5Q686 34 712.5 40.5Q739 47 755 54Q770 60 768 78L765 135V450L826 447L858 427Q880 426 907 427.5Q934 429 947 432Q964 437 966 452Q967 468 963 480.5Q959 493 954 498Q944 506 928 506L765 510V753Q765 784 761 827.5Q757 871 750 914Q743 957 732 989Z"/></svg>
-        <div class="display" style="font-size: 22px; font-weight: 600; letter-spacing: 0.08em; color: #211D1A;">PALJA</div><details class="lang-sw"><summary aria-label="Language / Sprache / Langue / Idioma"><span aria-hidden="true">🌐</span> <span class="lg-full">Deutsch</span><span class="lg-short">DE</span> ▾</summary><ul><li><a href="https://palja.one/" hreflang="en">EN · English (Global)</a></li><li><a href="https://palja.de/" hreflang="de" aria-current="true">DE · Deutsch</a></li><li><a href="https://palja.fr/" hreflang="fr">FR · Français</a></li><li><a href="https://palja.es/" hreflang="es">ES · Español</a></li></ul></details>
+        <div class="display brand-word" style="font-size: 22px; font-weight: 600; letter-spacing: 0.08em; color: #211D1A;">PALJA</div><details class="lang-sw"><summary aria-label="Language / Sprache / Langue / Idioma"><span aria-hidden="true">🌐</span> <span class="lg-full">Deutsch</span><span class="lg-short">DE</span> ▾</summary><ul><li><a href="https://palja.one/" hreflang="en">EN · English (Global)</a></li><li><a href="https://palja.de/" hreflang="de" aria-current="true">DE · Deutsch</a></li><li><a href="https://palja.fr/" hreflang="fr">FR · Français</a></li><li><a href="https://palja.es/" hreflang="es">ES · Español</a></li></ul></details>
       </div>
       <div style="display:flex; align-items:center; gap:22px; margin-left:auto;">
       <a href="#kompatibilitaet" class="nav-link nav-paar" style="font-size: 13px; letter-spacing: 0.04em; color: #5E564E; text-decoration: none; display:flex; align-items:center; gap:8px;"><span class="paar-q">Neugierig, wie gut ihr passt?</span><span style="display:inline-flex; align-items:center; gap:6px; background:#C1442E; color:#fff; padding:6px 12px; border-radius:999px; font-size:12px; letter-spacing:0.08em; text-transform:uppercase; white-space:nowrap;"><span aria-hidden="true">♡</span>Paar-Check</span></a>
@@ -261,28 +291,36 @@
         <p id="resPdfMsg" role="status" aria-live="polite" style="margin:0;font-size:13.5px;color:#4A4239;line-height:1.55;display:none;"></p>
       </div>
 
-      <a href="#kompatibilitaet" id="resCompatCard" style="display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;background:#FFFFFF;border:2px solid #C1442E;border-radius:12px;padding:24px 20px;text-decoration:none;color:inherit;">
-        <span class="display" style="font-size:22px;font-weight:500;">Und wie passt du zu deinem Partner?</span>
-        <span style="font-size:14.5px;line-height:1.6;color:#4A4239;max-width:480px;">Lege dein Profil neben das deines Partners: Wie zeigt ihr Zuneigung, was braucht jeder im Stillen, wo kann es haken?</span>
-        <span style="margin-top:4px;padding:12px 22px;background:#C1442E;color:#fff;border-radius:8px;font-size:15px;font-weight:600;font-family:'Work Sans',sans-serif;">Check starten — 9,90 €</span>
+      <a href="#kompatibilitaet" id="resCompatCard" class="slim" style="display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;background:#FFFFFF;border:2px solid #C1442E;border-radius:12px;padding:24px 20px;text-decoration:none;color:inherit;">
+        <span class="display cc-title" style="font-size:22px;font-weight:500;">Und wie passt du zu deinem Partner?</span>
+        <span class="cc-long" style="font-size:14.5px;line-height:1.6;color:#4A4239;max-width:480px;">Lege dein Profil neben das deines Partners: Wie zeigt ihr Zuneigung, was braucht jeder im Stillen, wo kann es haken?</span>
+        <span class="cc-btn" style="margin-top:4px;padding:12px 22px;background:#C1442E;color:#fff;border-radius:8px;font-size:15px;font-weight:600;font-family:'Work Sans',sans-serif;">Paar-Check — 9,90 €</span>
       </a>
 
       <div id="resUpsell" style="display:flex;flex-direction:column;gap:18px;margin-top:8px;">
-        <div style="text-align:center;display:flex;flex-direction:column;gap:6px;">
-          <h3 class="display" style="margin:0;font-size:22px;font-weight:500;">Möchtest du tiefer einsteigen?</h3>
-          <p style="margin:0 auto;max-width:560px;font-size:14.5px;line-height:1.6;color:#6B625A;">Dein kostenloses Profil zeigt den Überblick. Der Jahresreport führt dich durch alle 12 Monate von 2027, die Lebenskarte zeigt zusätzlich deine großen 10-Jahres-Zyklen.</p>
+        <!-- Entwurf: persönlicher 2027-Einblick aus dem Tageselement (Feuer-Jahr 丁未), danach EIN Hauptangebot. -->
+        <div id="yr27" style="display:none;">
+          <span style="font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#8A8074;">Dein 2027 – ein erster Blick</span>
+          <h3 id="yr27Title" class="display" style="margin:0;font-size:22px;font-weight:500;line-height:1.3;"></h3>
+          <p id="yr27Text" style="margin:0;font-size:15px;line-height:1.65;color:#4A4239;"></p>
+          <div class="fade"><p id="yr27More" style="margin:0;font-size:15px;line-height:1.65;color:#4A4239;"></p></div>
+          <p style="margin:0;font-size:12px;line-height:1.5;color:#8A8074;">Erster Eindruck aus deinem Tageselement. Das Saju-Jahr 2027 (丁未, Feuer-Ziege) beginnt am 4. Februar. Der Jahresreport liest dein ganzes Profil, Monat für Monat.</p>
         </div>
         <div style="display:flex;gap:18px;flex-wrap:wrap;justify-content:center;">
-          <div style="flex:1 1 300px;max-width:380px;background:#211D1A;border-radius:12px;padding:24px;box-sizing:border-box;display:flex;flex-direction:column;gap:14px;color:#FAF7F1;">
-            <div style="display:flex;justify-content:space-between;align-items:baseline;"><h4 style="margin:0;font-size:17px;font-weight:600;">Jahresreport</h4><span class="display" style="font-size:19px;font-weight:600;">9,90 €</span></div>
+          <div style="flex:1 1 300px;max-width:520px;background:#211D1A;border-radius:12px;padding:24px;box-sizing:border-box;display:flex;flex-direction:column;gap:14px;color:#FAF7F1;">
+            <div style="display:flex;justify-content:space-between;align-items:baseline;"><h4 style="margin:0;font-size:17px;font-weight:600;">Jahresreport 2027</h4><span class="display" style="font-size:19px;font-weight:600;">9,90 €</span></div>
+            <p class="display" style="margin:0;font-size:18px;line-height:1.4;color:#FAF7F1;">Was bringt dir 2027 – Monat für Monat?</p>
             <ul style="margin:0;padding-left:18px;font-size:14px;line-height:1.9;color:#E8E2D8;"><li><strong>12 Monatskapitel</strong> mit persönlicher Saju-Deutung</li><li>Dein Jahr auf einen Blick</li><li>Dein persönlicher Jahreskompass</li><li><strong>Als PDF</strong> zum Aufbewahren</li></ul>
-            <button type="button" id="resBuyPaid" style="margin-top:auto;padding:12px 16px;background:#C1442E;color:#fff;border:none;border-radius:8px;font-size:15px;font-weight:600;font-family:'Work Sans',sans-serif;cursor:pointer;">Jahresreport ansehen — 9,90 €</button>
+            <button type="button" id="resBuyPaid" style="margin-top:auto;padding:13px 16px;background:#C1442E;color:#fff;border:none;border-radius:8px;font-size:15.5px;font-weight:600;font-family:'Work Sans',sans-serif;cursor:pointer;">Mein Jahr 2027 lesen — 9,90 €</button>
           </div>
-          <div style="flex:1 1 300px;max-width:380px;background:#FFFFFF;border:2px solid #C1442E;border-radius:12px;padding:24px;box-sizing:border-box;display:flex;flex-direction:column;gap:14px;">
+          <div class="lk-alt" style="flex:1 1 300px;max-width:380px;background:#FFFFFF;border:2px solid #C1442E;border-radius:12px;padding:24px;box-sizing:border-box;display:flex;flex-direction:column;gap:14px;">
             <div style="display:flex;justify-content:space-between;align-items:baseline;"><h4 style="margin:0;font-size:17px;font-weight:600;">Saju-Lebenskarte</h4><span class="display" style="font-size:19px;font-weight:600;">24,90 €</span></div>
             <ul style="margin:0;padding-left:18px;font-size:14px;line-height:1.9;color:#4A4239;"><li><strong>Lebensphasen im Zehnjahresrhythmus</strong> — deine großen 10-Jahres-Zyklen</li><li><strong>Als PDF</strong> — dein persönlicher Überblick über deine Lebensphasen</li></ul>
             <button type="button" id="resBuyPremium" style="margin-top:auto;padding:12px 16px;background:#211D1A;color:#fff;border:none;border-radius:8px;font-size:15px;font-weight:600;font-family:'Work Sans',sans-serif;cursor:pointer;">Saju-Lebenskarte ansehen — 24,90 €</button>
           </div>
+        </div>
+        <div class="alt-links">
+          <button type="button" onclick="document.getElementById('resBuyPremium').click()">Lieber das große Bild? Saju-Lebenskarte: deine 10-Jahres-Zyklen — 24,90 €</button>
         </div>
         <p style="margin:0;font-size:12px;color:#A79E93;text-align:center;">🔒 Sichere Zahlung per Kreditkarte, PayPal &amp; mehr</p>
         <p style="margin:-8px 0 0;font-size:12.5px;color:#6B625A;text-align:center;line-height:1.5;"><strong>60 Tage Geld-zurück-Garantie – ohne Angabe von Gründen</strong> (<a href="/widerruf" style="color:inherit;text-decoration:underline;">Details</a>)</p>
@@ -309,6 +347,16 @@
       <div style="background:#F3EEE4;border-radius:8px;padding:12px 14px;font-size:13.5px;line-height:1.6;color:#4A4239;"><strong>Im Jahresreport (PDF) zusätzlich:</strong> 12 Monatskapitel für 2027 mit persönlicher Saju-Deutung · Dein Jahreskompass auf einen Blick</div>
       <a href="#signupCard" style="align-self:flex-start;padding:12px 20px;background:#C1442E;color:#fff;border-radius:8px;font-size:15px;font-weight:600;text-decoration:none;font-family:'Work Sans',sans-serif;">Mein eigenes Profil erstellen</a>
       <span style="font-size:11.5px;color:#A79E93;line-height:1.5;">Berechnet mit demselben Rechner wie dein Ergebnis. Zur Unterhaltung und als persönliche Orientierung.</span>
+    </div>
+  </div>
+
+  <!-- Entwurf 2026-12-16: Vertrauensleiste – nur belegbare Fakten, keine Zahlen/Bewertungen. -->
+  <div style="width:100%;box-sizing:border-box;padding:18px 6vw 6px;display:flex;justify-content:center;">
+    <div class="trust-row">
+      <span>🇰🇷 <b>Aus Seoul</b> betrieben</span>
+      <span>📅 Koreanische Rechnung: <b>Jahresbeginn am 4. Februar</b></span>
+      <span>↩︎ <b>60 Tage</b> Geld-zurück-Garantie</span>
+      <span>🔒 Zahlung über <b>Digistore24</b></span>
     </div>
   </div>
 
@@ -388,9 +436,10 @@
 
         <div style="flex: 1 1 320px; max-width: 380px; background: #211D1A; border-radius: 12px; padding: 28px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px; color: #FAF7F1;">
           <div style="display: flex; justify-content: space-between; align-items: baseline;">
-            <h3 style="margin: 0; font-size: 18px; font-weight: 600;">Jahresreport</h3>
+            <h3 style="margin: 0; font-size: 18px; font-weight: 600;">Jahresreport 2027</h3>
             <span class="display" style="font-size: 20px; font-weight: 600;">9,90 €</span>
           </div>
+          <p class="display" style="margin: 0; font-size: 17px; line-height: 1.4;">Was bringt dir 2027 – Monat für Monat?</p>
           <ul style="margin: 0; padding-left: 18px; font-size: 14.5px; line-height: 2; color: #E8E2D8;">
             <li><strong>12 Monatskapitel</strong> mit Schwerpunkt Ressourcen, Beziehungen, Beruf oder Gesamtbalance – jeweils mit Saju-Deutung</li>
             <li>Monatliche Themen für 2027 und dein persönlicher Jahreskompass</li>
@@ -407,6 +456,7 @@
             <h3 style="margin: 0; font-size: 18px; font-weight: 600;">Saju-Lebenskarte</h3>
             <span class="display" style="font-size: 20px; font-weight: 600;">24,90 €</span>
           </div>
+          <p class="display" style="margin: 0; font-size: 17px; line-height: 1.4;">In welcher Lebensphase stehst du gerade?</p>
           <ul style="margin: 0; padding-left: 18px; font-size: 14.5px; line-height: 2; color: #4A4239;">
             <li><strong>Lebensphasen im Zehnjahresrhythmus</strong> — deine großen 10-Jahres-Zyklen</li>
             <li>Deine Lebensphasen im Saju, mit Impulsen zum Nachdenken über Beziehungen, Beruf und persönliche Prioritäten</li>
@@ -602,6 +652,22 @@
         <p style="margin: 0; font-size: 12.5px; color: #A79E93; font-style: italic;">Tippe auf eine Seite zum Vergrößern. Beispielhafte, erfundene Daten (Jonas &amp; Mina) zur Veranschaulichung von Aufbau und Stil.</p>
         <a href="/images/compat-sample.pdf" target="_blank" rel="noopener" style="font-size: 13.5px; color: #C1442E; text-decoration: underline;">Komplettes Beispiel-PDF ansehen (7 Seiten)</a>
       </div></div>
+  </div>
+
+  <!-- Entwurf 2026-12-16: Wer steckt dahinter? Text = Geschichte der Betreiberin/des Betreibers, vor Veröffentlichung freigeben. -->
+  <div id="ueber" style="width: 100%; box-sizing: border-box; padding: 64px 6vw 8px; display: flex; justify-content: center;">
+    <div style="width: 100%; max-width: 720px; background: #FFFDF9; border: 1px solid #E6DFD2; border-radius: 14px; padding: 28px 26px; box-sizing: border-box;">
+      <div class="about">
+        <div class="seal-big" aria-hidden="true">팔<br>자</div>
+        <div style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 12px;">
+          <span style="font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: #8A8074;">Wer steckt hinter Palja?</span>
+          <h2 class="display" style="margin: 0; font-size: 24px; font-weight: 500; line-height: 1.3;">Saju aus Seoul – erklärt, nicht verklärt.</h2>
+          <p style="margin: 0; font-size: 15px; line-height: 1.7; color: #4A4239;">Hallo, ich bin <span class="draft-note">[Vorname]</span> und lebe in Seoul. In Korea gehört Saju zum Alltag: Man lässt es sich vor einer Hochzeit, einem Jobwechsel oder zum neuen Jahr deuten. Ich war lange skeptisch – bis ich vor der Entscheidung stand, meinen Job zu kündigen, und mein Saju genau diese Wende beschrieb. Auch das Bild von mir und meinem Partner passte erstaunlich gut.</p>
+          <p style="margin: 0; font-size: 15px; line-height: 1.7; color: #4A4239;">Seitdem nutze ich Saju nicht als Vorhersage, sondern als Spiegel. Mit Palja möchte ich diese koreanische Tradition auf Deutsch zugänglich machen: berechnet nach koreanischer Methode, mit Texten, die erklären statt Angst zu machen.</p>
+          <p style="margin: 0; font-size: 13px; color: #8A8074;">Palja ist ein kleines Projekt aus Seoul. Impressum und Kontakt findest du <a href="/impressum" style="color: inherit; text-decoration: underline;">hier</a>.</p>
+        </div>
+      </div>
+    </div>
   </div>
 
   <div id="faq" style="width: 100%; box-sizing: border-box; padding: 64px 6vw; display: flex; justify-content: center;">
@@ -923,6 +989,24 @@
     ev('card_view');
   }
 
+  /* Entwurf 2026-12-16: 2027 = 丁未 (Feuer). Beziehung Jahres-Feuer ↔ Tageselement nach den fünf Wandlungsphasen
+     (Holz nährt Feuer, Feuer nährt Erde, Feuer formt Metall, Wasser löscht Feuer, Feuer = Feuer). */
+  var YR27 = {
+    wood: { t: 'Holz trifft 2027 auf Feuer: ein Jahr, in dem du sichtbar wirst.', a: 'Im Saju nährt Holz das Feuer. Ein Feuerjahr zieht bei dir nach außen, was bisher in dir gewachsen ist: Ideen, Ausdruck, der Wunsch, etwas zu zeigen.', b: 'Das kann beflügeln und Kraft kosten. Entscheidend ist, wann du Gas gibst und wann du Holz nachlegst, damit dir nicht mitten im Jahr die Energie ausgeht. Welche Monate dafür gut passen und wo du bremsen solltest, …' },
+    fire: { t: 'Feuer trifft 2027 auf Feuer: mehr Energie, mehr Reibung.', a: 'Ein Feuerjahr verstärkt dein eigenes Element. Im Saju-Bild heißt das: mehr Antrieb und Selbstvertrauen, aber auch mehr Menschen, die ähnlich brennen wie du.', b: 'Verbündete und Konkurrenz liegen in so einem Jahr nah beieinander. Wo du dich durchsetzen kannst und wo Abstand dir mehr bringt, verändert sich von Monat zu Monat …' },
+    earth: { t: 'Erde trifft 2027 auf Feuer: ein Jahr mit Rückenwind.', a: 'Im Saju nährt Feuer die Erde. Ein Feuerjahr steht für dich deshalb für Unterstützung, Lernen und das Gefühl, getragen zu werden.', b: 'Rückenwind ist angenehm, kann aber träge machen. Wann du ihn für einen echten Schritt nutzen solltest und wann es um Ruhe und Wissen geht, …' },
+    metal: { t: 'Metall trifft 2027 auf Feuer: ein Jahr, das dich formt.', a: 'Im Saju formt Feuer das Metall. Für dich steht ein Feuerjahr für Erwartungen, Verantwortung und Druck von außen – und für die Chance, daran Form anzunehmen.', b: 'Druck ist nicht in jedem Monat gleich stark. Wann du dich beweisen kannst und wann du besser Grenzen ziehst, …' },
+    water: { t: 'Wasser trifft 2027 auf Feuer: ein Jahr der Ressourcen.', a: 'Im Saju bändigt Wasser das Feuer. Das Element, das du lenkst, steht für Ressourcen: Geld, Zeit und alles, was du selbst in die Hand nimmst.', b: 'Ein Jahr, in dem es ums Gestalten und Verteilen geht. In welchen Monaten sich Einsatz besonders lohnt und wann du Kräfte sparen solltest, …' }
+  };
+  function renderYr27(d) {
+    var box = $('yr27'); if (!box) { return; }
+    var day = d && d.pillars && d.pillars.day, k = day && day.stem, c = YR27[k];
+    if (!c) { box.style.display = 'none'; return; }
+    $('yr27Title').textContent = c.t; $('yr27Text').textContent = c.a; $('yr27More').textContent = c.b;
+    box.style.display = 'flex';
+    ev('yr27_view');
+  }
+
   function render(d) {
     var P = $('resPillars'); P.textContent = '';
     ['year', 'month', 'day', 'hour'].forEach(function (k, i) {
@@ -947,6 +1031,7 @@
       P.appendChild(card);
     });
     renderTyp(d);
+    renderYr27(d);
     var pn = $('resPlaceNote'); if (pn) { pn.textContent = d.place_note || ''; pn.style.display = d.place_note ? 'block' : 'none'; }
     var B = $('resBars'); B.textContent = '';
     var max = Math.max.apply(null, d.counts.map(function (c) { return c.n; })) || 1;
