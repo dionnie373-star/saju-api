@@ -304,7 +304,7 @@ html.src-compat #resCompatCard.slim .cc-btn{background:#C1442E!important;color:#
           <h3 id="yr27Title" class="display" style="margin:0;font-size:22px;font-weight:500;line-height:1.3;"></h3>
           <p id="yr27Text" style="margin:0;font-size:15px;line-height:1.65;color:#4A4239;"></p>
           <div class="fade"><p id="yr27More" style="margin:0;font-size:15px;line-height:1.65;color:#4A4239;"></p></div>
-          <p style="margin:0;font-size:12px;line-height:1.5;color:#8A8074;">Erster Eindruck aus deinem Tageselement. Das Saju-Jahr 2027 (丁未, Feuer-Ziege) beginnt am 4. Februar. Der Jahresreport liest dein ganzes Profil, Monat für Monat.</p>
+          <p style="margin:0;font-size:12px;line-height:1.5;color:#8A8074;">Erster Eindruck aus deinem Tagesstamm. Das Saju-Jahr 2027 (丁未) beginnt mit Ipchun am 4. Februar: oben Feuer (丁), unten Erde (未). Der Jahresreport liest beides mit deinem ganzen Profil, Monat für Monat. Ein Impuls zur Selbstreflexion, keine Vorhersage.</p>
         </div>
         <div style="display:flex;gap:18px;flex-wrap:wrap;justify-content:center;">
           <div style="flex:1 1 300px;max-width:520px;background:#211D1A;border-radius:12px;padding:24px;box-sizing:border-box;display:flex;flex-direction:column;gap:14px;color:#FAF7F1;">
@@ -354,7 +354,7 @@ html.src-compat #resCompatCard.slim .cc-btn{background:#C1442E!important;color:#
   <div style="width:100%;box-sizing:border-box;padding:18px 6vw 6px;display:flex;justify-content:center;">
     <div class="trust-row">
       <span>🇰🇷 <b>Aus Seoul</b> betrieben</span>
-      <span>📅 Koreanische Rechnung: <b>Jahresbeginn am 4. Februar</b></span>
+      <span>📅 Koreanische Rechnung: <b>Jahresbeginn mit Ipchun</b> (Anfang Februar)</span>
       <span>↩︎ <b>60 Tage</b> Geld-zurück-Garantie</span>
       <span>🔒 Zahlung über <b>Digistore24</b></span>
     </div>
@@ -662,7 +662,7 @@ html.src-compat #resCompatCard.slim .cc-btn{background:#C1442E!important;color:#
         <div style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 12px;">
           <span style="font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: #8A8074;">Wer steckt hinter Palja?</span>
           <h2 class="display" style="margin: 0; font-size: 24px; font-weight: 500; line-height: 1.3;">Saju aus Seoul – erklärt, nicht verklärt.</h2>
-          <p style="margin: 0; font-size: 15px; line-height: 1.7; color: #4A4239;">Hallo, ich bin <span class="draft-note">[Vorname]</span> und lebe in Seoul. In Korea gehört Saju zum Alltag: Man lässt es sich vor einer Hochzeit, einem Jobwechsel oder zum neuen Jahr deuten. Ich war lange skeptisch – bis ich vor der Entscheidung stand, meinen Job zu kündigen, und mein Saju genau diese Wende beschrieb. Auch das Bild von mir und meinem Partner passte erstaunlich gut.</p>
+          <p style="margin: 0; font-size: 15px; line-height: 1.7; color: #4A4239;">Hallo, ich bin <span class="draft-note">[Vorname]</span> und lebe in Seoul. In Korea gehört Saju zum Alltag: Man lässt es sich vor einer Hochzeit, einem Jobwechsel oder zum neuen Jahr deuten. Ich war lange skeptisch. Als ich vor einer großen beruflichen Entscheidung stand, hat mir mein Saju geholfen, meine eigenen Gedanken zu sortieren – entschieden habe ich selbst.</p>
           <p style="margin: 0; font-size: 15px; line-height: 1.7; color: #4A4239;">Seitdem nutze ich Saju nicht als Vorhersage, sondern als Spiegel. Mit Palja möchte ich diese koreanische Tradition auf Deutsch zugänglich machen: berechnet nach koreanischer Methode, mit Texten, die erklären statt Angst zu machen.</p>
           <p style="margin: 0; font-size: 13px; color: #8A8074;">Palja ist ein kleines Projekt aus Seoul. Impressum und Kontakt findest du <a href="/impressum" style="color: inherit; text-decoration: underline;">hier</a>.</p>
         </div>
@@ -989,22 +989,32 @@ html.src-compat #resCompatCard.slim .cc-btn{background:#C1442E!important;color:#
     ev('card_view');
   }
 
-  /* Entwurf 2026-12-16: 2027 = 丁未 (Feuer). Beziehung Jahres-Feuer ↔ Tageselement nach den fünf Wandlungsphasen
-     (Holz nährt Feuer, Feuer nährt Erde, Feuer formt Metall, Wasser löscht Feuer, Feuer = Feuer). */
+  /* Entwurf 2026-12-16 (v2): 2027 = 丁未. Text nach Tagesstamm (10 Stämme), Beziehung des Jahresstamms 丁 (Yin-Feuer)
+     zum Tagesstamm als Zehn-Götter-Thema: 甲 상관, 乙 식신, 丙 겁재, 丁 비견, 戊 정인, 己 편인, 庚 정관, 辛 편관, 壬 정재 (+丁壬合), 癸 편재.
+     Bewusst als Themen/Möglichkeiten formuliert, nicht als Vorhersage. */
   var YR27 = {
-    wood: { t: 'Holz trifft 2027 auf Feuer: ein Jahr, in dem du sichtbar wirst.', a: 'Im Saju nährt Holz das Feuer. Ein Feuerjahr zieht bei dir nach außen, was bisher in dir gewachsen ist: Ideen, Ausdruck, der Wunsch, etwas zu zeigen.', b: 'Das kann beflügeln und Kraft kosten. Entscheidend ist, wann du Gas gibst und wann du Holz nachlegst, damit dir nicht mitten im Jahr die Energie ausgeht. Welche Monate dafür gut passen und wo du bremsen solltest, …' },
-    fire: { t: 'Feuer trifft 2027 auf Feuer: mehr Energie, mehr Reibung.', a: 'Ein Feuerjahr verstärkt dein eigenes Element. Im Saju-Bild heißt das: mehr Antrieb und Selbstvertrauen, aber auch mehr Menschen, die ähnlich brennen wie du.', b: 'Verbündete und Konkurrenz liegen in so einem Jahr nah beieinander. Wo du dich durchsetzen kannst und wo Abstand dir mehr bringt, verändert sich von Monat zu Monat …' },
-    earth: { t: 'Erde trifft 2027 auf Feuer: ein Jahr mit Rückenwind.', a: 'Im Saju nährt Feuer die Erde. Ein Feuerjahr steht für dich deshalb für Unterstützung, Lernen und das Gefühl, getragen zu werden.', b: 'Rückenwind ist angenehm, kann aber träge machen. Wann du ihn für einen echten Schritt nutzen solltest und wann es um Ruhe und Wissen geht, …' },
-    metal: { t: 'Metall trifft 2027 auf Feuer: ein Jahr, das dich formt.', a: 'Im Saju formt Feuer das Metall. Für dich steht ein Feuerjahr für Erwartungen, Verantwortung und Druck von außen – und für die Chance, daran Form anzunehmen.', b: 'Druck ist nicht in jedem Monat gleich stark. Wann du dich beweisen kannst und wann du besser Grenzen ziehst, …' },
-    water: { t: 'Wasser trifft 2027 auf Feuer: ein Jahr der Ressourcen.', a: 'Im Saju bändigt Wasser das Feuer. Das Element, das du lenkst, steht für Ressourcen: Geld, Zeit und alles, was du selbst in die Hand nimmst.', b: 'Ein Jahr, in dem es ums Gestalten und Verteilen geht. In welchen Monaten sich Einsatz besonders lohnt und wann du Kräfte sparen solltest, …' }
+    '甲': { t: 'Yang-Holz trifft 2027 auf Yin-Feuer: Themen rund um Ausdruck.', a: 'Im Saju nährt Holz das Feuer. Für dich als 甲 kann das Jahresfeuer 丁 für Ausdruck stehen: Ideen aussprechen, Dinge anders machen, eigene Wege zeigen. Das kann befreien – und dort reiben, wo Regeln gelten.', b: 'Wann sich deine Stimme lohnt und wann Zurückhaltung klüger ist, kann sich von Monat zu Monat verschieben. Welche Monate dafür …' },
+    '乙': { t: 'Yin-Holz trifft 2027 auf Yin-Feuer: Themen rund um Genuss und Gestalten.', a: 'Im Saju nährt Holz das Feuer. Für dich als 乙 kann 丁 als ruhige, schöpferische Kraft erscheinen: etwas mit Freude gestalten, Talente pflegen, das Leben ein Stück genießen.', b: 'Wo daraus etwas Greifbares werden kann und wann du dich eher verzettelst, …' },
+    '丙': { t: 'Yang-Feuer trifft 2027 auf Yin-Feuer: Themen rund um Mitstreiter.', a: 'Das Jahresfeuer ist dein eigenes Element. Für dich als 丙 kann 2027 Energie bringen – und Menschen, mit denen du teilst oder dich misst, im Job, im Freundeskreis oder bei Geld.', b: 'Wann Zusammenarbeit trägt und wann du deine Grenzen klarer ziehen kannst, …' },
+    '丁': { t: 'Yin-Feuer trifft 2027 auf Yin-Feuer: Themen rund um Eigenständigkeit.', a: 'Für dich als 丁 wiederholt sich im Jahr dein eigenes Zeichen. Im Saju-Bild geht es um dich selbst: Selbstvertrauen, eigene Entscheidungen, Menschen auf Augenhöhe.', b: 'Wo dir das Rückhalt gibt und wo es in Sturheit kippen kann, …' },
+    '戊': { t: 'Yang-Erde trifft 2027 auf Yin-Feuer: Themen rund um Rückhalt und Lernen.', a: 'Im Saju nährt Feuer die Erde. Für dich als 戊 kann 丁 für Unterstützung stehen: Lernen, Förderer, Abschlüsse oder das Gefühl, getragen zu werden.', b: 'Wann du diesen Rückenwind für einen Schritt nutzen kannst und wann es eher um Ruhe geht, …' },
+    '己': { t: 'Yin-Erde trifft 2027 auf Yin-Feuer: Themen rund um Intuition.', a: 'Im Saju nährt Feuer die Erde. Für dich als 己 zeigt sich 丁 eher als stille, eigenwillige Unterstützung: Intuition, ungewöhnliches Wissen, Zeit für dich.', b: 'In welchen Monaten das Klarheit bringt und wann du dich zu sehr zurückziehen könntest, …' },
+    '庚': { t: 'Yang-Metall trifft 2027 auf Yin-Feuer: Themen rund um Rolle und Anerkennung.', a: 'Im Saju formt Feuer das Metall. Für dich als 庚 steht 丁 klassisch für Ordnung und Anerkennung: Rollen, Verantwortung, ein Platz, an dem dein Einsatz sichtbar werden kann.', b: 'Wann sich Engagement zeigt und wann du Erwartungen besser sortierst, …' },
+    '辛': { t: 'Yin-Metall trifft 2027 auf Yin-Feuer: Themen rund um Bewährung.', a: 'Im Saju formt Feuer das Metall. Für dich als 辛 kann 丁 wie ein Prüfstein wirken: Anforderungen und Situationen, an denen du wachsen kannst.', b: 'Wann sich Durchhalten lohnt und wann du besser auf dich achtest, …' },
+    '壬': { t: 'Yang-Wasser trifft 2027 auf Yin-Feuer: Themen rund um Einkommen und Bindung.', a: 'Im Saju lenkt Wasser das Feuer, und was du lenkst, steht für Ressourcen. Für dich als 壬 bildet 丁 zudem eine klassische Verbindung (丁壬): verlässliches Einkommen und Bindungen können in den Vordergrund rücken.', b: 'In welchen Monaten sich Planung auszahlt und wann du dich nicht festlegen musst, …' },
+    '癸': { t: 'Yin-Wasser trifft 2027 auf Yin-Feuer: Themen rund um Gelegenheiten.', a: 'Im Saju lenkt Wasser das Feuer. Für dich als 癸 steht 丁 für bewegliche Ressourcen: Gelegenheiten, Projekte, Geld, das kommt und geht.', b: 'Wann Zugreifen sich lohnen kann und wann du Risiken lieber klein hältst, …' }
   };
+  var yr27On = false;
   function renderYr27(d) {
-    var box = $('yr27'); if (!box) { return; }
-    var day = d && d.pillars && d.pillars.day, k = day && day.stem, c = YR27[k];
+    var box = $('yr27'); yr27On = false; if (!box) { return; }
+    var day = d && d.pillars && d.pillars.day, h = day && day.hanja, c = h && YR27[h.charAt(0)];
     if (!c) { box.style.display = 'none'; return; }
     $('yr27Title').textContent = c.t; $('yr27Text').textContent = c.a; $('yr27More').textContent = c.b;
-    box.style.display = 'flex';
-    ev('yr27_view');
+    box.style.display = 'flex'; yr27On = true;
+    if ('IntersectionObserver' in window) {
+      var io27 = new IntersectionObserver(function (en) { if (en[0] && en[0].isIntersecting) { ev('yr27_view'); io27.disconnect(); } }, { threshold: 0.5 });
+      io27.observe(box);
+    }
   }
 
   function render(d) {
@@ -1046,6 +1056,7 @@ html.src-compat #resCompatCard.slim .cc-btn{background:#C1442E!important;color:#
     });
     var T = $('resTexts'); T.textContent = '';
     d.sections.forEach(function (s) {
+      if (yr27On && /^Dein Blick auf 2027/.test(s.title || '')) { return; } /* Entwurf: ersetzt durch die persönliche 2027-Karte */
       var box = mk('div', 'background:#FFFDF9;border:1px solid #E6DFD2;border-radius:12px;padding:20px 22px;' + (s.key ? 'border-left:4px solid ' + COLORS[s.key] + ';' : ''));
       box.appendChild(mk('h3', 'margin:0 0 8px;font-size:17px;font-weight:600;color:#211D1A;', s.title));
       s.text.split('\n\n').forEach(function (para) { box.appendChild(mk('p', 'margin:0 0 8px;font-size:14.5px;line-height:1.65;color:#4A4239;', para)); });
