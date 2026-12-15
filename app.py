@@ -1401,6 +1401,17 @@ def static_font(filename):
     return resp
 
 
+THEME_DIR = os.path.join(STATIC_SITE_DIR, "theme")
+
+
+@app.route("/assets/theme/<path:filename>", methods=["GET"])
+def static_theme(filename):
+    """4개 언어 사이트 공통 디자인 테마(먹색·한지·테라코타, 2026-12). 수정이 잦을 수 있어 캐시는 짧게."""
+    resp = send_from_directory(THEME_DIR, filename)
+    resp.headers["Cache-Control"] = "public, max-age=3600"
+    return resp
+
+
 @app.route("/favicon.svg", methods=["GET"])
 def favicon():
     return send_from_directory(STATIC_SITE_DIR, "favicon.svg")

@@ -1,0 +1,54 @@
+/* Palja "먹(ink)" 테마 — 2026-12-16. 4개 언어 사이트 공통.
+   색: 먹 #22201E · 한지 크림 #F2E8D3 · 종이 #FBF6EA · 테라코타 #C1442E. 오행색은 데이터(오행·사주 글자)에만 쓴다.
+   기존 페이지가 인라인 스타일이 많아 !important로 덮는다. html.ink 를 지우면 원래 디자인으로 돌아간다. */
+html.ink{--ink:#22201E;--ink2:#2E2A27;--line:#4A433D;--cream:#F2E8D3;--paper:#FBF6EA;--terra:#C1442E;--soft:#D9CEB9}
+html.ink body{background:var(--cream)}
+
+/* ── 첫 화면: 먹색 면 ── */
+html.ink .hero-pad{background:var(--ink)!important;border-bottom:0!important}
+html.ink .hero-pad div.display,html.ink .hero-pad h1{color:var(--paper)!important}
+html.ink .hero-left p,html.ink .hero-left .hero-extra,html.ink .hero-left .el-row span{color:var(--soft)!important}
+html.ink .hero-pad .nav-link{color:var(--soft)!important;border-color:var(--line)!important}
+html.ink .hero-pad .nav-paar>span:last-child{background:var(--terra)!important;color:#fff!important}
+html.ink .lang-sw summary{background:var(--ink2);color:var(--paper);border-color:var(--line)}
+html.ink .el-row svg path[fill="#211D1A"]{fill:var(--cream)}
+html.ink .el-row svg circle{stroke:var(--ink);stroke-width:2}
+html.ink #yrTeaser{background:var(--ink2)!important;border-color:var(--line)!important}
+html.ink #yrTeaser>div{color:var(--soft)!important}
+html.ink #yrTeaser>div:first-child{color:var(--paper)!important}
+html.ink #signupCard{background:var(--paper)!important;border-color:transparent!important;box-shadow:0 24px 60px rgba(0,0,0,.45)!important}
+
+/* 큰 한자 표지 "四柱八字" (ink.js가 제목 위에 넣는다) */
+.ink-mark{display:none}
+html.ink .ink-mark{display:flex;flex-direction:column;gap:10px}
+html.ink .ink-mark b{font-family:'Noto Serif CJK KR','Noto Serif KR','Source Han Serif K','Songti SC','SimSun','Batang',serif;font-weight:700;font-size:clamp(46px,7.4vw,84px);line-height:1;letter-spacing:.08em;color:var(--terra)}
+html.ink .ink-mark span{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:#9C9182}
+
+/* ── 무료 결과: 내 여덟 글자 ── */
+html.ink #resultSection{background:var(--cream)!important}
+.ink-big{display:none}
+html.ink .ink-big{display:block;background:var(--ink);border-radius:16px;padding:22px 16px 18px;color:var(--paper)}
+html.ink .ink-big h3{margin:0 0 16px;text-align:center;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:#9C9182}
+html.ink .ink-cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+html.ink .ink-col{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 4px 10px;border-radius:12px;border:1px solid var(--line)}
+html.ink .ink-col.me{border:2px solid var(--terra);background:#2C2320}
+html.ink .ink-col i{font-style:normal;font-family:'Noto Serif CJK KR','Noto Serif KR','Source Han Serif K','Songti SC','SimSun','Batang',serif;font-weight:700;font-size:clamp(38px,10vw,58px);line-height:1.05}
+html.ink .ink-col small{font-size:11.5px;color:#B3A893;letter-spacing:.04em;text-align:center}
+html.ink .ink-col em{font-style:normal;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--terra);font-weight:700;min-height:13px}
+html.ink .ink-col.none i{color:#5C544C}
+
+/* ── 상품 화면: 먹색 면 위에 상품 카드 ── */
+html.ink #pricing{background:var(--ink)!important}
+html.ink #pricing>div>div:first-child h2{color:var(--paper)!important}
+html.ink #pricing>div>div:first-child p{color:var(--soft)!important}
+html.ink #pricing [style*="background: #FAF7F1"]{background:var(--paper)!important;border-color:transparent!important}
+html.ink #pricing [style*="background: #211D1A"]{background:var(--terra)!important;box-shadow:0 18px 44px rgba(0,0,0,.4)}
+html.ink #pricing [style*="background: #211D1A"] li,html.ink #pricing [style*="background: #211D1A"] ul{color:#FCEDE6!important}
+html.ink #pricing [style*="background: #211D1A"]>:last-child,html.ink #pricing [style*="background: #211D1A"]>:last-child *{color:#F8DCD3!important}
+html.ink #buyPaidBtn{background:var(--ink)!important;color:#fff!important}
+html.ink #pricing [style*="border: 2px solid #C1442E"]{background:var(--paper)!important;border-color:var(--paper)!important}
+html.ink #pricing>div>div:not(:first-child)>p,html.ink #pricing>div>p{color:var(--soft)!important}
+html.ink #pricing a{color:inherit}
+
+/* 결과 화면 안 연간 리포트 카드: 크림 위 먹색 그대로, 버튼만 강조 */
+html.ink #resUpsell [style*="background:#211D1A"]{background:var(--ink)!important}
