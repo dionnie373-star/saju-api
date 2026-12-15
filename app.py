@@ -1889,7 +1889,7 @@ _EV_ALLOWED = {"view_form", "taste", "start", "val_err", "submit", "ok", "err", 
                "hero_v2", "yr_start",
                "hero_v2_m", "view_form_m", "start_m", "taste_m", "submit_m", "res_ok_m", "yr_start_m", "yr_show_m",
                # 디자인 초안 (2026-12-16): 결과 화면의 개인화된 2027 맛보기 카드 노출
-               "yr27_view"}
+               "yr27_view", "tab_y27", "tab_pair"}
 
 
 @app.route("/api/ev", methods=["POST"])

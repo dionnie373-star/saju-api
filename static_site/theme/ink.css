@@ -58,3 +58,17 @@ html.ink #buyPaidBtn,html.ink #resBuyPaid{background:#fff!important;color:#111!i
 html.ink summary,html.ink summary:hover,html.ink details[open]>summary{background:var(--s2)!important;color:var(--tx)!important;border-color:var(--line)!important}
 html.ink #resCompatCard,html.ink #resCompatCard:hover{background:var(--s1)!important;color:var(--tx)!important}
 html.ink #resCompatCard.slim .cc-btn{background:transparent!important;color:#E2684F!important;border-color:#E2684F!important}
+/* 메인 화면 탭 (theme/tabs.js) */
+html.ink .palja-tabs{position:sticky;top:0;z-index:40;display:flex;background:rgba(13,13,13,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:0 max(12px,6vw)}
+html.ink .palja-tabs a{flex:1 1 0;max-width:220px;text-align:center;padding:14px 6px 12px;font-size:15px;font-weight:600;color:var(--mu);text-decoration:none;border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap}
+html.ink .palja-tabs a:hover{color:var(--tx)}
+html.ink .palja-tabs a.on{color:var(--tx);border-bottom-color:var(--terra)}
+html.ink .tab-off{display:none!important}
+html.ink.ink-tabs .nav-paar,html.ink.ink-tabs .tab-dup{display:none!important}
+@media (min-width:760px){html.ink .palja-tabs{justify-content:center}}
+html.ink.tab-y27 #stickyCta,html.ink.tab-pair #stickyCta{display:none!important}
+html.ink .tab-next{display:flex;justify-content:center;padding:8px 6vw 56px;background:var(--bg)}
+html.ink .tab-next a{display:block;width:100%;max-width:640px;box-sizing:border-box;padding:18px 20px;border:1px solid var(--terra);border-radius:6px;color:var(--tx);text-decoration:none;font-weight:600;font-size:16px;text-align:center}
+html.ink .tab-next a:hover{background:var(--s1)}
+@media (max-width:420px){html.ink .palja-tabs{padding:0 4px}html.ink .palja-tabs a{font-size:14px}}
+html.ink.ink-tabs [data-tabsec],html.ink.ink-tabs [data-tabsec] [id]{scroll-margin-top:56px}
