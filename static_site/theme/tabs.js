@@ -57,6 +57,52 @@
   cta.appendChild(ca);
   wrap.insertBefore(cta, pricing);
 
+
+  /* 무료 결과 예시: 제목만 보이고 "예시 보기"로 펼침. 자기 결과를 본 뒤에는 예시 전체를 숨김 */
+  var SX = {
+    de: ['Beispiel ansehen', 'Beispiel ausblenden'], fr: ["Voir l'exemple", "Masquer l'exemple"],
+    es: ['Ver el ejemplo', 'Ocultar el ejemplo'], en: ['View the example', 'Hide the example']
+  }[lang] || ['+', '−'];
+  var sample = document.getElementById('sampleResult');
+  var card = sample && sample.firstElementChild;
+  if (card && card.children.length > 2) {
+    card.classList.add('sx-card', 'sx-closed');
+    var sb = document.createElement('button');
+    sb.type = 'button'; sb.className = 'sx-btn'; sb.setAttribute('aria-expanded', 'false'); sb.textContent = SX[0] + ' ▾';
+    sb.addEventListener('click', function () {
+      var open = card.classList.toggle('sx-closed') === false;
+      sb.setAttribute('aria-expanded', open ? 'true' : 'false');
+      sb.textContent = open ? SX[1] + ' ▴' : SX[0] + ' ▾';
+      if (open && window.paljaEv) { try { window.paljaEv('sample_open'); } catch (e) {} }
+    });
+    card.insertBefore(sb, card.children[1]);
+  }
+  var resSec = document.getElementById('resultSection');
+  if (resSec && sample && 'MutationObserver' in window) {
+    var hideSample = function () { if (getComputedStyle(resSec).display !== 'none') { sample.classList.add('tab-off-sample'); } };
+    new MutationObserver(hideSample).observe(resSec, { attributes: true, attributeFilter: ['style', 'class'] });
+    hideSample();
+  }
+
+
+  /* 긴 설명 카드(원소 분포 등)는 처음엔 접어 두고 "더 읽기" */
+  var MORE = { de: 'Weiterlesen', fr: 'Lire la suite', es: 'Seguir leyendo', en: 'Read more' }[lang] || '…';
+  var texts = document.getElementById('resTexts');
+  function clampTexts() {
+    if (!texts) { return; }
+    Array.prototype.forEach.call(texts.children, function (c) {
+      if (c.getAttribute('data-clamped') || c.getBoundingClientRect().height < 330) { return; }
+      c.setAttribute('data-clamped', '1'); c.classList.add('rt-clamp');
+      var mb = document.createElement('button'); mb.type = 'button'; mb.className = 'rt-more'; mb.textContent = MORE + ' ▾';
+      mb.addEventListener('click', function () { c.classList.remove('rt-clamp'); mb.remove(); });
+      c.appendChild(mb);
+    });
+  }
+  if (texts && 'MutationObserver' in window) {
+    new MutationObserver(function () { setTimeout(clampTexts, 50); }).observe(texts, { childList: true });
+    if (resSec) { new MutationObserver(function () { setTimeout(clampTexts, 50); }).observe(resSec, { attributes: true, attributeFilter: ['style'] }); }
+  }
+
   var cur = null;
   function show(n, scroll) {
     if (n === cur) { if (scroll) { top(); } return; }

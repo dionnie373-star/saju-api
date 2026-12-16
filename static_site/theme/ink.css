@@ -78,3 +78,15 @@ html.ink #resCompatCard span[style*="background"]:not(.cc-btn){color:#fff!import
 html.ink #yr27 .fade:after{background:linear-gradient(rgba(22,22,22,0),#161616)!important}
 /* 신뢰 정보 띠: 휴대폰에서 옆으로 넘치지 않게 줄바꿈 */
 @media (max-width:600px){html.ink .trust-row{flex-direction:column;align-items:flex-start;gap:8px;padding-left:24px;padding-right:24px}html.ink .trust-row span{white-space:normal;display:block}}
+/* 무료 결과 예시 접기 (tabs.js) */
+html.ink .sx-card.sx-closed>*:not(:first-child):not(.sx-btn){display:none!important}
+html.ink .sx-btn{display:block;margin:4px 0 2px;padding:10px 14px;background:transparent;border:1px solid var(--line);border-radius:6px;color:var(--tx);font:600 14px 'Pretendard',sans-serif;cursor:pointer;align-self:flex-start}
+html.ink .sx-btn:hover{border-color:var(--mu)}
+html.ink .tab-off-sample{display:none!important}
+/* 무료 결과 줄이기: 기존 기둥 카드는 위 '여덟 글자'와 겹치므로 숨김(데이터는 그대로 읽음), 빠진 원소 안내는 아래 설명과 겹침 */
+html.ink #resPillars{display:none!important}
+html.ink #resTypMiss{display:none!important}
+html.ink #resTypCounts{flex-wrap:nowrap!important;gap:6px!important}
+html.ink .rt-clamp{max-height:250px;overflow:hidden;position:relative}
+html.ink .rt-clamp:after{content:"";position:absolute;left:0;right:0;bottom:0;height:90px;background:linear-gradient(rgba(22,22,22,0),#161616 70%);pointer-events:none}
+html.ink .rt-more{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);z-index:2;padding:8px 16px;background:var(--s2);border:1px solid var(--line);border-radius:6px;color:var(--tx);font:600 13.5px 'Pretendard',sans-serif;cursor:pointer}
