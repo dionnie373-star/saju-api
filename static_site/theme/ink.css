@@ -90,3 +90,8 @@ html.ink #resTypCounts{flex-wrap:nowrap!important;gap:6px!important}
 html.ink .rt-clamp{max-height:250px;overflow:hidden;position:relative}
 html.ink .rt-clamp:after{content:"";position:absolute;left:0;right:0;bottom:0;height:90px;background:linear-gradient(rgba(22,22,22,0),#161616 70%);pointer-events:none}
 html.ink .rt-more{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);z-index:2;padding:8px 16px;background:var(--s2);border:1px solid var(--line);border-radius:6px;color:var(--tx);font:600 13.5px 'Pretendard',sans-serif;cursor:pointer}
+/* 2027 탭 야경 배너 */
+html.ink .y27-hero{width:100%;background:#0D0D0D;line-height:0}
+html.ink .y27-hero img{display:block;width:100%;height:auto;max-height:520px;object-fit:cover;object-position:center 40%}
+html.ink.tab-y27 #pricing{margin-top:-40px;position:relative}
+@media (max-width:700px){html.ink .y27-hero img{aspect-ratio:15/8}html.ink.tab-y27 #pricing{margin-top:-24px}}

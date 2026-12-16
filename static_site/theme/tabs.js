@@ -103,6 +103,15 @@
     if (resSec) { new MutationObserver(function () { setTimeout(clampTexts, 50); }).observe(resSec, { attributes: true, attributeFilter: ['style'] }); }
   }
 
+
+  /* 2027 탭 맨 위: 서울 겨울 야경 배너(글자 없음, 아래는 검정으로 흐려짐) */
+  var ALT = { de: 'Seoul im Winter bei Nacht', fr: 'Séoul en hiver, la nuit', es: 'Seúl en invierno, de noche', en: 'Seoul at night in winter' }[lang] || 'Seoul';
+  var hero27 = document.createElement('div');
+  hero27.className = 'y27-hero'; hero27.setAttribute('data-tabsec', 'y27'); hero27.setAttribute('data-ink-skip', '');
+  hero27.innerHTML = '<picture><source media="(max-width:700px)" srcset="/images/y27-mobile.webp"><img src="/images/y27-wide.webp" alt="" loading="lazy" decoding="async" width="1600" height="600"></picture>';
+  hero27.querySelector('img').alt = ALT;
+  wrap.insertBefore(hero27, pricing);
+
   var cur = null;
   function show(n, scroll) {
     if (n === cur) { if (scroll) { top(); } return; }
