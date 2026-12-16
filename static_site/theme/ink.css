@@ -103,3 +103,12 @@ html.ink .ink-big{order:0}
 html.ink #resCompatCard{order:3!important}
 html.ink.src-compat #resCompatCard{order:1!important}
 html.ink.src-compat #resUpsell{order:2!important}
+/* '내 2027' 카드 (FR/ES/EN은 tabs.js가 만들고, DE는 페이지 자체 카드) */
+html.ink #yr27{background:var(--s1);border:1px solid var(--line);border-left:4px solid var(--terra);border-radius:6px;padding:22px 22px 20px;flex-direction:column;gap:10px;box-sizing:border-box}
+html.ink #yr27 .y27-label{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mu)}
+html.ink #yr27 h3{margin:0;font-size:22px;font-weight:800;line-height:1.3;color:var(--tx)}
+html.ink #yr27 p{margin:0;font-size:15px;line-height:1.65;color:#CFCAC2}
+html.ink #yr27 .fade{position:relative;max-height:4.9em;overflow:hidden}
+html.ink #yr27 p.y27-foot{font-size:12px;line-height:1.5;color:#9A948B}
+html.ink.tab-y27 #pricing{display:flex!important}
+html.ink #pricing [style*="background: #211D1A"] span,html.ink #pricing [style*="background: #211D1A"] p{color:#F6E9E3!important}
