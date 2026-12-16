@@ -41,7 +41,9 @@ def test_free_report_upsell_matches_annual_product():
 
 
 def test_brand_headline_is_deutung_not_selbstreflexion():
-    assert "Koreanische Saju-Deutung" in SITE
+    # 2026-12-16: 사이트 방향을 '2027 운세(미래)' 중심으로 전환. 제목은 한국 사주 + 2027.
+    h1 = SITE.split("<h1", 1)[1].split("</h1>", 1)[0]
+    assert "Koreanisches Saju" in h1 and "2027" in h1
     assert "Kunst der Selbstreflexion" not in SITE
 
 
