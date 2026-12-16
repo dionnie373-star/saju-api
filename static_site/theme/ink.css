@@ -48,11 +48,11 @@ html.ink .ink-col.me{border:2px solid var(--terra)}
 html.ink .ink-col i{font-style:normal;font-family:'Pretendard','Apple SD Gothic Neo','Malgun Gothic',sans-serif!important;font-weight:800;font-size:clamp(34px,9vw,54px);line-height:1.08}
 html.ink .ink-col u{text-decoration:none;font-size:13px;letter-spacing:.12em;color:var(--mu)}
 html.ink .ink-col small{font-size:11.5px;color:var(--mu);letter-spacing:.04em;text-align:center}
-html.ink .ink-col em{font-style:normal;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--terra);font-weight:700;min-height:13px}
+html.ink .ink-col em{font-style:normal;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#E8735A;font-weight:700;min-height:13px}
 html.ink .ink-col.none i{color:#444}
 
 /* 연간 리포트 카드: 테라코타 한 곳만, 버튼은 흰색 */
-html.ink #pricing [style*="background: #211D1A"],html.ink #resUpsell [style*="background:#211D1A"]{background:var(--terra)!important}
+html.ink #pricing [style*="background: #211D1A"],html.ink #resUpsell [style*="background:#211D1A"]{background:#B23B26!important}
 html.ink #buyPaidBtn,html.ink #resBuyPaid{background:#fff!important;color:#111!important}
 /* 상태에 따라 색이 바뀌는 요소(JS 칠하기 이후 다시 밝아지는 것) */
 html.ink summary,html.ink summary:hover,html.ink details[open]>summary{background:var(--s2)!important;color:var(--tx)!important;border-color:var(--line)!important}
@@ -72,3 +72,9 @@ html.ink .tab-next a{display:block;width:100%;max-width:640px;box-sizing:border-
 html.ink .tab-next a:hover{background:var(--s1)}
 @media (max-width:420px){html.ink .palja-tabs{padding:0 4px}html.ink .palja-tabs a{font-size:14px}}
 html.ink.ink-tabs [data-tabsec],html.ink.ink-tabs [data-tabsec] [id]{scroll-margin-top:56px}
+html.ink #resCompatCard span:not(.cc-btn),html.ink #resCompatCard p,html.ink #resCompatCard div{color:#CFCAC2!important}html.ink #resCompatCard .cc-title,html.ink #resCompatCard [class*="display"]{color:var(--tx)!important}
+html.ink #resCompatCard span[style*="background"]:not(.cc-btn){color:#fff!important}
+/* 2027 맛보기 카드의 흐려지는 끝부분: 카드 바탕색(검정 톤)으로 */
+html.ink #yr27 .fade:after{background:linear-gradient(rgba(22,22,22,0),#161616)!important}
+/* 신뢰 정보 띠: 휴대폰에서 옆으로 넘치지 않게 줄바꿈 */
+@media (max-width:600px){html.ink .trust-row{flex-direction:column;align-items:flex-start;gap:8px;padding-left:24px;padding-right:24px}html.ink .trust-row span{white-space:normal;display:block}}

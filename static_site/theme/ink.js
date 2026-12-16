@@ -21,11 +21,12 @@
   function sat(c) { return (Math.max(c[0], c[1], c[2]) - Math.min(c[0], c[1], c[2])) / 255; }
   function set(el, p, v) { el.style.setProperty(p, v, 'important'); }
   var done = (typeof WeakSet !== 'undefined') ? new WeakSet() : { add: function () {}, has: function () { return false; } };
-  var SKIP = 'IMG,PICTURE,VIDEO,CANVAS,IFRAME,SCRIPT,STYLE,LINK,META,BR,SOURCE';
+  /* 정확히 일치로 비교(부분 문자열로 보면 P, A, B 같은 태그가 걸러져 버림) */
+  var SKIP = { IMG: 1, PICTURE: 1, VIDEO: 1, CANVAS: 1, IFRAME: 1, SCRIPT: 1, STYLE: 1, LINK: 1, META: 1, BR: 1, SOURCE: 1 };
 
   function paint(el) {
-    if (!el || el.nodeType !== 1 || SKIP.indexOf(el.tagName) >= 0) { return; }
-    if (done.has(el) || el.closest('.ink-big,.seoul-mark,[data-ink-skip],#buyPaidBtn,#resBuyPaid')) { return; }
+    if (!el || el.nodeType !== 1 || SKIP[el.tagName]) { return; }
+    if (done.has(el) || el.closest('.ink-big,.seoul-mark,[data-ink-skip],#buyPaidBtn,#resBuyPaid,#resCompatCard')) { return; }
     var svg = el.ownerSVGElement || el.tagName === 'svg';
     var cs = getComputedStyle(el), b = rgb(cs.backgroundColor), madeLight = false;
     if (!svg && cs.backgroundImage && cs.backgroundImage.indexOf('hanji') >= 0) { set(el, 'background-image', 'none'); }
@@ -38,12 +39,14 @@
       if (L > 0.5) { set(el, 'background-color', wide ? BG : (btn ? S2 : S1)); }
       else if (L > 0.2) { set(el, 'background-color', S2); }
       else if (L < 0.06 && b[3] > 0.9) {
-        if (btn && el.tagName !== 'SUMMARY') { set(el, 'background-color', '#EDEAE4'); set(el, 'color', '#111'); madeLight = true; }
+        if (btn && el.tagName !== 'SUMMARY' && !el.closest('.lang-sw')) { set(el, 'background-color', '#EDEAE4'); set(el, 'color', '#111'); madeLight = true; }
         else if (!(el.getAttribute('role') === 'dialog' || cs.position === 'fixed')) { set(el, 'background-color', S1); }
       }
     }
     if (!madeLight && !svg) {
       var c = rgb(cs.color);
+      /* 테라코타 글자(링크 등)는 검정 바탕에서 어두워서 한 단계 밝게 */
+      if (c && c[0] > 150 && c[0] < 225 && c[1] < 110 && c[2] < 80 && lum(bgUnder(el)) < 0.05) { set(el, 'color', '#E8735A'); }
       if (c && sat(c) < 0.15) {
         var lc = lum(c);
         if (lc < 0.03) { set(el, 'color', '#EDEAE4'); } else if (lc < 0.09) { set(el, 'color', '#CFCAC2'); } else if (lc < 0.45) { set(el, 'color', '#9A948B'); }
@@ -59,11 +62,15 @@
       if (cs.boxShadow && cs.boxShadow !== 'none') { set(el, 'box-shadow', 'none'); }
     }
   }
+  function bgUnder(el) {
+    while (el && el.nodeType === 1) { var b = rgb(getComputedStyle(el).backgroundColor); if (b && b[3] > 0.5) { return b; } el = el.parentElement; }
+    return [13, 13, 13, 1];
+  }
   function paintTree(node) {
     if (!node || node.nodeType !== 1) { return; }
-    paint(node);
+    try { paint(node); } catch (e) {}
     var all = node.getElementsByTagName('*');
-    for (var i = 0; i < all.length; i++) { paint(all[i]); }
+    for (var i = 0; i < all.length; i++) { try { paint(all[i]); } catch (e) {} }
   }
 
   function mark() {
