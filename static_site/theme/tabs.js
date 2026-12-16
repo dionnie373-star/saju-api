@@ -112,6 +112,13 @@
   hero27.querySelector('img').alt = ALT;
   wrap.insertBefore(hero27, pricing);
 
+
+  /* 무료 결과: '내 2027'(맛보기 + 연간 리포트)을 성격 설명보다 먼저 */
+  var up = document.getElementById('resUpsell'), typ = document.getElementById('resTyp');
+  if (up && typ && typ.parentNode && (up.compareDocumentPosition(typ) & Node.DOCUMENT_POSITION_PRECEDING)) {
+    typ.parentNode.insertBefore(up, typ);
+  }
+
   var cur = null;
   function show(n, scroll) {
     if (n === cur) { if (scroll) { top(); } return; }

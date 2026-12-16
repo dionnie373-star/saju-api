@@ -95,3 +95,11 @@ html.ink .y27-hero{width:100%;background:#0D0D0D;line-height:0}
 html.ink .y27-hero img{display:block;width:100%;height:auto;max-height:520px;object-fit:cover;object-position:center 40%}
 html.ink.tab-y27 #pricing{margin-top:-40px;position:relative}
 @media (max-width:700px){html.ink .y27-hero img{aspect-ratio:15/8}html.ink.tab-y27 #pricing{margin-top:-24px}}
+html.ink #resTypNote{display:none!important}
+/* 무료 결과 순서: 제목 → 여덟 글자 → 내 2027(맛보기+연간 리포트) → 성격 설명 */
+html.ink #resTyp~*, html.ink #resTyp{order:2}
+html.ink #resUpsell{order:1!important}
+html.ink .ink-big{order:0}
+html.ink #resCompatCard{order:3!important}
+html.ink.src-compat #resCompatCard{order:1!important}
+html.ink.src-compat #resUpsell{order:2!important}

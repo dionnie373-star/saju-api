@@ -92,7 +92,8 @@
     var box = document.querySelector('.ink-big');
     if (!box) {
       box = document.createElement('div'); box.className = 'ink-big';
-      var anchor = document.getElementById('resTyp') || P;
+      var up = document.getElementById('resUpsell'), typ = document.getElementById('resTyp');
+      var anchor = (up && typ && (up.compareDocumentPosition(typ) & Node.DOCUMENT_POSITION_FOLLOWING)) ? up : (typ || P);
       anchor.parentNode.insertBefore(box, anchor);
     }
     box.textContent = '';
