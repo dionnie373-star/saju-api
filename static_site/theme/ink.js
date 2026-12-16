@@ -8,10 +8,10 @@
   if (!root.classList.contains('ink')) { return; }
   var lang = (root.getAttribute('lang') || 'de').slice(0, 2);
   var T = {
-    de: { mark: 'Koreanisches Saju', big: 'Deine acht Zeichen', me: 'Du' },
-    fr: { mark: 'Saju coréen', big: 'Tes huit caractères', me: 'Toi' },
-    es: { mark: 'Saju coreano', big: 'Tus ocho caracteres', me: 'Tú' },
-    en: { mark: 'Korean Saju', big: 'Your eight characters', me: 'You' }
+    de: { mark: 'Acht Zeichen', big: 'Deine acht Zeichen', me: 'Du' },
+    fr: { mark: 'Huit caractères', big: 'Tes huit caractères', me: 'Toi' },
+    es: { mark: 'Ocho caracteres', big: 'Tus ocho caracteres', me: 'Tú' },
+    en: { mark: 'Eight characters', big: 'Your eight characters', me: 'You' }
   }[lang] || { mark: 'Saju', big: '', me: '' };
 
   var BG = '#0D0D0D', S1 = '#161616', S2 = '#1F1F1F', LINE = '#2B2B2B';
