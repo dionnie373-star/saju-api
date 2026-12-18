@@ -21,14 +21,14 @@ KO = {"wood": "나무", "fire": "불", "earth": "흙", "metal": "쇠", "water": 
 ORDER = ["wood", "fire", "earth", "metal", "water"]
 
 TXT = {
-    "de": {"head": "Mein Saju-Profil", "day": "Tageselement", "type": "{n}-Typ", "dist": "Meine fünf Elemente",
-           "hook": "Welcher Elementetyp bist du?", "host": "palja.de", "note": "Zur Unterhaltung und als Orientierung"},
-    "fr": {"head": "Mon profil Saju", "day": "Élément du jour", "type": "Type {n}", "dist": "Mes cinq éléments",
-           "hook": "Quel est ton type d'éléments ?", "host": "palja.fr", "note": "Pour le plaisir et la réflexion"},
-    "es": {"head": "Mi perfil Saju", "day": "Elemento del día", "type": "Tipo {n}", "dist": "Mis cinco elementos",
-           "hook": "¿Cuál es tu tipo de elementos?", "host": "palja.es", "note": "Para entretenimiento y reflexión"},
-    "en": {"head": "My Saju profile", "day": "Day element", "type": "{n} type", "dist": "My five elements",
-           "hook": "What's your element type?", "host": "palja.one", "note": "For entertainment and personal orientation"},
+    "de": {"head": "Mein Saju-Ausblick 2027", "day": "Tageselement", "type": "{n}-Typ", "dist": "Meine fünf Elemente",
+           "y27": "2027 · {n} × Feuer & Erde", "hook": "Und bei dir?", "host": "palja.de", "note": "Zur Unterhaltung und als Orientierung"},
+    "fr": {"head": "Mon aperçu Saju 2027", "day": "Élément du jour", "type": "Type {n}", "dist": "Mes cinq éléments",
+           "y27": "2027 · {n} × Feu & Terre", "hook": "Et chez toi ?", "host": "palja.fr", "note": "Pour le plaisir et la réflexion"},
+    "es": {"head": "Mi panorama Saju 2027", "day": "Elemento del día", "type": "Tipo {n}", "dist": "Mis cinco elementos",
+           "y27": "2027 · {n} × Fuego y Tierra", "hook": "¿Y en ti?", "host": "palja.es", "note": "Para entretenimiento y reflexión"},
+    "en": {"head": "My Saju outlook 2027", "day": "Day element", "type": "{n} type", "dist": "My five elements",
+           "y27": "2027 · {n} × Fire & Earth", "hook": "And yours?", "host": "palja.one", "note": "For entertainment and personal orientation"},
 }
 
 
@@ -181,8 +181,9 @@ def render_card(view, lang="de"):
         d.text((cx, 1127), str(n), font=_wb(30), fill=COLORS[key] if n else FAINT, anchor="mm")
 
     # 하단: 광고처럼 보이지 않게 작은 서명 한 줄
-    d.text((W // 2, 1206), t["hook"], font=_ws(32), fill=MUTE, anchor="mm")
-    d.text((W // 2, 1250), t["host"], font=_wb(34), fill=RED, anchor="mm")
+    day_name = names.get(day_key, "")
+    d.text((W // 2, 1200), t["y27"].format(n=day_name), font=_fr(40), fill=INK, anchor="mm")
+    d.text((W // 2, 1242), t["hook"] + "  " + t["host"], font=_wb(30), fill=RED, anchor="mm")
     d.text((W // 2, 1300), t["note"], font=_ws(20), fill=FAINT, anchor="mm")
 
     buf = io.BytesIO()

@@ -18,16 +18,16 @@ ORDER = typen.ORDER
 _CODE_RE = re.compile(r"^[0-8]{5}[0-4]$")
 
 UI = {
-    "de": {"title": "Dein Elementetyp", "cta": "Finde deinen Elementetyp – kostenlos", "cta_sub": "Dein Profil in 10 Sekunden, ohne E-Mail.",
+    "de": {"title": "Dein Elementetyp", "cta": "Dein Ausblick auf 2027 – kostenlos", "cta_sub": "In 10 Sekunden, ohne E-Mail.", "pair": "Und ihr beide? Zum Paar-Check →", "pair_href": "/?src=share-pair#kompatibilitaet",
            "counts": "Die fünf Elemente", "privacy": "Datenschutz", "note_h": "Hinweis", "type_of": "Elementetyp",
            "alt": "Karte: {name}", "lang": "de", "privacy_href": "/datenschutz"},
-    "en": {"title": "Your element type", "cta": "Find your element type – free", "cta_sub": "Your profile in 10 seconds, no email needed.",
+    "en": {"title": "Your element type", "cta": "Your 2027 outlook – free", "cta_sub": "In 10 seconds, no email needed.", "pair": "And the two of you? To the Couple Check →", "pair_href": "/?src=share-pair#compatibility",
            "counts": "The five elements", "privacy": "Privacy", "note_h": "Note", "type_of": "Element type",
            "alt": "Card: {name}", "lang": "en", "privacy_href": "/en/privacy"},
-    "fr": {"title": "Ton type d'éléments", "cta": "Découvre ton type d'éléments – gratuit", "cta_sub": "Ton profil en 10 secondes, sans e-mail.",
+    "fr": {"title": "Ton type d'éléments", "cta": "Ton aperçu 2027 – gratuit", "cta_sub": "En 10 secondes, sans e-mail.", "pair": "Et vous deux ? Vers le test de couple →", "pair_href": "/?src=share-pair#compatibilite",
            "counts": "Les cinq éléments", "privacy": "Confidentialité", "note_h": "Remarque", "type_of": "Type d'éléments",
            "alt": "Carte : {name}", "lang": "fr", "privacy_href": "/datenschutz"},
-    "es": {"title": "Tu tipo de elementos", "cta": "Descubre tu tipo de elementos – gratis", "cta_sub": "Tu perfil en 10 segundos, sin correo.",
+    "es": {"title": "Tu tipo de elementos", "cta": "Tu panorama 2027 – gratis", "cta_sub": "En 10 segundos, sin correo.", "pair": "¿Y vosotros dos? Al test de pareja →", "pair_href": "/?src=share-pair#compatibilidad",
            "counts": "Los cinco elementos", "privacy": "Privacidad", "note_h": "Nota", "type_of": "Tipo de elementos",
            "alt": "Tarjeta: {name}", "lang": "es", "privacy_href": "/datenschutz"},
 }
@@ -140,6 +140,7 @@ footer{margin-top:18px;font-size:12.5px;text-align:center}footer a{color:#8A8074
 <h1>%(name)s</h1><p class="sub">%(subtitle)s</p><p class="line">%(line)s</p>
 <ul aria-label="%(counts_h)s">%(bars)s</ul><ul class="miss">%(miss)s</ul></div>
 <a class="cta" href="/?src=share">%(cta)s</a><p class="cta-sub">%(cta_sub)s</p>
+<p class="cta-sub"><a href="%(pair_href)s" style="color:#C1442E;font-weight:600">%(pair)s</a></p>
 <p class="note">%(note)s</p>
 <footer><a href="%(privacy_href)s">%(privacy)s</a></footer>
 </main>
@@ -147,7 +148,7 @@ footer{margin-top:18px;font-size:12.5px;text-align:center}footer a{color:#8A8074
 </body></html>""" % {
         "lang": ui["lang"], "title": e(ui["title"]), "name": e(ct["name"]), "line": e(ct["line"]), "img": e(img_url),
         "code": code, "alt": e(ui["alt"].format(name=ct["name"])), "subtitle": e(ct["subtitle"]), "counts_h": e(ui["counts"]),
-        "bars": bars, "miss": miss, "cta": e(ui["cta"]), "cta_sub": e(ui["cta_sub"]), "note": e(ct["note"]),
+        "bars": bars, "miss": miss, "cta": e(ui["cta"]), "cta_sub": e(ui["cta_sub"]), "pair": e(ui["pair"]), "pair_href": e(ui["pair_href"]), "note": e(ct["note"]),
         "privacy_href": e(ui["privacy_href"]), "privacy": e(ui["privacy"]),
     }
     return _noindex(Response(page, mimetype="text/html"))
