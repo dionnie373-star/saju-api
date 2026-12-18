@@ -1444,23 +1444,33 @@ def google_site_verification():
     return Response("google-site-verification: googlee92931cdec1b5838.html", mimetype="text/html")
 
 
+def _guide_urls(sub, folder, prefix):
+    """가이드 폴더의 html들을 사이트맵 경로로(색인 페이지 + 각 가이드)."""
+    d = os.path.join(STATIC_SITE_DIR, sub, folder)
+    try:
+        names = sorted(f[:-5] for f in os.listdir(d) if f.endswith(".html") and f != "index.html")
+    except OSError:
+        return []
+    return [f"{prefix}/"] + [f"{prefix}/{n}" for n in names]
+
+
 @app.route("/sitemap.xml", methods=["GET"])
 def sitemap_xml():
     if _is_one_host():
-        urls = ["", "en/privacy", "en/legal-notice", "en/terms", "en/refund"]
+        urls = ["", "en/privacy", "en/legal-notice", "en/terms", "en/refund"] + _guide_urls("en", "guides", "en/guides")
         body = "".join(f"<url><loc>https://palja.one/{u}</loc></url>" for u in urls)
         return Response('<?xml version="1.0" encoding="UTF-8"?>'
                         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + body + "</urlset>",
                         mimetype="application/xml")
     if _is_es_host():
         d = _es_domain()
-        urls = ["", "aviso-legal", "condiciones", "privacidad", "desistimiento", "contacto"]
+        urls = ["", "aviso-legal", "condiciones", "privacidad", "desistimiento", "contacto"] + _guide_urls("es", "guias", "guias")
         body = "".join(f"<url><loc>https://{d}/{u}</loc></url>" for u in urls)
         return Response('<?xml version="1.0" encoding="UTF-8"?>'
                         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + body + "</urlset>",
                         mimetype="application/xml")
     if _is_fr_host():
-        urls = ["", "mentions-legales", "cgv", "confidentialite", "retractation", "contact"]
+        urls = ["", "mentions-legales", "cgv", "confidentialite", "retractation", "contact"] + _guide_urls("fr", "guides", "guides")
         body = "".join(f"<url><loc>https://palja.fr/{u}</loc></url>" for u in urls)
         return Response('<?xml version="1.0" encoding="UTF-8"?>'
                         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + body + "</urlset>",
