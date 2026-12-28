@@ -51,7 +51,7 @@ def page(lang, mod, mods, key):
 <meta property="og:title" content="{esc(A["title"])}">
 <meta property="og:description" content="{esc(A["desc"])}">
 <meta property="og:url" content="{me}">
-<meta property="og:image" content="https://palja.de/images/og-image.jpg">
+<meta property="og:image" content="https://palja.de/images/og-image-{lang}.jpg">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
 <script type="application/ld+json">{ld}</script>
