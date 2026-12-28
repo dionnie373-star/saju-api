@@ -1029,6 +1029,7 @@ html.src-compat #resCompatCard.slim .cc-btn{background:#C1442E!important;color:#
     var f = formData();
     if (!f.birth_date) { ev('val_err'); setStatus('error', L.err_date); return; }
     ev('submit');
+    try { if (window.paljaEvOnce) { paljaEvOnce('submit_u'); } } catch (e) {}
     setStatus('loading');
     try {
       var res = await fetch(API_BASE + '/profile', {
@@ -1153,7 +1154,7 @@ html.src-compat #resCompatCard.slim .cc-btn{background:#C1442E!important;color:#
   window.paljaEv = function (ev) {
     _paljaPost('/api/ev', { ev: ev, src: (paljaSrc() || '').toLowerCase() });
     /* Mobile-Variante (<=640px) der Kern-Ereignisse; Desktop = gesamt minus _m. */
-    try { if (window.matchMedia('(max-width:640px)').matches && /^(hero_v2|view_form|start|taste|submit|res_ok|yr_start|yr_show)$/.test(ev)) { _paljaPost('/api/ev', { ev: ev + '_m', src: (paljaSrc() || '').toLowerCase() }); } } catch (e) {}
+    try { if (window.matchMedia('(max-width:640px)').matches && /^(hero_v2|view_form|start|taste|submit|res_ok|yr_start|yr_show|human|submit_u)$/.test(ev)) { _paljaPost('/api/ev', { ev: ev + '_m', src: (paljaSrc() || '').toLowerCase() }); } } catch (e) {}
   };
   try { window.paljaEv('hero_v2'); } catch (e) {}
   try {
@@ -1164,6 +1165,12 @@ html.src-compat #resCompatCard.slim .cc-btn{background:#C1442E!important;color:#
     var seen = {};
     function once(ev) { if (seen[ev]) { return; } seen[ev] = 1; window.paljaEv(ev); }
     window.paljaEvOnce = once;
+    /* 사람 활동 신호: 첫 스크롤/터치/마우스 이동/키 입력 시 페이지당 1회 (크롤러·미리보기 분리용, 개인정보 없음) */
+    (function () {
+      var hs = ['scroll', 'touchstart', 'mousemove', 'keydown', 'pointerdown'];
+      function h() { once('human'); hs.forEach(function (n) { window.removeEventListener(n, h, true); }); }
+      hs.forEach(function (n) { window.addEventListener(n, h, { capture: true, passive: true, once: false }); });
+    })();
     var ids = { birthdate: 1, birthtime: 1, birthplace: 1, email: 1, gender: 1, interest: 1 };
     document.addEventListener('focusin', function (e) { if (e.target && ids[e.target.id]) { once('start'); } });
     var bd = document.getElementById('birthdate');
