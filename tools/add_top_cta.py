@@ -54,7 +54,7 @@ Q = {
   "fr": "Quelle paire du cycle de 60 est votre année de naissance ?",
   "en": "Which pair of the 60-year cycle is your birth year?"},
 }
-GROUP = {"neujahr-2027": "date", "feuer-schaf": "date", "horoskop-2027": "horoskop", "tierzeichen": "zodiac",
+GROUP = {"seollal": "date", "neujahr-2027": "date", "feuer-schaf": "date", "horoskop-2027": "horoskop", "tierzeichen": "zodiac",
          "ddi": "zodiac", "fuenf-elemente": "elements", "vier-saeulen": "pillars", "ilju": "pillars",
          "saju-bazi": "pillars", "yin-yang": "yinyang", "gapja": "gapja"}
 STYLE = 'style="margin:18px 0 6px;padding:12px 16px;background:#F3EEE4;border:1px solid #E4DCCF;border-radius:10px;font-size:15px;line-height:1.5"'

@@ -97,4 +97,14 @@
   <url><loc>https://palja.de/wissen/hahn-2027-koreanisches-horoskop</loc></url>
   <url><loc>https://palja.de/wissen/hund-2027-koreanisches-horoskop</loc></url>
   <url><loc>https://palja.de/wissen/schwein-2027-koreanisches-horoskop</loc></url>
+  <url>
+    <loc>https://palja.de/wissen/seollal-koreanisches-neujahr</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://palja.es/guias/seollal-ano-nuevo-coreano</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
 </urlset>
