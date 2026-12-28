@@ -25,11 +25,11 @@ REL = {
         "Mismo elemento que el año: fuego con fuego.",
         "El fuego alimenta la tierra: en el ciclo de los elementos el año alimenta a tu elemento."]}
 UI = {
- "de": dict(label="Dein Geburtsdatum", btn="Vergleichen", west="Westliche Astrologie", saju="Koreanisches Saju", west_l="Sternzeichen (nach dem Sonnenstand)", saju_l="Jahr im Saju", sajuyear="Saju-Jahr",
+ "de": dict(fmt="{e}-{a}", label="Dein Geburtsdatum", btn="Vergleichen", west="Westliche Astrologie", saju="Koreanisches Saju", west_l="Sternzeichen (nach dem Sonnenstand)", saju_l="Jahr im Saju", sajuyear="Saju-Jahr",
    cusp_w="Grenzfall: An diesem Tag wechselt das Sternzeichen, je nach Jahr und Uhrzeit gilt das vorherige oder das nächste.", cusp_s="Grenzfall: Das Saju-Jahr beginnt mit Lichun um den 4. Februar, der genaue Zeitpunkt ändert sich jährlich. Rund um diese Tage braucht es die Uhrzeit.",
    prev="Dein Saju-Jahr ist noch das Vorjahr, weil Lichun erst um den 4. Februar kommt.", y27="2027 ist das Jahr 丁未, Feuer-Schaf (Feuer, Yin).", relh="Dein Element im Kreislauf mit dem Feuer von 2027", relnote="Das beschreibt nur die Struktur des Elemente-Kreislaufs, keine Vorhersage.",
    more="Mehr als das Jahr zeigt dein ganzes Profil: Monat, Tag und Uhrzeit. Kostenlos und ohne E-Mail.", go="Mein Saju-Profil ansehen", err="Bitte ein gültiges Datum eingeben.", home="/", src="cta-sternzeichen-saju-tool"),
- "es": dict(label="Tu fecha de nacimiento", btn="Comparar", west="Astrología occidental", saju="Saju coreano", west_l="Signo (según la posición del Sol)", saju_l="Año en el Saju", sajuyear="Año Saju",
+ "es": dict(fmt="{a} de {e}", label="Tu fecha de nacimiento", btn="Comparar", west="Astrología occidental", saju="Saju coreano", west_l="Signo (según la posición del Sol)", saju_l="Año en el Saju", sajuyear="Año Saju",
    cusp_w="Caso límite: ese día cambia el signo; según el año y la hora vale el anterior o el siguiente.", cusp_s="Caso límite: el año del Saju empieza con Ipchun hacia el 4 de febrero y el momento exacto cambia cada año. Alrededor de esos días hace falta la hora.",
    prev="Tu año de Saju sigue siendo el anterior, porque Ipchun llega hacia el 4 de febrero.", y27="2027 es el año 丁未, Cabra de Fuego (fuego, yin).", relh="Tu elemento en el ciclo con el fuego de 2027", relnote="Esto solo describe la estructura del ciclo de elementos, no es una predicción.",
    more="Más que el año, tu perfil completo muestra mes, día y hora. Gratis y sin correo.", go="Ver mi perfil Saju", err="Introduce una fecha válida.", home="/es/", src="cta-sternzeichen-saju-tool")}
@@ -135,7 +135,7 @@ function run(){
  var pol=L.pol[sy%2==0?0:1];
  var h='<div class="grid">'
   +'<div class="card"><small>'+L.west+'</small><b>'+esc(L.signs[sign(mo,d)])+'</b><span>'+L.west_l+'</span></div>'
-  +'<div class="card"><small>'+L.saju+'</small><b>'+esc(L.elem[ei]+' '+animal)+'</b><span>'+L.sajuyear+' '+sy+' · '+esc(L.elem[ei])+', '+esc(pol)+'</span></div></div>';
+  +'<div class="card"><small>'+L.saju+'</small><b>'+esc(L.fmt.replace('{e}',L.elem[ei]).replace('{a}',animal))+'</b><span>'+L.sajuyear+' '+sy+' · '+esc(L.elem[ei])+', '+esc(pol)+'</span></div></div>';
  if(cusp(mo,d))h+='<p class="msg">'+L.cusp_w+'</p>';
  if(mo==2&&d>=3&&d<=5)h+='<p class="msg">'+L.cusp_s+'</p>';
  else if(early)h+='<p class="msg">'+L.prev+'</p>';
