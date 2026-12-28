@@ -2115,6 +2115,16 @@ def admin_dashboard():
         _tag = " ← 병목" if _i == _worst_i else ""
         fun_rows += (f"<tr{_hot}><td>{e(_lbl)}{e(_tag)}</td><td>{_n}</td><td>{e(_rate)}</td><td>{e(_lost)}</td>"
                      f'<td style="width:38%"><div style="background:#c1442e;height:12px;width:{_w:.1f}%;min-width:2px;border-radius:6px"></div></td></tr>')
+    # 0-b) 비정상 세션 의심 표시(집계는 바꾸지 않음): 하루·한 사이트에서 서로 다른 seo-/cta- src가 각 1건씩 6개 이상이면
+    #      한 세션이 가이드를 연달아 따라간(크롤러·자동 도구) 패턴일 수 있다. 쿠키·IP를 저장하지 않으므로 추정치다.
+    sus_rows = ""
+    sus_total = 0
+    for d in all_days:
+        for s_ in SITES:
+            ones = [k[2] for k, n in hv.items() if k[0] == d and k[1] == s_ and n == 1 and k[2].startswith(("seo-", "cta-"))]
+            if len(ones) >= 6:
+                sus_total += len(ones)
+                sus_rows += td(d, SITE_LABEL[s_], hv_sum(day=d, site=s_), len(ones), hv_sum(day=d, site=s_) - len(ones))
     ts = fr_sum(); tv = hv_sum(); to = ev_sum(ev=("order_paid",)) + sum(legacy_orders.values())
     page = f"""<!doctype html><html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
@@ -2130,6 +2140,7 @@ th,td{{text-align:right;padding:6px 8px;border-bottom:1px solid #d9cfbd}} th:fir
 <p><small>참고: 무료 프로필 신청 {ts}건은 신청 DB 기준이라 위 이벤트 집계와 기간·기준이 달라 깔때기에 넣지 않았어요(이벤트 기록이 시작되기 전의 신청이 포함될 수 있음).</small></p>
 <h2>사이트별 합계</h2><div class="w"><table>{th("사이트","페이지뷰","무료 프로필","구매 관련 이벤트 횟수(중복 포함)","결제 완료")}{tot_rows}</table></div>
 <h2>일별 접속자(페이지뷰) · 사이트별</h2><div class="w"><table>{th("날짜","DE","EN","FR","ES","합계","무료","구매 관련 이벤트 횟수(중복 포함)","결제 완료(신규)","주문(기존 합계)")}{day_rows or '<tr><td colspan=10>–</td></tr>'}</table></div>
+<h2>비정상 세션 의심 <small>(하루·한 사이트에서 서로 다른 seo-/cta- 경로가 각 1건씩 6개 이상 = 한 세션이 연달아 열었을 가능성. 추정치이며 위 집계 숫자는 바꾸지 않음. 의심 합계 {sus_total}건)</small></h2><div class="w"><table>{th("날짜","사이트","그날 페이지뷰","의심 건수","의심 제외 시(근사)")}{sus_rows or '<tr><td colspan=5>해당 없음</td></tr>'}</table></div>
 <h2>접속 루트(src) × 사이트 (페이지뷰)</h2><div class="w"><table>{th("src","DE","EN","FR","ES","합계")}{src_rows or '<tr><td colspan=6>–</td></tr>'}</table></div>
 <h2>구매 단계별 진행 현황 · 사이트별(누적)</h2><div class="w"><table>{th("단계","DE","EN","FR","ES","합계")}{step_rows}</table></div>
 <h2>궁합 흐름 · 사이트별(누적)</h2><div class="w"><table>{th("단계","DE","EN","FR","ES","합계")}{cp_rows}</table></div>
