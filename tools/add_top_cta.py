@@ -48,13 +48,18 @@ Q = {
   "es": "¿Cómo se reparten el yin y el yang en tu perfil?",
   "fr": "Comment le yin et le yang se répartissent-ils dans votre profil ?",
   "en": "How are yin and yang spread across your profile?"},
+ "compare": {
+  "de": "Dein Sternzeichen kennst du. Welches Element steht in deinem Saju daneben?",
+  "es": "Tu signo ya lo conoces. ¿Qué elemento lo acompaña en tu Saju?",
+  "fr": "Vous connaissez votre signe. Quel élément l'accompagne dans votre Saju ?",
+  "en": "You know your sign. Which element sits beside it in your Saju?"},
  "gapja": {
   "de": "Welches Jahrespaar im 60er-Zyklus ist dein Geburtsjahr?",
   "es": "¿Qué pareja del ciclo de 60 es tu año de nacimiento?",
   "fr": "Quelle paire du cycle de 60 est votre année de naissance ?",
   "en": "Which pair of the 60-year cycle is your birth year?"},
 }
-GROUP = {"seollal": "date", "neujahr-2027": "date", "feuer-schaf": "date", "horoskop-2027": "horoskop", "tierzeichen": "zodiac",
+GROUP = {"sternzeichen-saju": "compare", "seollal": "date", "neujahr-2027": "date", "feuer-schaf": "date", "horoskop-2027": "horoskop", "tierzeichen": "zodiac",
          "ddi": "zodiac", "fuenf-elemente": "elements", "vier-saeulen": "pillars", "ilju": "pillars",
          "saju-bazi": "pillars", "yin-yang": "yinyang", "gapja": "gapja"}
 STYLE = 'style="margin:18px 0 6px;padding:12px 16px;background:#F3EEE4;border:1px solid #E4DCCF;border-radius:10px;font-size:15px;line-height:1.5"'
