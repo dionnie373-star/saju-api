@@ -1901,7 +1901,7 @@ _EV_ALLOWED = {"view_form", "taste", "start", "val_err", "submit", "ok", "err", 
                # 디자인 초안 (2026-12-16): 결과 화면의 개인화된 2027 맛보기 카드 노출
                "yr27_view", "tab_y27", "tab_pair",
                # 측정 정비 (2026-12-28): 사람 활동(스크롤·터치·마우스·키 첫 입력, 페이지당 1회)과 중복 없는 제출
-               "human", "human_m", "submit_u", "submit_u_m"}
+               "human", "human_m", "submit_u", "submit_u_m", "view_form_h", "view_form_h_m"}
 
 
 @app.route("/api/ev", methods=["POST"])
@@ -2056,7 +2056,9 @@ def admin_dashboard():
             vfm, stm = ev_sum(day=d, ev=("view_form_m",)), ev_sum(day=d, ev=("start_m",))
             mob = [vfm, stm, _pct(stm, vfm), vf - vfm, st - stm, _pct(st - stm, vf - vfm)]
         hu, hum, su = (ev_sum(day=d, ev=(x,)) for x in ("human", "human_m", "submit_u"))
-        h2_rows += td(d, phase, hv2, vf, st, _pct(st, vf), sb, *mob, ys, yh, hu, hum, su)
+        vfh, vfhm = ev_sum(day=d, ev=("view_form_h",)), ev_sum(day=d, ev=("view_form_h_m",))
+        h2_rows += td(d, phase, hv2, vf, st, _pct(st, vf), sb, *mob, ys, yh, hu, hum, su,
+                      vfh, vfhm, vfh - vfhm, _pct(st, vfh))
     # 5-b) 궁합 전용 흐름(사이트별 누적). 일반 사주 흐름과 같은 방문자에서 시작하므로 따로 페이지를 나누지 않고 한 블록으로 보여 준다.
     cp_steps = [
         ("연도 띠 입구: 결과 표시", lambda s: ev_sum(site=s, ev=("yr_show",))),
@@ -2151,7 +2153,7 @@ th,td{{text-align:right;padding:6px 8px;border-bottom:1px solid #d9cfbd}} th:fir
 <h2>일별 공유 카드</h2><div class="w"><table>{th("날짜","카드 표시","공유 행동","공유 링크 열람","메인 방문(src=share)")}{sh_day_rows or '<tr><td colspan=5>–</td></tr>'}</table></div>
 <h2>일별 구매 단계 · 사이트별</h2><div class="w"><table>{th("날짜","사이트","페이지뷰","폼 보임","무료","유료 안내 보임","구매 관련 이벤트 횟수(중복 포함)","결제 완료")}{dfun_rows or '<tr><td colspan=8>–</td></tr>'}</table></div>
 <h2>구매 클릭 × 접속 루트(src) · 날짜별 <small>(src는 이미 저장돼 있어 과거 건도 표시됨. 시각은 저장하지 않음)</small></h2><div class="w"><table>{th("날짜","사이트","src","이벤트","횟수")}{buy_src_rows or '<tr><td colspan=5>–</td></tr>'}</table></div>
-<h2>히어로 v2 전/후 · 모바일/데스크톱 <small>(배포 2026-11-21 KST 오전. 시작률 = 입력 시작 ÷ 폼 보임. hero_v2 = 새 버전 로드 수)</small></h2><div class="w"><table>{th("날짜","구분","hero_v2","폼 보임","입력 시작","시작률","제출","모바일 폼","모바일 시작","모바일 시작률","데스크톱 폼","데스크톱 시작","데스크톱 시작률","연도 입력 시작","연도 결과","사람 활동(human)","└모바일","제출(중복 없음)")}{h2_rows or '<tr><td colspan=18>–</td></tr>'}</table></div>
+<h2>히어로 v2 전/후 · 모바일/데스크톱 <small>(배포 2026-11-21 KST 오전. 시작률 = 입력 시작 ÷ 폼 보임. hero_v2 = 새 버전 로드 수)</small></h2><div class="w"><table>{th("날짜","구분","hero_v2","폼 보임","입력 시작","시작률","제출","모바일 폼","모바일 시작","모바일 시작률","데스크톱 폼","데스크톱 시작","데스크톱 시작률","연도 입력 시작","연도 결과","사람 활동(human)","└모바일","제출(중복 없음)","폼 봄+사람활동","└모바일","└데스크톱","시작률(사람활동 기준)")}{h2_rows or '<tr><td colspan=22>–</td></tr>'}</table></div>
 <p><small>페이지뷰 = JS 비콘 집계(봇 제외). 쿠키·IP 미저장이라 순방문자 수는 없음.
 사이트 구분은 이번 배포 이후부터 정확함: 호스트(palja.fr/palja.es/palja.one)와 /en 경로로 분류하며, 배포 이전 기록은 전부 DE로 표시됨(FR/ES 도메인 방문이 섞여 있을 수 있음).
 EN은 palja.de/en과 palja.one을 합산. 무료 프로필은 신청 언어 기준.

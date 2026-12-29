@@ -1154,7 +1154,7 @@ html.src-compat #resCompatCard.slim .cc-btn{background:#C1442E!important;color:#
   window.paljaEv = function (ev) {
     _paljaPost('/api/ev', { ev: ev, src: (paljaSrc() || '').toLowerCase() });
     /* Mobile-Variante (<=640px) der Kern-Ereignisse; Desktop = gesamt minus _m. */
-    try { if (window.matchMedia('(max-width:640px)').matches && /^(hero_v2|view_form|start|taste|submit|res_ok|yr_start|yr_show|human|submit_u)$/.test(ev)) { _paljaPost('/api/ev', { ev: ev + '_m', src: (paljaSrc() || '').toLowerCase() }); } } catch (e) {}
+    try { if (window.matchMedia('(max-width:640px)').matches && /^(hero_v2|view_form|start|taste|submit|res_ok|yr_start|yr_show|human|submit_u|view_form_h)$/.test(ev)) { _paljaPost('/api/ev', { ev: ev + '_m', src: (paljaSrc() || '').toLowerCase() }); } } catch (e) {}
   };
   try { window.paljaEv('hero_v2'); } catch (e) {}
   try {
@@ -1163,7 +1163,11 @@ html.src-compat #resCompatCard.slim .cc-btn{background:#C1442E!important;color:#
   } catch (e) {}
   (function () {
     var seen = {};
-    function once(ev) { if (seen[ev]) { return; } seen[ev] = 1; window.paljaEv(ev); }
+    function once(ev) {
+      if (seen[ev]) { return; } seen[ev] = 1; window.paljaEv(ev);
+      /* 폼이 보였고(view_form) 사람 활동(human)도 있었던 페이지 로드 = view_form_h (크롤러·미리보기 제외 기준) */
+      if ((ev === 'view_form' || ev === 'human') && seen.view_form && seen.human && !seen.view_form_h) { seen.view_form_h = 1; window.paljaEv('view_form_h'); }
+    }
     window.paljaEvOnce = once;
     /* 사람 활동 신호: 첫 스크롤/터치/마우스 이동/키 입력 시 페이지당 1회 (크롤러·미리보기 분리용, 개인정보 없음) */
     (function () {
