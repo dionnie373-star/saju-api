@@ -147,7 +147,15 @@
     });
     box.appendChild(go);
     box.appendChild(out);
-    after.parentNode.insertBefore(box, after.nextSibling);
+    // 순서: 두 날짜 칸 다음(상대 날짜를 모를 때 막히는 지점). 내 날짜 칸이 이미 채워진 뒤라 버튼이 바로 동작한다.
+    var b = $('compatDate_b'), row = b;
+    while (row && !row.contains(a)) row = row.parentElement;
+    if (row && row !== a && row.parentNode) {
+      box.style.margin = '0';
+      row.parentNode.insertBefore(box, row.nextSibling);
+    } else {
+      after.parentNode.insertBefore(box, after.nextSibling);
+    }
   }
 
   if ($('birthdate')) {
