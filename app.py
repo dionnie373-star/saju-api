@@ -2194,6 +2194,59 @@ def admin_dashboard():
     _inv_note = (f"{INV_FROM}부터 집계(그 전은 운영자 점검이 섞여 제외). 성공 기준(4주): 초대 생성 5건 이상, 친구 제출 3건 이상. "
                  f"지금 생성 {_ic}/5, 제출 {_im}/3. 초대 생성이 5건 미만이면 제출 수로 기능을 판정하지 않습니다. "
                  "제출이 0건이면 전달·문구를 점검하고, 2/14 평가에서 정리합니다.")
+
+    # --- 정리된 대시보드용 표들 (판단에 쓰는 것만) ---
+    def _chan(sr):
+        s = str(sr)
+        if s.startswith("th-"): return "Threads (th-)"
+        if s.startswith("yt-"): return "YouTube (yt-)"
+        if s.startswith(("tt-", "iab-tiktok")): return "TikTok"
+        if s.startswith(("ig-", "iab-instagram")): return "Instagram"
+        if s.startswith("pin-"): return "Pinterest (pin-)"
+        if s.startswith("seo-"): return "검색 가이드 (seo-)"
+        if s.startswith(("cta-", "ctatop-")): return "가이드 안 CTA (cta-)"
+        if s.startswith("ref-"): return "다른 사이트 (ref-)"
+        if s == "share": return "공유 카드 (share)"
+        if s == "inv" or s.startswith("inv-"): return "친구 초대 링크 (inv)"
+        if s in ("none", ""): return "출처 없음 (직접·검색 등)"
+        return "기타"
+
+    chan_pv, chan_free = {}, {}
+    for (_d, _s, _sr), _n in hv.items():
+        _c = _chan(_sr); chan_pv[(_c, _s)] = chan_pv.get((_c, _s), 0) + _n
+    for (_d, _l, _sr), _n in free.items():
+        _c = _chan(_sr); chan_free[_c] = chan_free.get(_c, 0) + _n
+    _chans = sorted({k[0] for k in chan_pv} | set(chan_free),
+                    key=lambda c: -sum(chan_pv.get((c, s), 0) for s in SITES))
+    chan_rows = "".join(
+        td(c, *[chan_pv.get((c, s), 0) for s in SITES], sum(chan_pv.get((c, s), 0) for s in SITES), chan_free.get(c, 0))
+        for c in _chans)
+    top_src_rows = "".join(td(sr, hv_sum(src=sr), sum(n for (d, l, s2), n in free.items() if s2 == sr)) for sr in srcs[:12])
+
+    day_rows2 = ""
+    for d in all_days:
+        per = [hv_sum(day=d, site=s) for s in SITES]
+        day_rows2 += td(d, *per, sum(per), fr_sum(day=d), ev_sum(day=d, ev=("order_paid",)) + legacy_orders.get(d, 0))
+    day_tot = td("합계", *[hv_sum(site=s) for s in SITES], hv_sum(), fr_sum(), ev_sum(ev=("order_paid",)) + sum(legacy_orders.values()))
+
+    dev_rows = ""
+    _dv = [0, 0, 0, 0, 0]
+    for d in all_days:
+        if d < HERO_V2_DAY:
+            continue
+        vf, st, sb = (ev_sum(day=d, ev=(x,)) for x in ("view_form", "start", "submit"))
+        vfm, stm = ev_sum(day=d, ev=("view_form_m",)), ev_sum(day=d, ev=("start_m",))
+        if not (vf or st or sb):
+            continue
+        _dv = [_dv[0] + vfm, _dv[1] + stm, _dv[2] + vf - vfm, _dv[3] + st - stm, _dv[4] + sb]
+        dev_rows += td(d, vfm, stm, _pct(stm, vfm), vf - vfm, st - stm, _pct(st - stm, vf - vfm), sb)
+    dev_tot = td("합계", _dv[0], _dv[1], _pct(_dv[1], _dv[0]), _dv[2], _dv[3], _pct(_dv[3], _dv[2]), _dv[4])
+
+    _keep_steps = {"페이지뷰", "가입 폼이 보임", "입력 시작", "제출 클릭", "무료 프로필 신청 성공", "웹 결과 화면 표시",
+                   "유료 안내가 보임", "연간 리포트 클릭", "프리미엄 클릭", "결제 완료 전체(실주문, 테스트 제외)"}
+    if ev_sum(ev=("order_paid",)) > 0:   # 첫 결제가 생기면 상품별 내역을 같이 보여 준다(그 전에는 전부 0이라 숨김)
+        _keep_steps |= {"└ 연간 리포트", "└ 일생(프리미엄)", "└ 궁합", "└ 상품 구분 도입 전 결제"}
+    step_rows2 = "".join(td(lbl, *[fn(s) for s in SITES], sum(fn(s) for s in SITES)) for lbl, fn in steps if lbl in _keep_steps)
     page = f"""<!doctype html><html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
 <title>Palja Stats</title><style>
@@ -2210,23 +2263,18 @@ th,td{{text-align:right;padding:6px 8px;border-bottom:1px solid #d9cfbd}} th:fir
 <div class="k"><div><b>{tv}</b>페이지뷰</div><div><b>{ts}</b>무료 프로필</div><div><b>{to}</b>주문(전체, 기존 포함)</div><div><b>{_cv}</b>유형 카드 표시</div><div><b>{sh_rate}</b>카드 공유율</div></div>
 <h2>전환 깔때기 · 전체 사이트 합산 <small>(앞 단계 대비 %, 이탈 = 앞 단계에서 빠진 수, 표본 5 미만 단계는 병목 판정 제외. 모두 같은 이벤트 기록 기준)</small></h2><div class="w"><table>{th("단계","수","앞 단계 대비","이탈","")}{fun_rows}</table></div>
 <p><small>참고: 무료 프로필 신청 {ts}건은 신청 DB 기준이라 위 이벤트 집계와 기간·기준이 달라 깔때기에 넣지 않았어요(이벤트 기록이 시작되기 전의 신청이 포함될 수 있음).</small></p>
-<h2>사이트별 합계</h2><div class="w"><table>{th("사이트","페이지뷰","무료 프로필","구매 관련 이벤트 횟수(중복 포함)","결제 완료")}{tot_rows}</table></div>
-<h2>일별 접속자(페이지뷰) · 사이트별</h2><div class="w"><table>{th("날짜","DE","EN","FR","ES","합계","무료","구매 관련 이벤트 횟수(중복 포함)","결제 완료(신규)","주문(기존 합계)")}{day_rows or '<tr><td colspan=10>–</td></tr>'}</table></div>
-<h2>비정상 세션 의심 <small>(하루·한 사이트에서 서로 다른 seo-/cta- 경로가 각 1건씩 6개 이상 = 한 세션이 연달아 열었을 가능성. 추정치이며 위 집계 숫자는 바꾸지 않음. 의심 합계 {sus_total}건)</small></h2><div class="w"><table>{th("날짜","사이트","그날 페이지뷰","의심 건수","의심 제외 시(근사)")}{sus_rows or '<tr><td colspan=5>해당 없음</td></tr>'}</table></div>
-<h2>접속 루트(src) × 사이트 (페이지뷰)</h2><div class="w"><table>{th("src","DE","EN","FR","ES","합계")}{src_rows or '<tr><td colspan=6>–</td></tr>'}</table></div>
-<h2>구매 단계별 진행 현황 · 사이트별(누적)</h2><div class="w"><table>{th("단계","DE","EN","FR","ES","합계")}{step_rows}</table></div>
-<h2>궁합 흐름 · 사이트별(누적)</h2><div class="w"><table>{th("단계","DE","EN","FR","ES","합계")}{cp_rows}</table></div>
-<h2>공유 카드(원소 유형) · 사이트별(누적)</h2><div class="w"><table>{th("단계","DE","EN","FR","ES","합계")}{sh_rows}</table></div>
-<h2>일별 공유 카드</h2><div class="w"><table>{th("날짜","카드 표시","공유 행동","공유 링크 열람","메인 방문(src=share)")}{sh_day_rows or '<tr><td colspan=5>–</td></tr>'}</table></div>
-<h2>일별 구매 단계 · 사이트별</h2><div class="w"><table>{th("날짜","사이트","페이지뷰","폼 보임","무료","유료 안내 보임","구매 관련 이벤트 횟수(중복 포함)","결제 완료")}{dfun_rows or '<tr><td colspan=8>–</td></tr>'}</table></div>
-<h2>구매 클릭 × 접속 루트(src) · 날짜별 <small>(src는 이미 저장돼 있어 과거 건도 표시됨. 시각은 저장하지 않음)</small></h2><div class="w"><table>{th("날짜","사이트","src","이벤트","횟수")}{buy_src_rows or '<tr><td colspan=5>–</td></tr>'}</table></div>
-<h2>히어로 v2 전/후 · 모바일/데스크톱 <small>(배포 2026-11-21 KST 오전. 시작률 = 입력 시작 ÷ 폼 보임. hero_v2 = 새 버전 로드 수)</small></h2><div class="w"><table>{th("날짜","구분","hero_v2","폼 보임","입력 시작","시작률","제출","모바일 폼","모바일 시작","모바일 시작률","데스크톱 폼","데스크톱 시작","데스크톱 시작률","연도 입력 시작","연도 결과","사람 활동(human)","└모바일","제출(중복 없음)","폼 봄+사람활동","└모바일","└데스크톱","시작률(사람활동 기준)")}{h2_rows or '<tr><td colspan=22>–</td></tr>'}</table></div>
-<p><small>페이지뷰 = JS 비콘 집계(봇 제외). 쿠키·IP 미저장이라 순방문자 수는 없음.
-사이트 구분은 이번 배포 이후부터 정확함: 호스트(palja.fr/palja.es/palja.one)와 /en 경로로 분류하며, 배포 이전 기록은 전부 DE로 표시됨(FR/ES 도메인 방문이 섞여 있을 수 있음).
-EN은 palja.de/en과 palja.one을 합산. 무료 프로필은 신청 언어 기준.
-「구매 관련 이벤트 횟수」는 결과 화면 클릭(res_up_*)·주문서 이동 직전(buy_open, 이메일 검증 완료 후)·상단 구매 버튼을 단순 합한 이벤트 횟수이며, 한 사람이 여러 번 셀 수 있어 구매 시도 인원이 아님. 단계별 표의 개별 행을 기준으로 볼 것. 결제 완료(신규)는 이번 배포 이후 실결제만(테스트 제외), 「주문(기존 합계)」은 사이트 구분 없는 기존 처리 건수(테스트 포함 가능).
-내부 점검 제외: src가 test-/deploycheck/qa-로 시작하는 방문·이벤트·가입은 모든 집계에서 뺐고(방문 {test_pv}건), 운영자는 확인용 링크에 ?src=test-… 를 붙입니다. 이미 섞인 과거 점검분은 분리할 수 없음. 초대 이벤트는 요청에 X-Palja-Test 헤더가 있으면 기록하지 않음.
-전환율은 방문일과 가입일이 달라 대략값. 카드 공유율 = (저장+링크 복사+이메일+공유 버튼) ÷ 유형 카드 표시, 한 사람이 여러 번 누르면 중복 집계됨. 공유 링크 열람은 받은 사람이 /t/ 페이지를 연 횟수(봇 제외, 본인 방문 제외 설정 가능).</small></p></body></html>"""
+<h2>기기별 입력 시작률 <small>(모바일 = 화면 폭 640px 이하. 시작률 = 입력 시작 ÷ 폼 보임. 데스크톱 폼 노출에는 사람이 아닌 접속이 섞여 있을 수 있음)</small></h2><div class="w"><table>{th("날짜","모바일 폼","모바일 시작","모바일 시작률","데스크톱 폼","데스크톱 시작","데스크톱 시작률","제출")}{dev_rows or '<tr><td colspan=8>–</td></tr>'}{dev_tot if dev_rows else ''}</table></div>
+<h2>어디서 왔나 · 유입 채널 × 사이트 <small>(페이지뷰, 마지막 칸은 그 채널에서 온 무료 프로필)</small></h2><div class="w"><table>{th("채널","DE","EN","FR","ES","합계","무료 프로필")}{chan_rows or '<tr><td colspan=7>–</td></tr>'}</table></div>
+<details><summary><small>상위 유입 src 12개</small></summary><div class="w"><table>{th("src","페이지뷰","무료 프로필")}{top_src_rows or '<tr><td colspan=3>–</td></tr>'}</table></div></details>
+<h2>일별 · 사이트별 페이지뷰 <small>(결제 = 실결제 + 기존 처리 건수)</small></h2><div class="w"><table>{th("날짜","DE","EN","FR","ES","합계","무료 프로필","결제")}{day_rows2 or '<tr><td colspan=8>–</td></tr>'}{day_tot}</table></div>
+<h2>사이트별 단계 진행 (누적)</h2><div class="w"><table>{th("단계","DE","EN","FR","ES","합계")}{step_rows2}</table></div>
+<h2>궁합 흐름 (누적)</h2><div class="w"><table>{th("단계","DE","EN","FR","ES","합계")}{cp_rows}</table></div>
+<h2>공유 카드 (누적)</h2><div class="w"><table>{th("단계","DE","EN","FR","ES","합계")}{sh_rows}</table></div>
+<p><small>페이지뷰 = JS 비콘 집계(봇 제외). 쿠키·IP를 저장하지 않아 순방문자 수는 없습니다. 날짜는 UTC(한국 시간보다 9시간 늦음).
+사이트 구분은 도메인(palja.fr/palja.es/palja.one)과 /en 경로 기준이고, 배포 이전 기록은 DE로 표시될 수 있습니다. EN은 palja.de/en과 palja.one 합산. 무료 프로필은 신청 언어 기준.
+내부 점검 제외: src가 test-/deploycheck/qa-로 시작하는 방문·이벤트·가입은 모두 뺐습니다(방문 {test_pv}건). 운영자는 확인용 링크에 ?src=test-… 를 붙이고, 초대 이벤트는 X-Palja-Test 헤더가 있으면 기록하지 않습니다. 이미 섞인 과거 점검분은 분리할 수 없습니다.
+비정상 세션 의심(서로 다른 seo-/cta- 경로를 하루에 한 사이트에서 6개 이상 연달아 연 경우, 추정): {sus_total}건. 집계 숫자는 바꾸지 않았습니다.
+카드 공유율 = (저장+링크 복사+이메일+공유 버튼) ÷ 유형 카드 표시이고, 한 사람이 여러 번 누르면 중복 집계됩니다.</small></p></body></html>"""
     return Response(page, 200, {"Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store", "X-Robots-Tag": "noindex, nofollow"})
 
 

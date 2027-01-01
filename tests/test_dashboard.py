@@ -60,11 +60,12 @@ class DashboardTests(unittest.TestCase):
         os.environ["ADMIN_DASH_PASSWORD"] = "correct-horse-battery"
         t = self.c.get("/admin/dashboard", headers=self._auth("correct-horse-battery")).get_data(as_text=True)
         import re
-        row = lambda lbl: re.search(r"<tr><td>" + re.escape(lbl) + r"</td>(.*?)</tr>", t).group(1)
-        self.assertEqual(row("palja.de (DE)"), "<td>1</td><td>0</td><td>0</td><td>0</td>")
-        self.assertEqual(row("palja.one·/en (EN)"), "<td>1</td><td>0</td><td>1</td><td>0</td>")
-        self.assertEqual(row("palja.fr (FR)"), "<td>1</td><td>0</td><td>0</td><td>0</td>")
-        self.assertEqual(row("palja.es (ES)"), "<td>0</td><td>0</td><td>0</td><td>0</td>")
+        tot = re.search(r"<tr><td>합계</td>(<td>\d+</td>){5}<td>\d+</td><td>\d+</td></tr>", t)
+        self.assertIsNotNone(tot)
+        cells = re.findall(r"<td>(\d+)</td>", tot.group(0))
+        self.assertEqual(cells[:4], ["1", "1", "1", "0"])  # DE, EN, FR, ES 페이지뷰
+        ent = re.search(r"<tr><td>연간 리포트 클릭</td>(.*?)</tr>", t).group(1)
+        self.assertEqual(ent, "<td>0</td><td>1</td><td>0</td><td>0</td><td>1</td>")  # EN 1건
         self.assertEqual(orders_store.split_site("/x|fr"), ("/x", "fr"))
         self.assertEqual(orders_store.split_site("/x"), ("/x", "de"))
         self.assertIn("<b>3</b>페이지뷰", t)

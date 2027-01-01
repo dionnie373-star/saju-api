@@ -35,7 +35,6 @@ class DashboardRenderTests(unittest.TestCase):
         body = r.get_data(as_text=True)
         for label in ("└ 연간 리포트", "└ 일생(프리미엄)", "└ 궁합", "상품 구분 도입 전 결제"):
             self.assertIn(label, body)
-        self.assertIn("구매 관련 이벤트 횟수(중복 포함)", body)
         self.assertNotIn("<th>구매 클릭</th>", body)
 
 
