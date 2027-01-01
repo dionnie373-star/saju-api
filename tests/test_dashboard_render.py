@@ -64,7 +64,7 @@ class DashboardNewCriteriaTests(unittest.TestCase):
         for label in ("핵심 3지표", "유료 안내를 본 사람", "친구 초대 퍼널", "초대 링크 생성", "친구가 결과 제출"):
             self.assertIn(label, body)
         self.assertIn("1/30", body)
-        self.assertIn("생성 1/5, 제출 1/3", body)
+        self.assertIn("2027-01-02부터 집계", body)  # 기준일 이전(오늘 포함) 점검분은 제외
 
     def test_test_src_excluded(self):
         ua = {"User-Agent": "Mozilla/5.0 (iPhone) Safari"}

@@ -2174,15 +2174,25 @@ def admin_dashboard():
     def inv_visits(site=None):
         return sum(n for (d, s, sr), n in hv.items() if _is_inv(sr) and (site is None or s == site))
 
+    # 집계 시작일: 2027-01-01 이전·당일은 운영자 기능 점검(테스트 헤더 도입 전)이 섞여 있어 제외한다. 이벤트는 날짜(UTC) 단위로만 저장된다.
+    INV_FROM = "2027-01-02"
+
+    def inv_ev(site=None, ev=()):
+        return sum(n for (d, s, _src, x), n in evn.items() if x in ev and d >= INV_FROM and (site is None or s == site))
+
+    def inv_visits_from(site=None):
+        return sum(n for (d, s, sr), n in hv.items() if _is_inv(sr) and d >= INV_FROM and (site is None or s == site))
+
     inv_steps = [
-        ("초대 경유 방문(src=…-inv / inv-…)", lambda s: inv_visits(s)),
-        ("초대 링크 생성", lambda s: ev_sum(site=s, ev=("invite_create",))),
-        ("친구가 결과 제출", lambda s: ev_sum(site=s, ev=("invite_match",))),
-        ("친구가 다시 초대(체인)", lambda s: ev_sum(site=s, ev=("invite_chain",))),
+        ("초대 경유 방문(src=…-inv / inv-…)", lambda s: inv_visits_from(s)),
+        ("초대 링크 생성", lambda s: inv_ev(site=s, ev=("invite_create",))),
+        ("친구가 결과 제출", lambda s: inv_ev(site=s, ev=("invite_match",))),
+        ("친구가 다시 초대(체인)", lambda s: inv_ev(site=s, ev=("invite_chain",))),
     ]
     inv_rows = "".join(td(lbl, *[fn(s) for s in SITES], sum(fn(s) for s in SITES)) for lbl, fn in inv_steps)
-    _ic, _im = ev_sum(ev=("invite_create",)), ev_sum(ev=("invite_match",))
-    _inv_note = (f"성공 기준(4주): 초대 생성 5건 이상, 친구 제출 3건 이상. 지금 생성 {_ic}/5, 제출 {_im}/3. "
+    _ic, _im = inv_ev(ev=("invite_create",)), inv_ev(ev=("invite_match",))
+    _inv_note = (f"{INV_FROM}부터 집계(그 전은 운영자 점검이 섞여 제외). 성공 기준(4주): 초대 생성 5건 이상, 친구 제출 3건 이상. "
+                 f"지금 생성 {_ic}/5, 제출 {_im}/3. 초대 생성이 5건 미만이면 제출 수로 기능을 판정하지 않습니다. "
                  "제출이 0건이면 전달·문구를 점검하고, 2/14 평가에서 정리합니다.")
     page = f"""<!doctype html><html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
