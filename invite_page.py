@@ -116,7 +116,12 @@ DEFAULT_CITY = {"de": "Berlin", "fr": "Paris", "es": "Madrid", "en": "London"}
 
 
 def enabled():
-    return os.environ.get("INVITE_ENABLED", "").strip().lower() in ("1", "true", "yes", "on")
+    """INVITE_ENABLED: 1(모든 사이트) 또는 켤 사이트 목록(예: es 또는 es,de). 비어 있으면 꺼짐."""
+    v = os.environ.get("INVITE_ENABLED", "").strip().lower()
+    if v in ("1", "true", "yes", "on", "all"):
+        return True
+    langs = {x.strip() for x in v.split(",") if x.strip()}
+    return bool(langs & set(UI)) and _host_lang() in langs
 
 
 def _guard():

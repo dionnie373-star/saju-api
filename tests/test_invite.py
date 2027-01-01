@@ -29,6 +29,13 @@ class InviteTest(unittest.TestCase):
         self.assertEqual(self.c.get("/i/" + "a" * 32).status_code, 404)
         self.assertEqual(self.c.get("/r/" + "a" * 32).status_code, 404)
 
+    def test_switch_can_be_limited_to_one_site(self):
+        os.environ["INVITE_ENABLED"] = "es"
+        self.assertFalse(self.c.get("/invite/config").get_json()["enabled"])  # 테스트 클라이언트는 DE 호스트
+        self.assertEqual(self.c.post("/invite/create", json={"birth_date": "1990-05-14"}).status_code, 404)
+        os.environ["INVITE_ENABLED"] = "de,es"
+        self.assertTrue(self.c.get("/invite/config").get_json()["enabled"])
+
     def test_create_links_have_no_personal_data(self):
         j = self._create()
         txt = str(j)
