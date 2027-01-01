@@ -256,3 +256,37 @@ def render_compat_card(pv, lang="de"):
     buf = io.BytesIO()
     im.save(buf, "PNG", optimize=True)
     return buf.getvalue()
+
+
+def render_friend_card(d):
+    """친구 궁합 카드(1080x1350). 두 사람의 띠·원소, 관계 한 줄, 개수만. 생년월일·오행 분포는 넣지 않는다."""
+    W, H = 1080, 1350
+    im = _bg(W, H)
+    dr = ImageDraw.Draw(im)
+    dr.rounded_rectangle([72, 70, 128, 126], radius=6, fill=RED)
+    dr.text((100, 98), "팔자", font=_ko(22), fill=(255, 255, 255), anchor="mm")
+    dr.text((150, 98), "PALJA", font=_fr(40), fill=INK, anchor="lm")
+    dr.text((W - 72, 98), d["head"], font=_ws(30), fill=MUTE, anchor="rm")
+    dr.rounded_rectangle([72, 170, W - 72, 1166], radius=36, fill=CARD, outline=LINE, width=3)
+
+    for cy, name, el in ((340, d["a_name"], d["a_el"]), (620, d["b_name"], d["b_el"])):
+        _icon(dr, el, 190, cy, 52)
+        fnt = _fit(dr, name, _fr, 72, 640)
+        dr.text((280, cy), name, font=fnt, fill=INK, anchor="lm")
+    dr.text((W // 2, 480), "×", font=_fr(64), fill=FAINT, anchor="mm")
+    dr.line([(150, 740), (W - 150, 740)], fill=LINE, width=2)
+
+    fnt = _ws(36)
+    lines = _wrap(dr, d["rel"], fnt, W - 300)[:5]
+    y = 800
+    for ln in lines:
+        dr.text((W // 2, y), ln, font=fnt, fill=INK, anchor="mm")
+        y += 54
+    dr.text((W // 2, 1096), d["counts"], font=_wb(34), fill=RED, anchor="mm")
+
+    dr.text((W // 2, 1216), d["hook"], font=_ws(32), fill=MUTE, anchor="mm")
+    dr.text((W // 2, 1260), d["host"], font=_wb(34), fill=RED, anchor="mm")
+    dr.text((W // 2, 1306), d["note"], font=_ws(20), fill=FAINT, anchor="mm")
+    buf = io.BytesIO()
+    im.save(buf, "PNG", optimize=True)
+    return buf.getvalue()

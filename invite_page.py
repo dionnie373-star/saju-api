@@ -220,6 +220,83 @@ def _counts(lang, c, f):
     return "%d %s · %d %s" % (c, c1 if c == 1 else cn, f, f1 if f == 1 else fn)
 
 
+# ---- 공유 카드(궁합 결과 이미지) + 친구 화면 추가 문구 -------------------------------------
+_CARD = {
+    "de": {"head": "Unser Saju-Check", "hook": "Und ihr beide?", "host": "palja.de", "note": "Zur Unterhaltung und als Orientierung"},
+    "es": {"head": "Nuestro test Saju", "hook": "¿Y vosotros?", "host": "palja.es", "note": "Para entretenimiento y reflexión"},
+    "fr": {"head": "Notre test Saju", "hook": "Et vous deux ?", "host": "palja.fr", "note": "Pour le plaisir et la réflexion"},
+    "en": {"head": "Our Saju check", "hook": "And you two?", "host": "palja.one", "note": "For entertainment and personal orientation"},
+}
+_X = {
+    "de": {"save_pair": "Ergebnis als Bild speichern", "own_title": "Deine Elemente-Karte", "own_save": "Karte speichern",
+           "own_copy": "Link kopieren", "copied": "Kopiert", "own_note": "Der Link zeigt nur die Verteilung deiner fünf Elemente, keine Daten."},
+    "es": {"save_pair": "Guardar el resultado como imagen", "own_title": "Tu tarjeta de elementos", "own_save": "Guardar la tarjeta",
+           "own_copy": "Copiar enlace", "copied": "Copiado", "own_note": "El enlace solo muestra la distribución de tus cinco elementos, sin datos personales."},
+    "fr": {"save_pair": "Enregistrer le résultat en image", "own_title": "Ta carte des éléments", "own_save": "Enregistrer la carte",
+           "own_copy": "Copier le lien", "copied": "Copié", "own_note": "Le lien montre seulement la répartition de tes cinq éléments, sans données personnelles."},
+    "en": {"save_pair": "Save the result as an image", "own_title": "Your element card", "own_save": "Save the card",
+           "own_copy": "Copy link", "copied": "Copied", "own_note": "The link only shows the spread of your five elements, no personal data."},
+}
+_REL_KEYS = ["same", "support", "tension"]
+_CARD_RE = re.compile(r"^[0-9ab][0-4][0-9ab][0-4][0-2][0-9][0-9]$")
+
+
+def _card_code(a_animal, a_el, b_animal, b_el, rel, c, f):
+    """두 사람의 띠·원소·관계·개수만 담은 7자리 코드. 생년월일은 들어가지 않는다."""
+    ch = "0123456789ab"
+    return "%s%d%s%d%d%d%d" % (ch[a_animal], ELEMS.index(a_el), ch[b_animal], ELEMS.index(b_el),
+                               _REL_KEYS.index(rel), min(9, max(0, int(c))), min(9, max(0, int(f))))
+
+
+def _parse_card(code):
+    if not _CARD_RE.match(code or ""):
+        return None
+    ch = "0123456789ab"
+    return {"a_animal": ch.index(code[0]), "a_el": ELEMS[int(code[1])], "b_animal": ch.index(code[2]),
+            "b_el": ELEMS[int(code[3])], "rel": _REL_KEYS[int(code[4])], "c": int(code[5]), "f": int(code[6])}
+
+
+_PNG_CACHE = {}
+
+
+def _friend_png(code, lang):
+    key = (code, lang)
+    if key not in _PNG_CACHE:
+        import share_card
+        p = _parse_card(code)
+        t = UI[lang]
+        an, en = _names(lang, p["a_animal"], p["a_el"])
+        bn, bn_el = _names(lang, p["b_animal"], p["b_el"])
+        d = dict(_CARD[lang])
+        d.update({"a_name": "%s · %s" % (an, en), "a_el": p["a_el"], "b_name": "%s · %s" % (bn, bn_el), "b_el": p["b_el"],
+                  "rel": t["rel"][p["rel"]], "counts": _counts(lang, p["c"], p["f"])})
+        if len(_PNG_CACHE) > 300:
+            _PNG_CACHE.clear()
+        _PNG_CACHE[key] = share_card.render_friend_card(d)
+    return _PNG_CACHE[key]
+
+
+@bp.route("/v/<code>.png", methods=["GET"])
+def friend_card_png(code):
+    _guard()
+    if not _parse_card(code):
+        abort(404)
+    resp = Response(_friend_png(code, _host_lang()), mimetype="image/png")
+    resp.headers["Cache-Control"] = "public, max-age=86400"
+    return _noindex(resp)
+
+
+def _own_code(side):
+    """친구 본인의 원소 카드 코드(/t/<code>): 오행 개수와 일간 원소만. 실패하면 빈 문자열."""
+    try:
+        import share_page
+        counts = {c["key"]: c["n"] for c in side["counts"]}
+        code = share_page.make_code(counts, side["day_key"])
+        return code if share_page.parse_code(code) else ""
+    except Exception:
+        return ""
+
+
 @bp.route("/invite/config", methods=["GET"])
 def config():
     resp = jsonify({"enabled": enabled()})
@@ -314,8 +391,8 @@ def friend_page(token):
 <button type="submit" id="go">%s</button><p class="small" style="margin:10px 0 0">%s</p><p class="err" id="e" style="display:none"></p></form>
 <div id="res" style="display:none"></div>""" % (e(who), e(t["intro"]), e(t["date"]), e(t["go"]), e(t["consent"]))
     cfg = {"token": token, "lang": lang, "t": {k: t[k] for k in ("you", "friend", "pattern", "again", "year", "pair", "pair_href",
-                                                             "year_href", "wait", "err")}}
-    script = ('<script>window.PALJA_INV=%s;</script><script src="/assets/theme/invite.js?v=1"></script>'
+                                                             "year_href", "wait", "err")}, "x": _X[lang]}
+    script = ('<script>window.PALJA_INV=%s;</script><script src="/assets/theme/invite.js?v=2"></script>'
               '<script>(function(){var C=window.PALJA_INV,f=document.getElementById("f"),err=document.getElementById("e"),'
               'res=document.getElementById("res"),go=document.getElementById("go"),bd="";'
               'function say(m){err.textContent=m;err.style.display=m?"block":"none"}'
@@ -329,7 +406,17 @@ def friend_page(token):
               'f.style.display="none";res.textContent="";res.style.display="block";'
               'res.appendChild(card(C.t.you,d.you));res.appendChild(card(C.t.friend,d.inviter));'
               'res.appendChild(card(C.t.pattern,d.pattern));var cl=document.createElement("p");cl.className="small";cl.textContent=d.counts+" — "+d.rel;res.appendChild(cl);'
-              'var b=document.createElement("button");b.className="sec";b.textContent=C.t.again;res.appendChild(b);var box=document.createElement("div");res.appendChild(box);'
+              'function rw(){var r=document.createElement("div");r.className="row";return r}'
+              'function bt(t,c,fn){var x=document.createElement("button");x.type="button";x.className=c;x.textContent=t;x.addEventListener("click",fn);return x}'
+              'function dl(u,n){fetch(u).then(function(r){return r.blob()}).then(function(bl){var a=document.createElement("a");a.href=URL.createObjectURL(bl);a.download=n;'
+              'document.body.appendChild(a);a.click();document.body.removeChild(a);setTimeout(function(){URL.revokeObjectURL(a.href)},4000)}).catch(function(){say(C.t.err)})}'
+              'if(d.pair_png){var r1=rw();r1.appendChild(bt(C.x.save_pair,"sec",function(){dl(d.pair_png,"palja-saju-check.png")}));res.appendChild(r1)}'
+              'if(d.own_code){var oc=document.createElement("div");oc.className="card";oc.style.marginTop="18px";var ot=document.createElement("b");ot.textContent=C.x.own_title;oc.appendChild(ot);'
+              'var im=document.createElement("img");im.src="/t/"+d.own_code+".png";im.alt="";im.style.cssText="display:block;width:220px;max-width:60%%;height:auto;margin:10px 0;border-radius:8px";oc.appendChild(im);'
+              'var r2=rw();r2.appendChild(bt(C.x.own_save,"sec",function(){dl("/t/"+d.own_code+".png","palja-elemente.png")}));'
+              'var cpb=bt(C.x.own_copy,"sec",function(){var u=location.origin+"/t/"+d.own_code;if(navigator.clipboard){navigator.clipboard.writeText(u).then(function(){cpb.textContent=C.x.copied})}});'
+              'r2.appendChild(cpb);oc.appendChild(r2);var on=document.createElement("p");on.className="small";on.style.margin="10px 0 0";on.textContent=C.x.own_note;oc.appendChild(on);res.appendChild(oc)}'
+              'var b=document.createElement("button");b.className="sec";b.style.marginTop="6px";b.textContent=C.t.again;res.appendChild(b);var box=document.createElement("div");res.appendChild(box);'
               'b.addEventListener("click",function(){b.disabled=true;window.PaljaInvite.create({birth_date:bd,lang:C.lang,chain:true},function(r){'
               'b.style.display="none";if(r&&r.ok){window.PaljaInvite.renderLinks(box,r)}else{say((r&&r.error)||C.t.err)}})});'
               'var l=document.createElement("div");l.className="row";[["year_href","year"],["pair_href","pair"]].forEach(function(k){'
@@ -375,6 +462,9 @@ def match(token):
         "you": "%s · %s" % (fa, fe), "inviter": "%s · %s" % (ia, ie),
         "pattern": pv["pattern_name"], "rel": t["rel"][rel],
         "counts": _counts(lang, pv["n_connections"], pv["n_frictions"]),
+        "pair_png": "/v/%s.png" % _card_code(inv["animal"], inv["element"], f_animal, f_el, rel,
+                                              pv["n_connections"], pv["n_frictions"]),
+        "own_code": _own_code(pv["b"]),
     }))
 
 

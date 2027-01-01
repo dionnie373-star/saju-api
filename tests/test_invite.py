@@ -142,6 +142,34 @@ class InviteTest(unittest.TestCase):
 if __name__ == "__main__":
     unittest.main()
 
+    def test_match_returns_cards_without_birthdates(self):
+        inv = self._create("1988-08-08", "es")
+        token = inv["invite_url"].split("/i/")[1]
+        m = self.c.post("/i/%s/match" % token, json={"birth_date": "1995-03-03", "lang": "es"}).get_json()
+        self.assertTrue(m["pair_png"].startswith("/v/") and m["pair_png"].endswith(".png"))
+        self.assertRegex(m["own_code"], r"^[0-8]{5}[0-4]$")
+        for url in (m["pair_png"], "/t/%s.png" % m["own_code"]):
+            r = self.c.get(url)
+            self.assertEqual((r.status_code, r.mimetype), (200, "image/png"))
+        # 코드에는 생년월일이 들어가지 않는다(띠·원소·관계·개수 7자리뿐)
+        code = m["pair_png"][3:-4]
+        self.assertEqual(len(code), 7)
+        self.assertNotIn("1988", code + m["own_code"])
+        self.assertNotIn("1995", code + m["own_code"])
+        self.assertIn("save_pair", self.c.get("/i/" + token).get_data(as_text=True))
+
+    def test_pair_card_bad_code_and_switch_off(self):
+        self.assertEqual(self.c.get("/v/zzzzzzz.png").status_code, 404)
+        self.assertEqual(self.c.get("/v/4209999.png").status_code, 404)
+        os.environ.pop("INVITE_ENABLED", None)
+        self.assertEqual(self.c.get("/v/42b0226.png").status_code, 404)
+
+    def test_card_code_roundtrip(self):
+        code = invite_page._card_code(4, "earth", 11, "wood", "tension", 3, 12)
+        self.assertEqual(code, "42b0229")
+        p = invite_page._parse_card(code)
+        self.assertEqual((p["a_animal"], p["b_animal"], p["rel"], p["c"], p["f"]), (4, 11, "tension", 3, 9))
+
 
 def test_counts_singular_plural():
     import invite_page as ip

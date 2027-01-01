@@ -92,8 +92,11 @@
     });
     box.appendChild(go);
     box.appendChild(out);
-    var anchor = $('resCompatCard');
-    if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(box, anchor); else rs.appendChild(box);
+    // 원소 카드 공유 영역 바로 아래(같은 공유 순간). 카드가 없으면 기존 위치(궁합 카드 앞).
+    var typ = $('resTyp'), anchor = $('resCompatCard');
+    if (typ && typ.parentNode) typ.parentNode.insertBefore(box, typ.nextSibling);
+    else if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(box, anchor);
+    else rs.appendChild(box);
   }
 
   if ($('resultSection') && $('birthdate')) {
