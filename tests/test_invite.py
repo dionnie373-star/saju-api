@@ -176,3 +176,10 @@ def test_counts_singular_plural():
     assert ip._counts("de", 1, 1) == "1 Verbindung · 1 Abstimmungspunkt"
     assert ip._counts("es", 2, 1) == "2 conexiones · 1 punto por afinar"
     assert ip._counts("fr", 1, 3) == "1 connexion · 3 points à ajuster"
+
+
+def test_invite_js_has_landing_and_pair_strings_for_all_languages():
+    js = open("static_site/theme/invite.js", encoding="utf-8").read()
+    for key in ("land:", "pairHint:", "pairBtn:", "need:"):
+        assert js.count(key) == 4, key
+    assert "mountLanding" in js and "mountPair" in js
