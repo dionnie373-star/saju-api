@@ -76,20 +76,20 @@ UI = {
         "pair_href": "/?src=inv-pair#compatibilite", "year_href": "/?src=inv-year",
         "inv_title": "%(animal)s · %(element)s demande : comment s'accorde-t-on ?",
         "share": "Je suis %(animal)s, élément %(element)s. Comment s'accorde-t-on ?",
-        "intro": "Indique ta date de naissance et vois tout de suite comment vous vous accordez. Ta date de naissance n'est pas enregistrée.",
-        "who": "%(animal)s · %(element)s te demande", "date": "Ta date de naissance", "go": "On s'accorde ?",
-        "consent": "Ton ami verra ensuite ton animal, ton élément et l'évaluation, pas ta date de naissance.",
-        "you": "Toi", "friend": "Ton ami·e", "pattern": "Votre schéma", "counts": "%(c)s connexions · %(f)s points à ajuster",
-        "again": "Comparer aussi avec quelqu'un d'autre", "bad": "Vérifie la date de naissance.", "full": "Ce lien a atteint sa limite.",
-        "err": "Une erreur est survenue. Réessaie plus tard.", "wait": "Un instant …",
+        "intro": "Indiquez votre date de naissance et voyez tout de suite comment vous vous accordez. Votre date de naissance n'est pas enregistrée.",
+        "who": "%(animal)s · %(element)s vous demande", "date": "Votre date de naissance", "go": "On s'accorde ?",
+        "consent": "Votre ami·e verra ensuite votre animal, votre élément et l'évaluation, pas votre date de naissance.",
+        "you": "Vous", "friend": "Votre ami·e", "pattern": "Votre schéma", "counts": "%(c)s connexions · %(f)s points à ajuster",
+        "again": "Comparer aussi avec quelqu'un d'autre", "bad": "Vérifiez la date de naissance.", "full": "Ce lien a atteint sa limite.",
+        "err": "Une erreur est survenue. Réessayez plus tard.", "wait": "Un instant …",
         "year": "Lire mon année 2027 – 9,90 €", "pair": "Test de couple – 9,90 €",
         "rel": {"same": "Même élément : selon la tradition, vous vous comprenez souvent sans beaucoup de mots.",
                 "support": "Les éléments se nourrissent : selon la tradition, l'un renforce l'autre.",
                 "tension": "Les éléments se défient : selon la tradition, il faut un peu plus d'ajustement, mais vous avez beaucoup à apprendre l'un de l'autre."},
-        "r_title": "Les résultats de tes amis", "r_empty": "Personne n'a encore utilisé le lien. Envoie-le à un ami ou une amie.",
+        "r_title": "Les résultats de vos amis", "r_empty": "Personne n'a encore utilisé le lien. Envoyez-le à un ami ou une amie.",
         "r_note": "Seuls l'animal, l'élément et une courte évaluation apparaissent ici, sans date de naissance. Conservé 30 jours.",
-        "r_link": "Ton lien d'invitation", "r_copy": "Copier le lien", "r_copied": "Copié", "r_del": "Supprimer mes données maintenant",
-        "r_del2": "Vraiment ? Appuie encore une fois.", "r_deleted": "Supprimé. Ton lien ne fonctionne plus.",
+        "r_link": "Votre lien d'invitation", "r_copy": "Copier le lien", "r_copied": "Copié", "r_del": "Supprimer mes données maintenant",
+        "r_del2": "Vraiment ? Appuyez encore une fois.", "r_deleted": "Supprimé. Votre lien ne fonctionne plus.",
     },
     "en": {
         "home": "/", "privacy": "/en/privacy", "privacy_t": "Privacy",
@@ -232,8 +232,8 @@ _X = {
            "own_copy": "Link kopieren", "copied": "Kopiert", "own_note": "Der Link zeigt nur die Verteilung deiner fünf Elemente, keine Daten."},
     "es": {"save_pair": "Guardar el resultado como imagen", "own_title": "Tu tarjeta de elementos", "own_save": "Guardar la tarjeta",
            "own_copy": "Copiar enlace", "copied": "Copiado", "own_note": "El enlace solo muestra la distribución de tus cinco elementos, sin datos personales."},
-    "fr": {"save_pair": "Enregistrer le résultat en image", "own_title": "Ta carte des éléments", "own_save": "Enregistrer la carte",
-           "own_copy": "Copier le lien", "copied": "Copié", "own_note": "Le lien montre seulement la répartition de tes cinq éléments, sans données personnelles."},
+    "fr": {"save_pair": "Enregistrer le résultat en image", "own_title": "Votre carte des éléments", "own_save": "Enregistrer la carte",
+           "own_copy": "Copier le lien", "copied": "Copié", "own_note": "Le lien montre seulement la répartition de vos cinq éléments, sans données personnelles."},
     "en": {"save_pair": "Save the result as an image", "own_title": "Your element card", "own_save": "Save the card",
            "own_copy": "Copy link", "copied": "Copied", "own_note": "The link only shows the spread of your five elements, no personal data."},
 }
@@ -392,7 +392,7 @@ def friend_page(token):
 <div id="res" style="display:none"></div>""" % (e(who), e(t["intro"]), e(t["date"]), e(t["go"]), e(t["consent"]))
     cfg = {"token": token, "lang": lang, "t": {k: t[k] for k in ("you", "friend", "pattern", "again", "year", "pair", "pair_href",
                                                              "year_href", "wait", "err")}, "x": _X[lang]}
-    script = ('<script>window.PALJA_INV=%s;</script><script src="/assets/theme/invite.js?v=3"></script>'
+    script = ('<script>window.PALJA_INV=%s;</script><script src="/assets/theme/invite.js?v=4"></script>'
               '<script>(function(){var C=window.PALJA_INV,f=document.getElementById("f"),err=document.getElementById("e"),'
               'res=document.getElementById("res"),go=document.getElementById("go"),bd="";'
               'function say(m){err.textContent=m;err.style.display=m?"block":"none"}'
