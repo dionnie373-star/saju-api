@@ -1367,6 +1367,8 @@ def contact_send():
 
 import share_page as _share_page  # noqa: E402
 app.register_blueprint(_share_page.bp)
+import invite_page as _invite_page  # noqa: E402  (친구 궁합 초대: INVITE_ENABLED=1 일 때만 동작, 꺼져 있으면 404)
+app.register_blueprint(_invite_page.bp)
 
 TYPEN_IMG_DIR = os.path.join(STATIC_SITE_DIR, "img", "typen")
 

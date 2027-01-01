@@ -1,0 +1,136 @@
+import os
+import re
+import unittest
+
+import app as appmod
+import invite_store
+import invite_page
+
+
+class InviteTest(unittest.TestCase):
+    def setUp(self):
+        invite_store.reset_for_tests()
+        appmod._RATE_LIMIT_HISTORY.clear()
+        os.environ["INVITE_ENABLED"] = "1"
+        self.c = appmod.app.test_client()
+
+    def tearDown(self):
+        os.environ.pop("INVITE_ENABLED", None)
+
+    def _create(self, date="1990-05-14", lang="es"):
+        r = self.c.post("/invite/create", json={"birth_date": date, "lang": lang})
+        self.assertEqual(r.status_code, 200, r.get_data(as_text=True))
+        return r.get_json()
+
+    def test_switch_off_returns_404_everywhere(self):
+        os.environ.pop("INVITE_ENABLED", None)
+        self.assertFalse(self.c.get("/invite/config").get_json()["enabled"])
+        self.assertEqual(self.c.post("/invite/create", json={"birth_date": "1990-05-14"}).status_code, 404)
+        self.assertEqual(self.c.get("/i/" + "a" * 32).status_code, 404)
+        self.assertEqual(self.c.get("/r/" + "a" * 32).status_code, 404)
+
+    def test_create_links_have_no_personal_data(self):
+        j = self._create()
+        txt = str(j)
+        for s in ("1990", "05-14", "0514"):
+            self.assertNotIn(s, txt)
+        self.assertRegex(j["invite_url"], r"/i/[A-Za-z0-9_-]{20,}$")
+        self.assertRegex(j["result_url"], r"/r/[A-Za-z0-9_-]{20,}$")
+        self.assertNotEqual(j["invite_url"].rsplit("/", 1)[1], j["result_url"].rsplit("/", 1)[1])
+
+    def test_friend_page_shows_animal_and_element_only(self):
+        j = self._create("1990-05-14", "de")
+        token = j["invite_url"].rsplit("/", 1)[1]
+        r = self.c.get("/i/" + token)
+        self.assertEqual(r.status_code, 200)
+        page = r.get_data(as_text=True)
+        self.assertIn("Pferd", page)  # 1990 = Metall-Pferd
+        for s in ("1990", "庚午", "05-14"):
+            self.assertNotIn(s, page)
+        self.assertIn("noindex", r.headers.get("X-Robots-Tag", ""))
+        # 링크를 열기만 한 것은 결과에 쌓이지 않는다
+        got = invite_store.get_by_owner(j["result_url"].rsplit("/", 1)[1])
+        self.assertEqual(got[1], [])
+
+    def test_match_flow_and_owner_page(self):
+        j = self._create("1990-05-14", "de")
+        token = j["invite_url"].rsplit("/", 1)[1]
+        owner = j["result_url"].rsplit("/", 1)[1]
+        r = self.c.post("/i/%s/match" % token, json={"birth_date": "1992-11-03", "lang": "de"})
+        self.assertEqual(r.status_code, 200, r.get_data(as_text=True))
+        m = r.get_json()
+        self.assertTrue(m["ok"])
+        self.assertIn("Affe", m["you"])  # 1992 = Wasser-Affe
+        self.assertIn("Pferd", m["inviter"])
+        self.assertTrue(m["pattern"])
+        body = r.get_data(as_text=True)
+        for s in ("1992", "1990", "11-03"):
+            self.assertNotIn(s, body)
+        page = self.c.get("/r/" + owner).get_data(as_text=True)
+        self.assertIn("Affe", page)
+        for s in ("1992", "1990", "11-03", "壬", "庚"):
+            self.assertNotIn(s, page)
+
+    def test_friend_data_not_stored(self):
+        j = self._create()
+        token = j["invite_url"].rsplit("/", 1)[1]
+        self.c.post("/i/%s/match" % token, json={"birth_date": "1992-11-03", "lang": "es"})
+        got = invite_store.get_by_owner(j["result_url"].rsplit("/", 1)[1])
+        stored = str(got[1])
+        self.assertNotIn("1992", stored)
+        self.assertNotIn("birth", stored)
+        self.assertEqual(set(got[1][0].keys()), {"animal", "element", "rel", "pattern", "c", "f", "lang"})
+
+    def test_match_limit(self):
+        j = self._create()
+        token = j["invite_url"].rsplit("/", 1)[1]
+        for i in range(invite_store.MAX_MATCHES):
+            self.assertTrue(invite_store.add_match(token, {"animal": 0, "element": "wood", "rel": "same", "pattern": "x", "c": 0, "f": 0, "lang": "es"}))
+        r = self.c.post("/i/%s/match" % token, json={"birth_date": "1992-11-03", "lang": "es"})
+        self.assertEqual(r.status_code, 429)
+
+    def test_delete(self):
+        j = self._create()
+        owner = j["result_url"].rsplit("/", 1)[1]
+        token = j["invite_url"].rsplit("/", 1)[1]
+        self.assertEqual(self.c.post("/r/%s/delete" % owner).status_code, 200)
+        self.assertEqual(self.c.get("/r/" + owner).status_code, 404)
+        self.assertEqual(self.c.get("/i/" + token).status_code, 404)
+
+    def test_expired_invite_is_gone(self):
+        j = self._create()
+        token = j["invite_url"].rsplit("/", 1)[1]
+        invite_store._MEM[token]["created"] -= invite_store.TTL_SECONDS + 10
+        self.assertEqual(self.c.get("/i/" + token).status_code, 404)
+        invite_store.sweep()
+        self.assertNotIn(token, invite_store._MEM)
+
+    def test_bad_inputs(self):
+        self.assertEqual(self.c.post("/invite/create", json={"birth_date": "", "lang": "de"}).status_code, 400)
+        self.assertEqual(self.c.post("/invite/create", json={"birth_date": "1850-01-01", "lang": "de"}).status_code, 400)
+        self.assertEqual(self.c.get("/i/short").status_code, 404)
+
+    def test_element_relation(self):
+        self.assertEqual(invite_page.relation("wood", "wood"), "same")
+        self.assertEqual(invite_page.relation("wood", "fire"), "support")
+        self.assertEqual(invite_page.relation("fire", "wood"), "support")
+        self.assertEqual(invite_page.relation("wood", "earth"), "tension")
+        self.assertEqual(invite_page.relation("earth", "wood"), "tension")
+
+    def test_animal_uses_saju_year(self):
+        # 입춘(2027-02-04) 전은 병오년(말), 후는 정미년(양). 달력 연도가 아니라 입춘 기준이어야 한다.
+        for date, animal in (("2027-01-15", "Pferd"), ("2027-02-10", "Schaf")):
+            j = self._create(date, "de")
+            token = j["invite_url"].rsplit("/", 1)[1]
+            self.assertIn(animal, self.c.get("/i/" + token).get_data(as_text=True))
+
+    def test_all_languages_render(self):
+        for lang in ("de", "es", "fr", "en"):
+            j = self._create("1985-03-20", lang)
+            token = j["invite_url"].rsplit("/", 1)[1]
+            self.assertEqual(self.c.get("/i/" + token).status_code, 200)
+            self.assertEqual(self.c.get("/r/" + j["result_url"].rsplit("/", 1)[1]).status_code, 200)
+
+
+if __name__ == "__main__":
+    unittest.main()
