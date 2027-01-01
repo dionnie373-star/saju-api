@@ -141,3 +141,10 @@ class InviteTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+def test_counts_singular_plural():
+    import invite_page as ip
+    assert ip._counts("de", 1, 1) == "1 Verbindung · 1 Abstimmungspunkt"
+    assert ip._counts("es", 2, 1) == "2 conexiones · 1 punto por afinar"
+    assert ip._counts("fr", 1, 3) == "1 connexion · 3 points à ajuster"

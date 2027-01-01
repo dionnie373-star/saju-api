@@ -39,13 +39,13 @@ UI = {
         "intro": "Gib dein Geburtsdatum ein und sieh sofort, wie ihr zusammenpasst. Dein Geburtsdatum wird nicht gespeichert.",
         "who": "%(animal)s · %(element)s fragt dich", "date": "Dein Geburtsdatum", "go": "Passen wir zusammen?",
         "consent": "Dein Freund sieht danach dein Tierzeichen, dein Element und die Einschätzung – nicht dein Geburtsdatum.",
-        "you": "Du", "friend": "Dein Freund / deine Freundin", "pattern": "Euer Muster", "counts": "%(c)s Verbindungen · %(f)s Reibungspunkte",
+        "you": "Du", "friend": "Dein Freund / deine Freundin", "pattern": "Euer Muster", "counts": "%(c)s Verbindungen · %(f)s Abstimmungspunkte",
         "again": "Auch mit jemand anderem vergleichen", "bad": "Bitte prüfe das Geburtsdatum.", "full": "Dieser Link hat sein Limit erreicht.",
         "err": "Es ist ein Fehler aufgetreten. Bitte versuche es später erneut.", "wait": "Einen Moment …",
         "year": "Mein Jahr 2027 lesen – 9,90 €", "pair": "Paar-Check – 9,90 €",
         "rel": {"same": "Gleiches Element: nach der Tradition versteht ihr euch oft ohne viele Worte.",
                 "support": "Die Elemente nähren einander: nach der Tradition stärkt das eine das andere.",
-                "tension": "Die Elemente fordern sich heraus: nach der Tradition braucht es hier etwas mehr Abstimmung."},
+                "tension": "Die Elemente fordern sich heraus: nach der Tradition braucht es hier etwas mehr Abstimmung – dafür könnt ihr viel voneinander lernen."},
         "r_title": "Deine Freundes-Ergebnisse", "r_empty": "Noch niemand hat den Link genutzt. Schick ihn an einen Freund oder eine Freundin.",
         "r_note": "Hier erscheinen nur Tierzeichen, Element und eine kurze Einschätzung – keine Geburtsdaten. Gespeichert für 30 Tage.",
         "r_link": "Dein Einladungslink", "r_copy": "Link kopieren", "r_copied": "Kopiert", "r_del": "Meine Daten jetzt löschen",
@@ -59,13 +59,13 @@ UI = {
         "intro": "Escribe tu fecha de nacimiento y mira al instante cómo encajáis. Tu fecha de nacimiento no se guarda.",
         "who": "%(animal)s · %(element)s te pregunta", "date": "Tu fecha de nacimiento", "go": "¿Encajamos?",
         "consent": "Tu amigo verá después tu animal, tu elemento y la valoración, no tu fecha de nacimiento.",
-        "you": "Tú", "friend": "Tu amigo o amiga", "pattern": "Vuestro patrón", "counts": "%(c)s conexiones · %(f)s puntos de fricción",
+        "you": "Tú", "friend": "Tu amigo o amiga", "pattern": "Vuestro patrón", "counts": "%(c)s conexiones · %(f)s puntos por afinar",
         "again": "Comparar también con otra persona", "bad": "Comprueba la fecha de nacimiento.", "full": "Este enlace ha llegado a su límite.",
         "err": "Se produjo un error. Inténtalo de nuevo más tarde.", "wait": "Un momento …",
         "year": "Leer mi año 2027 – 9,90 €", "pair": "Test de pareja – 9,90 €",
         "rel": {"same": "Mismo elemento: según la tradición, suelen entenderse sin muchas palabras.",
                 "support": "Los elementos se nutren entre sí: según la tradición, uno refuerza al otro.",
-                "tension": "Los elementos se desafían: según la tradición, hace falta algo más de entendimiento."},
+                "tension": "Los elementos se desafían: según la tradición, hace falta algo más de entendimiento, y pueden aprender mucho el uno del otro."},
         "r_title": "Resultados de tus amigos", "r_empty": "Todavía nadie ha usado el enlace. Envíaselo a un amigo o una amiga.",
         "r_note": "Aquí solo aparecen el animal, el elemento y una breve valoración, sin fechas de nacimiento. Se guarda 30 días.",
         "r_link": "Tu enlace de invitación", "r_copy": "Copiar enlace", "r_copied": "Copiado", "r_del": "Borrar mis datos ahora",
@@ -79,13 +79,13 @@ UI = {
         "intro": "Indique ta date de naissance et vois tout de suite comment vous vous accordez. Ta date de naissance n'est pas enregistrée.",
         "who": "%(animal)s · %(element)s te demande", "date": "Ta date de naissance", "go": "On s'accorde ?",
         "consent": "Ton ami verra ensuite ton animal, ton élément et l'évaluation, pas ta date de naissance.",
-        "you": "Toi", "friend": "Ton ami·e", "pattern": "Votre schéma", "counts": "%(c)s connexions · %(f)s points de friction",
+        "you": "Toi", "friend": "Ton ami·e", "pattern": "Votre schéma", "counts": "%(c)s connexions · %(f)s points à ajuster",
         "again": "Comparer aussi avec quelqu'un d'autre", "bad": "Vérifie la date de naissance.", "full": "Ce lien a atteint sa limite.",
         "err": "Une erreur est survenue. Réessaie plus tard.", "wait": "Un instant …",
         "year": "Lire mon année 2027 – 9,90 €", "pair": "Test de couple – 9,90 €",
         "rel": {"same": "Même élément : selon la tradition, vous vous comprenez souvent sans beaucoup de mots.",
                 "support": "Les éléments se nourrissent : selon la tradition, l'un renforce l'autre.",
-                "tension": "Les éléments se défient : selon la tradition, il faut un peu plus d'ajustement."},
+                "tension": "Les éléments se défient : selon la tradition, il faut un peu plus d'ajustement, mais vous avez beaucoup à apprendre l'un de l'autre."},
         "r_title": "Les résultats de tes amis", "r_empty": "Personne n'a encore utilisé le lien. Envoie-le à un ami ou une amie.",
         "r_note": "Seuls l'animal, l'élément et une courte évaluation apparaissent ici, sans date de naissance. Conservé 30 jours.",
         "r_link": "Ton lien d'invitation", "r_copy": "Copier le lien", "r_copied": "Copié", "r_del": "Supprimer mes données maintenant",
@@ -99,13 +99,13 @@ UI = {
         "intro": "Enter your birth date and see right away how you two match. Your birth date is not stored.",
         "who": "%(animal)s · %(element)s is asking you", "date": "Your birth date", "go": "Do we match?",
         "consent": "Your friend will then see your animal, your element and the summary, not your birth date.",
-        "you": "You", "friend": "Your friend", "pattern": "Your pattern", "counts": "%(c)s connections · %(f)s friction points",
+        "you": "You", "friend": "Your friend", "pattern": "Your pattern", "counts": "%(c)s connections · %(f)s points to tune",
         "again": "Compare with someone else too", "bad": "Please check the birth date.", "full": "This link has reached its limit.",
         "err": "Something went wrong. Please try again later.", "wait": "One moment …",
         "year": "Read my 2027 – $10", "pair": "Couple Check – $10",
         "rel": {"same": "Same element: by tradition, you often understand each other without many words.",
                 "support": "The elements nourish each other: by tradition, one strengthens the other.",
-                "tension": "The elements challenge each other: by tradition, this pairing needs a little more tuning."},
+                "tension": "The elements challenge each other: by tradition, this pairing needs a little more tuning, and you can learn a lot from each other."},
         "r_title": "Your friends' results", "r_empty": "Nobody has used the link yet. Send it to a friend.",
         "r_note": "Only animal, element and a short summary appear here, no birth dates. Stored for 30 days.",
         "r_link": "Your invite link", "r_copy": "Copy link", "r_copied": "Copied", "r_del": "Delete my data now",
@@ -204,6 +204,20 @@ def _event(ev, lang):
 def _names(lang, animal, element):
     import typen
     return ANIMALS[lang][animal], typen.EL_NAME[lang][element]
+
+
+_COUNT_WORDS = {
+    "de": (("Verbindung", "Verbindungen"), ("Abstimmungspunkt", "Abstimmungspunkte")),
+    "es": (("conexión", "conexiones"), ("punto por afinar", "puntos por afinar")),
+    "fr": (("connexion", "connexions"), ("point à ajuster", "points à ajuster")),
+    "en": (("connection", "connections"), ("point to tune", "points to tune")),
+}
+
+
+def _counts(lang, c, f):
+    """Count line with correct singular/plural."""
+    (c1, cn), (f1, fn) = _COUNT_WORDS.get(lang, _COUNT_WORDS["en"])
+    return "%d %s · %d %s" % (c, c1 if c == 1 else cn, f, f1 if f == 1 else fn)
 
 
 @bp.route("/invite/config", methods=["GET"])
@@ -360,7 +374,7 @@ def match(token):
         "ok": True,
         "you": "%s · %s" % (fa, fe), "inviter": "%s · %s" % (ia, ie),
         "pattern": pv["pattern_name"], "rel": t["rel"][rel],
-        "counts": t["counts"] % {"c": pv["n_connections"], "f": pv["n_frictions"]},
+        "counts": _counts(lang, pv["n_connections"], pv["n_frictions"]),
     }))
 
 
@@ -384,7 +398,7 @@ def my_results(token):
             a, el = _names(lang, int(m["animal"]), m["element"])
             items += '<div class="card"><b>%s · %s</b><p style="margin:6px 0 0">%s</p><p class="small" style="margin:4px 0 0">%s · %s</p></div>' % (
                 e(a), e(el), e(t["rel"].get(m.get("rel"), "")), e(str(m.get("pattern", ""))),
-                e(t["counts"] % {"c": int(m.get("c", 0)), "f": int(m.get("f", 0))}))
+                e(_counts(lang, int(m.get("c", 0)), int(m.get("f", 0)))))
         except (KeyError, ValueError, TypeError):
             continue
     if not items:
