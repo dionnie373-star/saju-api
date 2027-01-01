@@ -37,3 +37,46 @@ class DashboardRenderTests(unittest.TestCase):
             self.assertIn(label, body)
         self.assertIn("구매 관련 이벤트 횟수(중복 포함)", body)
         self.assertNotIn("<th>구매 클릭</th>", body)
+
+
+class DashboardNewCriteriaTests(unittest.TestCase):
+    def setUp(self):
+        import base64 as _b
+        app_module.app.config["TESTING"] = True
+        orders_store.reset_for_tests()
+        self.client = app_module.app.test_client()
+        os.environ["ADMIN_DASH_PASSWORD"] = "dash_test_pw"
+        self.hdr = {"Authorization": "Basic " + _b.b64encode(b"u:dash_test_pw").decode()}
+
+    def tearDown(self):
+        orders_store.reset_for_tests()
+
+    def _body(self):
+        r = self.client.get("/admin/dashboard", headers=self.hdr)
+        self.assertEqual(r.status_code, 200)
+        return r.get_data(as_text=True)
+
+    def test_core_metrics_and_invite_funnel_render(self):
+        orders_store.record_event("inv", "invite_create", "es")
+        orders_store.record_event("inv", "invite_match", "es")
+        orders_store.record_event("yt-inv", "res_up_view", "es")
+        body = self._body()
+        for label in ("핵심 3지표", "유료 안내를 본 사람", "친구 초대 퍼널", "초대 링크 생성", "친구가 결과 제출"):
+            self.assertIn(label, body)
+        self.assertIn("1/30", body)
+        self.assertIn("생성 1/5, 제출 1/3", body)
+
+    def test_test_src_excluded(self):
+        ua = {"User-Agent": "Mozilla/5.0 (iPhone) Safari"}
+        self.client.post("/api/hit", json={"src": "test-check", "path": "/"}, headers=ua)
+        self.client.post("/api/hit", json={"src": "yt-inv", "path": "/"}, headers=ua)
+        orders_store.record_event("test-check", "res_up_view", "es")
+        body = self._body()
+        self.assertNotIn("<td>test-check</td>", body)
+        self.assertIn("<td>yt-inv</td>", body)
+        self.assertIn("방문 1건", body)
+
+    def test_test_header_skips_recording(self):
+        ua = {"User-Agent": "Mozilla/5.0 (iPhone) Safari", "X-Palja-Test": "1"}
+        self.client.post("/api/hit", json={"src": "yt-inv", "path": "/"}, headers=ua)
+        self.assertNotIn("<td>yt-inv</td>", self._body())

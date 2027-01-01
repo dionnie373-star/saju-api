@@ -1879,12 +1879,12 @@ def api_hit():
     """페이지 방문 1회 집계 (일자/출처/경로별 카운트만 저장, 개인정보 없음)."""
     try:
         ua = request.headers.get("User-Agent", "")
-        if not ua or _BOT_UA_RE.search(ua):
+        if not ua or _BOT_UA_RE.search(ua) or request.headers.get("X-Palja-Test") == "1":
             return ("", 204)
         data = request.get_json(silent=True) or {}
         src = (data.get("src") or "").strip().lower()
         src = src if _SRC_RE.match(src) else "none"
-        path = (data.get("path") or "/").strip().lower()
+        path =(data.get("path") or "/").strip().lower()
         path = path if _HIT_PATH_RE.match(path) else "/"
         orders_store.record_hit(src, path, _site_for_request(path))
     except Exception as e:  # noqa: BLE001
@@ -1911,10 +1911,10 @@ def api_ev():
     """퍼널 이벤트 1회 집계 (일자/출처/이벤트명별 카운트만 저장, 개인정보 없음)."""
     try:
         ua = request.headers.get("User-Agent", "")
-        if not ua or _BOT_UA_RE.search(ua):
+        if not ua or _BOT_UA_RE.search(ua) or request.headers.get("X-Palja-Test") == "1":
             return ("", 204)
         data = request.get_json(silent=True) or {}
-        ev = (data.get("ev") or "").strip().lower()
+        ev =(data.get("ev") or "").strip().lower()
         if ev not in _EV_ALLOWED:
             return ("", 204)
         src = (data.get("src") or "").strip().lower()
@@ -1952,16 +1952,26 @@ def admin_dashboard():
     e = lambda x: _h.escape(str(x))
     SITES = ("de", "en", "fr", "es")
     SITE_LABEL = {"de": "palja.de (DE)", "en": "palja.one·/en (EN)", "fr": "palja.fr (FR)", "es": "palja.es (ES)"}
+    # 내부 점검 트래픽(운영자가 확인용으로 연 링크): src가 test-/deploycheck/qa-로 시작하면 모든 집계에서 뺀다.
+    _TEST_SRC = ("test-", "deploycheck", "qa-")
+    test_pv = 0
     hv = {}      # (day, site, src) -> n
     for r in orders_store.hits_stats(days):
+        if str(r["src"]).startswith(_TEST_SRC):
+            test_pv += r["n"]
+            continue
         _p, _s = orders_store.split_site(r["path"])
         k = (r["day"], _s, r["src"]); hv[k] = hv.get(k, 0) + r["n"]
     evn = {}     # (day, site, src, ev) -> n
     for r in orders_store.events_stats(days):
+        if str(r["src"]).startswith(_TEST_SRC):
+            continue
         _e, _s = orders_store.split_site(r["ev"])
         k = (r["day"], _s, r["src"], _e); evn[k] = evn.get(k, 0) + r["n"]
     free = {}    # (day, site, src) -> n  (무료 가입, 언어=사이트)
     for r in orders_store.signups_daily(days):
+        if str(r["src"]).startswith(_TEST_SRC):
+            continue
         _l = str(r.get("lang") or "de").lower(); _l = _l if _l in SITES else "de"
         k = (r["day"], _l, r["src"]); free[k] = free.get(k, 0) + r["count"]
     legacy_orders = {}
@@ -2133,6 +2143,47 @@ def admin_dashboard():
                 sus_total += len(ones)
                 sus_rows += td(d, SITE_LABEL[s_], hv_sum(day=d, site=s_), len(ones), hv_sum(day=d, site=s_) - len(ones))
     ts = fr_sum(); tv = hv_sum(); to = ev_sum(ev=("order_paid",)) + sum(legacy_orders.values())
+    # 0-c) 핵심 3지표(주간 보고 기준): 방문(봇 제외) · 무료 프로필 · 유료 안내를 본 사람. 최근 7일 vs 그 앞 7일(UTC).
+    import datetime as _dt
+    _today = _dt.datetime.utcnow().date()
+    _d7 = (_today - _dt.timedelta(days=6)).isoformat()      # 최근 7일 = 오늘 포함 7일
+    _d14 = (_today - _dt.timedelta(days=13)).isoformat()
+
+    def _win(fn, lo, hi):
+        return sum(fn(d) for d in all_days if lo <= d <= hi)
+
+    _hi = _today.isoformat()
+    _prev_hi = (_today - _dt.timedelta(days=7)).isoformat()
+    core = [
+        ("방문(페이지뷰, 봇 제외)", lambda d: hv_sum(day=d)),
+        ("무료 프로필", lambda d: fr_sum(day=d)),
+        ("유료 안내를 본 사람", lambda d: ev_sum(day=d, ev=("res_up_view",))),
+    ]
+    core_rows = ""
+    for _lbl, _fn in core:
+        _a, _b = _win(_fn, _d7, _hi), _win(_fn, _d14, _prev_hi)
+        core_rows += td(_lbl, _a, _b, f"{_a - _b:+d}", sum(_fn(d) for d in all_days))
+    _pv_seen = ev_sum(ev=("res_up_view",))
+    _paid_note = (f"가격·구매 판단은 유료 안내를 본 사람이 30명 이상일 때 합니다. 지금 {_pv_seen}/30명"
+                  + (" (기준 충족)" if _pv_seen >= 30 else " → 판단 보류"))
+
+    # 0-d) 친구 초대 퍼널(사이트별 누적). 초대 이벤트는 src='inv'로 기록되고, 초대 경유 방문은 src가 -inv로 끝나거나 inv-로 시작.
+    def _is_inv(sr):
+        return sr == "inv" or sr.endswith("-inv") or sr.startswith("inv-")
+
+    def inv_visits(site=None):
+        return sum(n for (d, s, sr), n in hv.items() if _is_inv(sr) and (site is None or s == site))
+
+    inv_steps = [
+        ("초대 경유 방문(src=…-inv / inv-…)", lambda s: inv_visits(s)),
+        ("초대 링크 생성", lambda s: ev_sum(site=s, ev=("invite_create",))),
+        ("친구가 결과 제출", lambda s: ev_sum(site=s, ev=("invite_match",))),
+        ("친구가 다시 초대(체인)", lambda s: ev_sum(site=s, ev=("invite_chain",))),
+    ]
+    inv_rows = "".join(td(lbl, *[fn(s) for s in SITES], sum(fn(s) for s in SITES)) for lbl, fn in inv_steps)
+    _ic, _im = ev_sum(ev=("invite_create",)), ev_sum(ev=("invite_match",))
+    _inv_note = (f"성공 기준(4주): 초대 생성 5건 이상, 친구 제출 3건 이상. 지금 생성 {_ic}/5, 제출 {_im}/3. "
+                 "제출이 0건이면 전달·문구를 점검하고, 2/14 평가에서 정리합니다.")
     page = f"""<!doctype html><html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
 <title>Palja Stats</title><style>
@@ -2142,6 +2193,10 @@ th,td{{text-align:right;padding:6px 8px;border-bottom:1px solid #d9cfbd}} th:fir
 .k{{display:flex;gap:12px;flex-wrap:wrap}} .k div{{background:#fff8ea;border:1px solid #d9cfbd;border-radius:10px;padding:10px 14px;min-width:120px}}
 .k b{{font-size:24px;display:block}} small{{color:#7a6f60}} .w{{overflow-x:auto}}</style></head><body>
 <h1>Palja 통계 · 최근 {days}일 (UTC)</h1>
+<h2 style="margin-top:8px">핵심 3지표 <small>(주간 보고 기준 · 최근 7일 vs 그 앞 7일)</small></h2><div class="w"><table>{th("지표","최근 7일","그 앞 7일","변화",f"표시 기간 {days}일 합계")}{core_rows}</table></div>
+<p><small>{e(_paid_note)}</small></p>
+<h2>친구 초대 퍼널 · 사이트별(누적)</h2><div class="w"><table>{th("단계","DE","EN","FR","ES","합계")}{inv_rows}</table></div>
+<p><small>{e(_inv_note)}</small></p>
 <div class="k"><div><b>{tv}</b>페이지뷰</div><div><b>{ts}</b>무료 프로필</div><div><b>{to}</b>주문(전체, 기존 포함)</div><div><b>{_cv}</b>유형 카드 표시</div><div><b>{sh_rate}</b>카드 공유율</div></div>
 <h2>전환 깔때기 · 전체 사이트 합산 <small>(앞 단계 대비 %, 이탈 = 앞 단계에서 빠진 수, 표본 5 미만 단계는 병목 판정 제외. 모두 같은 이벤트 기록 기준)</small></h2><div class="w"><table>{th("단계","수","앞 단계 대비","이탈","")}{fun_rows}</table></div>
 <p><small>참고: 무료 프로필 신청 {ts}건은 신청 DB 기준이라 위 이벤트 집계와 기간·기준이 달라 깔때기에 넣지 않았어요(이벤트 기록이 시작되기 전의 신청이 포함될 수 있음).</small></p>
@@ -2160,6 +2215,7 @@ th,td{{text-align:right;padding:6px 8px;border-bottom:1px solid #d9cfbd}} th:fir
 사이트 구분은 이번 배포 이후부터 정확함: 호스트(palja.fr/palja.es/palja.one)와 /en 경로로 분류하며, 배포 이전 기록은 전부 DE로 표시됨(FR/ES 도메인 방문이 섞여 있을 수 있음).
 EN은 palja.de/en과 palja.one을 합산. 무료 프로필은 신청 언어 기준.
 「구매 관련 이벤트 횟수」는 결과 화면 클릭(res_up_*)·주문서 이동 직전(buy_open, 이메일 검증 완료 후)·상단 구매 버튼을 단순 합한 이벤트 횟수이며, 한 사람이 여러 번 셀 수 있어 구매 시도 인원이 아님. 단계별 표의 개별 행을 기준으로 볼 것. 결제 완료(신규)는 이번 배포 이후 실결제만(테스트 제외), 「주문(기존 합계)」은 사이트 구분 없는 기존 처리 건수(테스트 포함 가능).
+내부 점검 제외: src가 test-/deploycheck/qa-로 시작하는 방문·이벤트·가입은 모든 집계에서 뺐고(방문 {test_pv}건), 운영자는 확인용 링크에 ?src=test-… 를 붙입니다. 이미 섞인 과거 점검분은 분리할 수 없음. 초대 이벤트는 요청에 X-Palja-Test 헤더가 있으면 기록하지 않음.
 전환율은 방문일과 가입일이 달라 대략값. 카드 공유율 = (저장+링크 복사+이메일+공유 버튼) ÷ 유형 카드 표시, 한 사람이 여러 번 누르면 중복 집계됨. 공유 링크 열람은 받은 사람이 /t/ 페이지를 연 횟수(봇 제외, 본인 방문 제외 설정 가능).</small></p></body></html>"""
     return Response(page, 200, {"Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store", "X-Robots-Tag": "noindex, nofollow"})
 

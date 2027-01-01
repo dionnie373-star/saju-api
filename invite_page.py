@@ -195,6 +195,9 @@ def _site(lang):
 
 def _event(ev, lang):
     try:
+        from flask import request as _rq
+        if _rq.headers.get("X-Palja-Test") == "1":   # 운영자 점검 요청은 집계하지 않는다
+            return
         import orders_store
         orders_store.record_event("inv", ev, _site(lang))
     except Exception:
