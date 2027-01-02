@@ -1896,7 +1896,7 @@ _EV_ALLOWED = {"view_form", "taste", "start", "val_err", "submit", "ok", "err", 
                "res_ok", "res_err", "res_up_view", "res_up_paid", "res_up_premium", "res_pdf_open", "res_pdf_ok",
                "card_view", "card_dl", "card_copy", "card_mail", "card_share", "card_page",
                "compat_preview", "compat_card_share", "compat_view", "compat_buy_open", "res_top_buy",
-               "yr_show", "yr_form", "yr_compat",
+               "yr_show", "yr_form", "yr_compat", "inv_box_view",
                # 히어로 v2 (2026-11-21 KST 배포): 새 버전 로드 표식, 연도 입력 시작, 핵심 이벤트의 모바일분(_m)
                "hero_v2", "yr_start",
                "hero_v2_m", "view_form_m", "start_m", "taste_m", "submit_m", "res_ok_m", "yr_start_m", "yr_show_m",
@@ -2185,6 +2185,7 @@ def admin_dashboard():
 
     inv_steps = [
         ("초대 경유 방문(src=…-inv / inv-…)", lambda s: inv_visits_from(s)),
+        ("초대 박스가 결과 화면에서 보임(노출)", lambda s: inv_ev(site=s, ev=("inv_box_view",))),
         ("초대 링크 생성", lambda s: inv_ev(site=s, ev=("invite_create",))),
         ("친구가 초대 링크를 열었음(브라우저에서 열림)", lambda s: inv_ev(site=s, ev=("invite_open",))),
         ("친구가 결과 제출", lambda s: inv_ev(site=s, ev=("invite_match",))),

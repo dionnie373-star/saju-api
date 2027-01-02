@@ -105,6 +105,15 @@
     if (typ && typ.parentNode) typ.parentNode.insertBefore(box, typ.nextSibling);
     else if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(box, anchor);
     else rs.appendChild(box);
+    // 노출 측정: 초대 박스가 화면에 절반 이상 보이면 한 번만 기록(위치는 바꾸지 않는다).
+    try {
+      if ('IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function (en) {
+          if (en[0] && en[0].isIntersecting) { io.disconnect(); if (window.paljaEv) window.paljaEv('inv_box_view'); }
+        }, { threshold: 0.5 });
+        io.observe(box);
+      }
+    } catch (e) {}
   }
 
   // 유입 표시가 '-inv'로 끝나는 방문자(영상·Threads 등)에게만: 폼 카드 안에 한 줄 안내.
