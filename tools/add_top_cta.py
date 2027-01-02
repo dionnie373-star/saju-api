@@ -53,6 +53,11 @@ Q = {
   "es": "Tu signo ya lo conoces. ¿Qué elemento lo acompaña en tu Saju?",
   "fr": "Vous connaissez votre signe. Quel élément l'accompagne dans votre Saju ?",
   "en": "You know your sign. Which element sits beside it in your Saju?"},
+ "pair": {
+  "de": "Wie passt ihr zusammen? Tierzeichen und Element geben einen ersten Eindruck.",
+  "es": "¿Cómo encajáis? El animal y el elemento dan una primera impresión.",
+  "fr": "Comment vous accordez-vous ? L'animal et l'élément donnent une première impression.",
+  "en": "How do you two match? Animal and element give a first impression."},
  "gapja": {
   "de": "Welches Jahrespaar im 60er-Zyklus ist dein Geburtsjahr?",
   "es": "¿Qué pareja del ciclo de 60 es tu año de nacimiento?",
@@ -61,7 +66,7 @@ Q = {
 }
 GROUP = {"sternzeichen-saju": "compare", "seollal": "date", "neujahr-2027": "date", "feuer-schaf": "date", "horoskop-2027": "horoskop", "tierzeichen": "zodiac",
          "ddi": "zodiac", "fuenf-elemente": "elements", "vier-saeulen": "pillars", "ilju": "pillars",
-         "saju-bazi": "pillars", "yin-yang": "yinyang", "gapja": "gapja"}
+         "saju-bazi": "pillars", "yin-yang": "yinyang", "gapja": "gapja", "paar": "pair"}
 STYLE = 'style="margin:18px 0 6px;padding:12px 16px;background:#F3EEE4;border:1px solid #E4DCCF;border-radius:10px;font-size:15px;line-height:1.5"'
 OLD = re.compile(r'\n  ' + re.escape(MARK) + r'<p class="cta-top".*?</p>', re.S)
 for lang, (d, home) in DIRS.items():
@@ -73,7 +78,8 @@ for lang, (d, home) in DIRS.items():
         m = re.search(r'<a class="btn" href="[^"?]*\?src=cta-([^"&]+)"', t)
         if not m:
             continue
-        key = m.group(1)
+        key, _, frag = m.group(1).partition("#")
+        frag = ("#" + frag) if frag else ""
         grp = GROUP.get(key, "animal")
         t0 = OLD.sub("", t)
         lead = re.search(r'<p class="lead">.*?</p>', t0, re.S)
@@ -81,7 +87,7 @@ for lang, (d, home) in DIRS.items():
             continue
         txt = Q[grp][lang] + " " + SUF[lang]
         box = (f'\n  {MARK}<p class="cta-top" {STYLE}>{txt} '
-               f'<a href="{home}?src=ctatop-{key}"><strong>{BTN[lang]} →</strong></a></p>')
+               f'<a href="{home}?src=ctatop-{key}{frag}"><strong>{BTN[lang]} →</strong></a></p>')
         t1 = t0[:lead.end()] + box + t0[lead.end():]
         if t1 != t:
             f.write_text(t1, encoding="utf-8"); n += 1
