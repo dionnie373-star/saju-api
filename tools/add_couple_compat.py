@@ -117,6 +117,31 @@ P = {
   back="← Back to Palja", ogimg="og-image-en.jpg"),
 }
 
+SLUG = {
+ "de": [a + "-2027-koreanisches-horoskop" for a in ["ratte", "ochse", "tiger", "hase", "drache", "schlange", "pferd", "schaf", "affe", "hahn", "hund", "schwein"]],
+ "es": [a + "-2027-horoscopo-coreano" for a in ["rata", "buey", "tigre", "conejo", "dragon", "serpiente", "caballo", "cabra", "mono", "gallo", "perro", "cerdo"]],
+ "fr": [a + "-2027-horoscope-coreen" for a in ["rat", "boeuf", "tigre", "lapin", "dragon", "serpent", "cheval", "chevre", "singe", "coq", "chien", "cochon"]],
+ "en": [None] * 12}
+ALL = {
+ "de": ("Alle zwölf Tierzeichen im Überblick", "Zu jedem Tierzeichen: die beiden Partner der Dreiergruppe, der Sechser-Partner und das Spannungspaar. Ein Klick führt zur Seite des Tierzeichens.", ("Tierzeichen", "Dreiergruppe", "Sechser-Partner", "Spannung")),
+ "es": ("Los doce animales de un vistazo", "Para cada animal: los dos compañeros del trío, la pareja de seis y el par de tensión. Un clic lleva a la página del animal.", ("Animal", "Trío", "Pareja de seis", "Tensión")),
+ "fr": ("Les douze animaux en un coup d'œil", "Pour chaque animal : les deux partenaires du trio, la paire de six et la paire de tension. Un clic mène à la page de l'animal.", ("Animal", "Trio", "Paire de six", "Tension")),
+ "en": ("All twelve animals at a glance", "For each animal: the two trio partners, the six-pair partner and the tension pair.", ("Animal", "Trio", "Six-pair partner", "Tension"))}
+
+def animal_table(lang):
+    A = ANIMALS[lang]
+    rows = []
+    for i in range(12):
+        trio = next(t for t in TRIOS if i in t)
+        tp = [A[j] for j in trio if j != i]
+        six = next(p for p in SIXES if i in p); sx = A[six[0] if six[1] == i else six[1]]
+        cl = next(p for p in CLASH if i in p); cx = A[cl[0] if cl[1] == i else cl[1]]
+        name = A[i]
+        if SLUG[lang][i]:
+            name = f'<a href="{P[lang]["idxpre"]}{SLUG[lang][i]}">{name}</a>'
+        rows.append((name, JOIN[lang].join(tp), sx, cx))
+    return table(ALL[lang][2], rows)
+
 URL = {l: c["domain"] + c["slug"] for l, c in P.items()}
 
 def table(head, rows):
@@ -135,6 +160,7 @@ for lang, c in P.items():
             f'<h2>{c["s2"]}</h2>\n<p>{c["p2"]}</p>\n{t_trio}\n'
             f'<h2>{c["s3"]}</h2>\n<p>{c["p3"]}</p>\n{t_six}\n'
             f'<h2>{c["s4"]}</h2>\n<p>{c["p4"]}</p>\n{t_clash}\n'
+            f'<h2>{ALL[lang][0]}</h2>\n<p>{ALL[lang][1]}</p>\n{animal_table(lang)}\n'
             f'<h2>{c["s5"]}</h2>\n<p>{c["p5"]}</p>\n'
             f'<h2>{c["s6"]}</h2>\n<p>{c["p6"]}</p>\n'
             f'<h2>{c["s7"]}</h2>\n<p>{c["p7"]}</p>\n'
@@ -168,6 +194,15 @@ for lang, c in P.items():
         assert "<ul><li>" in it, ip
         it = it.replace("<ul><li>", f'<ul><li><a href="{href}">{c["short"]}</a><span class="d">{c["idxd"]}</span></li><li>', 1)
         ip.write_text(it, encoding="utf-8")
+    for f in sorted((ROOT / c["dir"]).glob("*.html")):
+        if f.name in ("index.html", out.name):
+            continue
+        t = f.read_text(encoding="utf-8")
+        if href in t or '<nav class="more">' not in t:
+            continue
+        t2 = re.sub(r'(<nav class="more">.*?)(</nav>)', lambda m: m.group(1) + f'<br><a href="{href}">{c["short"]}</a>' + m.group(2), t, count=1, flags=re.S)
+        if t2 != t:
+            f.write_text(t2, encoding="utf-8")
     sp = ROOT / "sitemap.xml"; st = sp.read_text(encoding="utf-8")
     if URL[lang] not in st:
         st = st.replace("</urlset>", f'  <url>\n    <loc>{URL[lang]}</loc>\n    <changefreq>monthly</changefreq>\n    <priority>0.7</priority>\n  </url>\n</urlset>')

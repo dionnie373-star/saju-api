@@ -972,3 +972,4 @@ FR 상품을 복제해 언어=Spanish, 판매 페이지 https://palja.es/, 감�
 - 한계: 이 경로는 리포트를 자동 생성하지 않음(수동 처리). 완전 자동 수령 페이지(/claim)는 미구현.
 - 2026-11-21 08:56 KST: Digistore24 컴플라이언스(Danny)에게 영어 회신 발송 완료(원인 설명 + 사이트 경유 재테스트 4단계 + 법적 정보/출금 문구 안내). 안내 메일 수정(880107b)은 Render 라이브 확인 후 발송. 이후: 심사팀 재심사 결과 확인(48 영업시간), 필요 시 /claim 자동 수령 페이지 구현.
 - 2027-01-02 규칙: Pinterest 핀 링크는 항상 palja.de 경로로(palja.de/es/, /fr/, /en/ + 앵커). palja.es/.fr는 링크 가능하나 사용자 지시는 palja.de, palja.one은 Pinterest가 스팸 차단.
+2027-01-02 구글: 궁합 안내글 4개 언어(tools/add_couple_compat.py, 생성 후 add_top_cta.py 재실행). 각 가이드 페이지 하단 nav에 궁합글 링크 자동 삽입(빌드 스크립트 재실행 시 add_couple_compat.py 다시 실행). src=seo-paar / seo-es-paar / seo-fr-paar / seo-en-paar. DE 색인 현황 1/2: 색인 4·미색인 17(크롤링됨 11·발견됨 6), ES 25/7, FR 7/26(발견됨 24), ONE 17/3. 1/8 재점검.
