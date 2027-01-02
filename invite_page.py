@@ -1,7 +1,7 @@
 """친구 궁합 초대(스위치 INVITE_ENABLED=1 일 때만 동작, 꺼져 있으면 모든 경로가 404).
 
 - POST /invite/create      : 내 기둥을 30일 저장하고 초대 링크(/i/<번호>)와 내 결과 링크(/r/<번호>)를 발급
-- GET  /i/<번호>           : 친구 화면(생년월일 입력). 열기만 한 것은 기록하지 않는다.
+- GET  /i/<번호>           : 친구 화면(생년월일 입력). 서버는 열람을 기록하지 않고, 화면의 JS가 POST /i/<번호>/open 으로 "열림" 1건(날짜별 합계, 개인정보 없음)만 센다.
 - POST /i/<번호>/match     : 친구 제출 -> 두 사람 요약. 친구의 생년월일·기둥은 저장하지 않고 요약 1줄만 내 결과에 쌓는다.
 - GET  /r/<번호>           : 내 결과 페이지(친구별 요약 목록)
 - POST /r/<번호>/delete    : 내 정보와 쌓인 결과 즉시 삭제
@@ -42,7 +42,7 @@ UI = {
         "you": "Du", "friend": "Dein Freund / deine Freundin", "pattern": "Euer Muster", "counts": "%(c)s Verbindungen · %(f)s Abstimmungspunkte",
         "again": "Auch mit jemand anderem vergleichen", "bad": "Bitte prüfe das Geburtsdatum.", "full": "Dieser Link hat sein Limit erreicht.",
         "err": "Es ist ein Fehler aufgetreten. Bitte versuche es später erneut.", "wait": "Einen Moment …",
-        "year": "Mein Jahr 2027 lesen – 9,90 €", "pair": "Paar-Check – 9,90 €",
+        "tagline": "Koreanisches Saju – kostenlos, ohne E-Mail", "cta_profile": "Mein kostenloses Profil ansehen", "profile_href": "/?src=inv-profile", "brand_href": "/?src=inv-brand", "og_img": "/images/og-image.jpg", "year": "Mein Jahr 2027 lesen – 9,90 €", "pair": "Paar-Check – 9,90 €",
         "rel": {"same": "Gleiches Element: nach der Tradition versteht ihr euch oft ohne viele Worte.",
                 "support": "Die Elemente nähren einander: nach der Tradition stärkt das eine das andere.",
                 "tension": "Die Elemente fordern sich heraus: nach der Tradition braucht es hier etwas mehr Abstimmung – dafür könnt ihr viel voneinander lernen."},
@@ -62,7 +62,7 @@ UI = {
         "you": "Tú", "friend": "Tu amigo o amiga", "pattern": "Vuestro patrón", "counts": "%(c)s conexiones · %(f)s puntos por afinar",
         "again": "Comparar también con otra persona", "bad": "Comprueba la fecha de nacimiento.", "full": "Este enlace ha llegado a su límite.",
         "err": "Se produjo un error. Inténtalo de nuevo más tarde.", "wait": "Un momento …",
-        "year": "Leer mi año 2027 – 9,90 €", "pair": "Test de pareja – 9,90 €",
+        "tagline": "Saju coreano: gratis, sin correo", "cta_profile": "Ver mi perfil gratis", "profile_href": "/?src=inv-profile", "brand_href": "/?src=inv-brand", "og_img": "/images/og-image-es.jpg", "year": "Leer mi año 2027 – 9,90 €", "pair": "Test de pareja – 9,90 €",
         "rel": {"same": "Mismo elemento: según la tradición, suelen entenderse sin muchas palabras.",
                 "support": "Los elementos se nutren entre sí: según la tradición, uno refuerza al otro.",
                 "tension": "Los elementos se desafían: según la tradición, hace falta algo más de entendimiento, y pueden aprender mucho el uno del otro."},
@@ -82,7 +82,7 @@ UI = {
         "you": "Vous", "friend": "Votre ami·e", "pattern": "Votre schéma", "counts": "%(c)s connexions · %(f)s points à ajuster",
         "again": "Comparer aussi avec quelqu'un d'autre", "bad": "Vérifiez la date de naissance.", "full": "Ce lien a atteint sa limite.",
         "err": "Une erreur est survenue. Réessayez plus tard.", "wait": "Un instant …",
-        "year": "Lire mon année 2027 – 9,90 €", "pair": "Test de couple – 9,90 €",
+        "tagline": "Saju coréen : gratuit, sans e-mail", "cta_profile": "Voir mon profil gratuit", "profile_href": "/?src=inv-profile", "brand_href": "/?src=inv-brand", "og_img": "/images/og-image-fr.jpg", "year": "Lire mon année 2027 – 9,90 €", "pair": "Test de couple – 9,90 €",
         "rel": {"same": "Même élément : selon la tradition, vous vous comprenez souvent sans beaucoup de mots.",
                 "support": "Les éléments se nourrissent : selon la tradition, l'un renforce l'autre.",
                 "tension": "Les éléments se défient : selon la tradition, il faut un peu plus d'ajustement, mais vous avez beaucoup à apprendre l'un de l'autre."},
@@ -102,7 +102,7 @@ UI = {
         "you": "You", "friend": "Your friend", "pattern": "Your pattern", "counts": "%(c)s connections · %(f)s points to tune",
         "again": "Compare with someone else too", "bad": "Please check the birth date.", "full": "This link has reached its limit.",
         "err": "Something went wrong. Please try again later.", "wait": "One moment …",
-        "year": "Read my 2027 – $10", "pair": "Couple Check – $10",
+        "tagline": "Korean Saju, free, no email", "cta_profile": "See my free profile", "profile_href": "/?src=inv-profile", "brand_href": "/?src=inv-brand", "og_img": "/images/og-image-en.jpg", "year": "Read my 2027 – $10", "pair": "Couple Check – $10",
         "rel": {"same": "Same element: by tradition, you often understand each other without many words.",
                 "support": "The elements nourish each other: by tradition, one strengthens the other.",
                 "tension": "The elements challenge each other: by tradition, this pairing needs a little more tuning, and you can learn a lot from each other."},
@@ -362,7 +362,10 @@ button,a.btn{display:inline-block;padding:13px 20px;background:#C1442E;color:#ff
 button.sec,a.sec{background:#FFFDF9;color:#3B3630;border:1px solid #D8CFC2;font-weight:500}
 .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
 .err{color:#A5321F;font-size:14px;margin:8px 0 0}
-footer{margin-top:28px;font-size:13px}footer a{color:#6B625A}
+footer{margin-top:28px;font-size:13px}
+.brand{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 20px}
+.brand a{display:flex;align-items:center;gap:8px;color:#211D1A;text-decoration:none;font-family:'Fraunces',serif;font-weight:600;letter-spacing:.08em;font-size:17px}
+.brand .small{margin:0}footer a{color:#6B625A}
 </style></head><body><main>%s
 <footer><a href="%s">%s</a></footer></main>%s</body></html>""" % (
         lang, e(title), extra_head, body, e(UI[lang]["privacy"]), e(UI[lang]["privacy_t"]), script)
@@ -386,15 +389,19 @@ def friend_page(token):
     who = t["who"] % {"animal": an, "element": en}
     title = t["inv_title"] % {"animal": an, "element": en}
     e = html.escape
+    host = request.host
     head = ('<meta property="og:title" content="%s"><meta property="og:description" content="%s">'
-            '<meta property="og:type" content="website">') % (e(title, quote=True), e(t["intro"], quote=True))
-    body = """<h1>%s</h1><p>%s</p>
+            '<meta property="og:type" content="website"><meta property="og:site_name" content="Palja">'
+            '<meta property="og:image" content="https://%s%s"><meta name="twitter:card" content="summary_large_image">'
+            ) % (e(title, quote=True), e(t["intro"], quote=True), e(host, quote=True), t["og_img"])
+    body = """<div class="brand"><a href="%s"><img src="/favicon.svg" alt="" width="22" height="22">PALJA</a><span class="small">%s</span></div>
+<h1>%s</h1><p>%s</p>
 <form id="f" class="card"><label for="d" class="small">%s</label><div style="height:6px"></div>
 <input id="d" type="date" required min="1900-01-01" max="2100-12-31"><div style="height:10px"></div>
 <button type="submit" id="go">%s</button><p class="small" style="margin:10px 0 0">%s</p><p class="err" id="e" style="display:none"></p></form>
-<div id="res" style="display:none"></div>""" % (e(who), e(t["intro"]), e(t["date"]), e(t["go"]), e(t["consent"]))
+<div id="res" style="display:none"></div>""" % (e(t["brand_href"], quote=True), e(t["tagline"]), e(who), e(t["intro"]), e(t["date"]), e(t["go"]), e(t["consent"]))
     cfg = {"token": token, "lang": lang, "t": {k: t[k] for k in ("you", "friend", "pattern", "again", "year", "pair", "pair_href",
-                                                             "year_href", "wait", "err")}, "x": _X[lang]}
+                                                             "year_href", "wait", "err", "cta_profile", "profile_href")}, "x": _X[lang]}
     script = ('<script>window.PALJA_INV=%s;</script><script src="/assets/theme/invite.js?v=5"></script>'
               '<script>(function(){var C=window.PALJA_INV,f=document.getElementById("f"),err=document.getElementById("e"),'
               'res=document.getElementById("res"),go=document.getElementById("go"),bd="";'
@@ -409,6 +416,7 @@ def friend_page(token):
               'f.style.display="none";res.textContent="";res.style.display="block";'
               'res.appendChild(card(C.t.you,d.you));res.appendChild(card(C.t.friend,d.inviter));'
               'res.appendChild(card(C.t.pattern,d.pattern));var cl=document.createElement("p");cl.className="small";cl.textContent=d.counts+" — "+d.rel;res.appendChild(cl);'
+              'var pa=document.createElement("a");pa.className="btn";pa.style.cssText="display:block;text-align:center;margin:6px 0 14px";pa.href=C.t.profile_href;pa.textContent=C.t.cta_profile;res.appendChild(pa);'
               'function rw(){var r=document.createElement("div");r.className="row";return r}'
               'function bt(t,c,fn){var x=document.createElement("button");x.type="button";x.className=c;x.textContent=t;x.addEventListener("click",fn);return x}'
               'function dl(u,n){fetch(u).then(function(r){return r.blob()}).then(function(bl){var a=document.createElement("a");a.href=URL.createObjectURL(bl);a.download=n;'
@@ -425,9 +433,19 @@ def friend_page(token):
               'var l=document.createElement("div");l.className="row";[["year_href","year"],["pair_href","pair"]].forEach(function(k){'
               'var a=document.createElement("a");a.className="btn sec";a.href=C.t[k[0]];a.textContent=C.t[k[1]];l.appendChild(a)});res.appendChild(l)})'
               '.catch(function(){go.disabled=false;say(C.t.err)})});'
-              'f.dataset.go=go.textContent})();</script>') % _js(cfg)
+              'f.dataset.go=go.textContent;try{fetch("/i/"+C.token+"/open",{method:"POST"})}catch(x){}})();</script>') % _js(cfg)
     resp = Response(_page(lang, title, body, head, script), mimetype="text/html")
     return _noindex(resp)
+
+
+@bp.route("/i/<token>/open", methods=["POST"])
+def opened(token):
+    """친구 화면이 실제 브라우저에서 열렸다는 표시(JS가 보냄). 링크 미리보기 봇은 JS를 실행하지 않아 세지 않는다. 개인정보 없음."""
+    _guard()
+    if not _TOKEN_RE.match(token) or not invite_store.get_by_invite(token):
+        abort(404)
+    _event("invite_open", _host_lang())
+    return _noindex(Response(status=204))
 
 
 @bp.route("/i/<token>/match", methods=["POST"])

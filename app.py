@@ -2186,7 +2186,10 @@ def admin_dashboard():
     inv_steps = [
         ("초대 경유 방문(src=…-inv / inv-…)", lambda s: inv_visits_from(s)),
         ("초대 링크 생성", lambda s: inv_ev(site=s, ev=("invite_create",))),
+        ("친구가 초대 링크를 열었음(브라우저에서 열림)", lambda s: inv_ev(site=s, ev=("invite_open",))),
         ("친구가 결과 제출", lambda s: inv_ev(site=s, ev=("invite_match",))),
+        ("친구 화면의 '무료 프로필' 버튼으로 도착(src=inv-profile)", lambda s: sum(
+            n for (d, s2, sr), n in hv.items() if sr == "inv-profile" and d >= INV_FROM and s2 == s)),
         ("친구가 다시 초대(체인)", lambda s: inv_ev(site=s, ev=("invite_chain",))),
     ]
     inv_rows = "".join(td(lbl, *[fn(s) for s in SITES], sum(fn(s) for s in SITES)) for lbl, fn in inv_steps)

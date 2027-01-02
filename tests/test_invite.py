@@ -139,8 +139,39 @@ class InviteTest(unittest.TestCase):
             self.assertEqual(self.c.get("/r/" + j["result_url"].rsplit("/", 1)[1]).status_code, 200)
 
 
-if __name__ == "__main__":
-    unittest.main()
+
+    def test_friend_page_brand_profile_cta_and_preview_image(self):
+        old = os.environ.get("ES_DOMAIN")
+        os.environ["ES_DOMAIN"] = "palja.es"
+        self.addCleanup(lambda: os.environ.__setitem__("ES_DOMAIN", old) if old is not None else os.environ.pop("ES_DOMAIN", None))
+        hosts = {"de": "palja.de", "es": "palja.es", "fr": "palja.fr", "en": "palja.one"}
+        imgs = {"de": "/images/og-image.jpg", "es": "/images/og-image-es.jpg", "fr": "/images/og-image-fr.jpg", "en": "/images/og-image-en.jpg"}
+        for lang, host in hosts.items():
+            j = self._create("1985-03-20", lang)
+            token = j["invite_url"].rsplit("/", 1)[1]
+            page = self.c.get("/i/" + token, base_url="http://" + host).get_data(as_text=True)
+            self.assertIn('class="brand"', page)
+            self.assertIn("PALJA", page)
+            self.assertIn("inv-brand", page)
+            self.assertIn("inv-profile", page)      # 무료 프로필 버튼 링크(src 태그)
+            self.assertIn("cta_profile", page)
+            self.assertIn('og:image" content="https://%s%s"' % (host, imgs[lang]), page)
+            self.assertIn('og:site_name', page)
+            self.assertNotIn("1985", page)
+
+    def test_open_beacon_counts_real_opens_only(self):
+        import orders_store
+        orders_store.reset_for_tests()
+        j = self._create("1985-03-20", "de")
+        token = j["invite_url"].rsplit("/", 1)[1]
+        count = lambda: sum(r["n"] for r in orders_store.events_stats(3) if r["ev"].startswith("invite_open"))
+        self.c.get("/i/" + token)                       # 링크를 가져가기만 한 것(미리보기 봇 등)은 세지 않는다
+        self.assertEqual(count(), 0)
+        self.assertEqual(self.c.post("/i/" + token + "/open").status_code, 204)
+        self.assertEqual(count(), 1)
+        self.assertEqual(self.c.post("/i/" + token + "/open", headers={"X-Palja-Test": "1"}).status_code, 204)
+        self.assertEqual(count(), 1)                    # 운영자 점검 요청은 세지 않는다
+        self.assertEqual(self.c.post("/i/" + "x" * 30 + "/open").status_code, 404)
 
     def test_match_returns_cards_without_birthdates(self):
         inv = self._create("1988-08-08", "es")
@@ -166,7 +197,7 @@ if __name__ == "__main__":
 
     def test_card_code_roundtrip(self):
         code = invite_page._card_code(4, "earth", 11, "wood", "tension", 3, 12)
-        self.assertEqual(code, "42b0229")
+        self.assertEqual(code, "42b0239")  # 개수는 0~9로 제한되어 12 -> 9
         p = invite_page._parse_card(code)
         self.assertEqual((p["a_animal"], p["b_animal"], p["rel"], p["c"], p["f"]), (4, 11, "tension", 3, 9))
 
@@ -183,3 +214,7 @@ def test_invite_js_has_landing_and_pair_strings_for_all_languages():
     for key in ("land:", "pairHint:", "pairBtn:", "need:"):
         assert js.count(key) == 4, key
     assert "mountLanding" in js and "mountPair" in js
+
+
+if __name__ == "__main__":
+    unittest.main()
