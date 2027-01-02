@@ -5,28 +5,28 @@
     de: { title: 'Neugierig, wie ihr zusammenpasst?', btn: 'Mit Freund:in vergleichen',
       consent: 'Wer den Link öffnet, sieht dein Tierzeichen und dein Element – nicht dein Geburtsdatum.',
       wait: 'Einen Moment …', err: 'Es ist ein Fehler aufgetreten. Bitte versuche es später erneut.',
-      invite: 'Dein Einladungslink', share: 'Teilen', copy: 'Link kopieren', copied: 'Kopiert',
+      invite: 'Dein Einladungslink', share: 'Teilen', threads: 'Auf Threads teilen', copy: 'Link kopieren', copied: 'Kopiert',
       own: 'Deine Ergebnisseite – nur für dich. Speichere diesen Link: Die Ergebnisse deiner Freunde erscheinen dort (30 Tage gültig).', open: 'Ergebnisseite öffnen',
       land: 'Sieh dein kostenloses Ergebnis und vergleiche es mit einem Freund: Geteilt werden nur Tierzeichen und Element, nie dein Geburtsdatum.',
       pairHint: 'Das Geburtsdatum der anderen Person fehlt? Lade sie per Link ein – du siehst ihr Datum nicht, sie nicht deins.', pairBtn: 'Einladungslink erstellen (kostenlos)', need: 'Bitte trage zuerst dein Geburtsdatum ein.' },
     es: { title: '¿Curiosidad por saber cómo encajáis?', btn: 'Comparar con un amigo',
       consent: 'Quien abra el enlace verá tu animal y tu elemento, no tu fecha de nacimiento.',
       wait: 'Un momento …', err: 'Se produjo un error. Inténtalo de nuevo más tarde.',
-      invite: 'Tu enlace de invitación', share: 'Compartir', copy: 'Copiar enlace', copied: 'Copiado',
+      invite: 'Tu enlace de invitación', share: 'Compartir', threads: 'Compartir en Threads', copy: 'Copiar enlace', copied: 'Copiado',
       own: 'Tu página de resultados, solo para ti. Guarda este enlace: allí aparecerán los resultados de tus amigos (válido 30 días).', open: 'Abrir resultados',
       land: 'Mira tu resultado gratis y compáralo con un amigo: solo se comparte tu animal y tu elemento, nunca tu fecha de nacimiento.',
       pairHint: '¿No tienes la fecha de la otra persona? Invítala con un enlace: tú no verás su fecha y ella no verá la tuya.', pairBtn: 'Crear enlace de invitación (gratis)', need: 'Escribe primero tu fecha de nacimiento.' },
     fr: { title: 'Curieux·se de savoir comment vous vous accordez ?', btn: 'Comparer avec un·e ami·e',
       consent: 'Toute personne qui ouvre le lien voit votre animal et votre élément, pas votre date de naissance.',
       wait: 'Un instant …', err: 'Une erreur est survenue. Réessayez plus tard.',
-      invite: "Votre lien d'invitation", share: 'Partager', copy: 'Copier le lien', copied: 'Copié',
+      invite: "Votre lien d'invitation", share: 'Partager', threads: 'Partager sur Threads', copy: 'Copier le lien', copied: 'Copié',
       own: 'Votre page de résultats, rien que pour vous. Gardez ce lien : les résultats de vos amis y apparaîtront (valable 30 jours).', open: 'Ouvrir les résultats',
       land: 'Découvrez votre résultat gratuit et comparez-le avec un·e ami·e : seuls votre animal et votre élément sont partagés, jamais votre date de naissance.',
       pairHint: "Vous n'avez pas la date de naissance de l'autre personne ? Invitez-la par lien : vous ne verrez pas sa date, et elle ne verra pas la vôtre.", pairBtn: "Créer un lien d'invitation (gratuit)", need: 'Saisissez d\'abord votre date de naissance.' },
     en: { title: 'Curious how you two match?', btn: 'Compare with a friend',
       consent: 'Anyone who opens the link sees your animal and element, not your birth date.',
       wait: 'One moment …', err: 'Something went wrong. Please try again later.',
-      invite: 'Your invite link', share: 'Share', copy: 'Copy link', copied: 'Copied',
+      invite: 'Your invite link', share: 'Share', threads: 'Share on Threads', copy: 'Copy link', copied: 'Copied',
       own: 'Your results page, just for you. Keep this link: your friends\u2019 results will appear there (valid for 30 days).', open: 'Open results page',
       land: 'See your free result and compare it with a friend: only your animal and element are shared, never your birth date.',
       pairHint: "Don't have the other person's birth date? Invite them with a link: you won't see theirs and they won't see yours.", pairBtn: 'Create invite link (free)', need: 'Please enter your birth date first.' }
@@ -61,6 +61,11 @@
       sh.addEventListener('click', function () { navigator.share({ text: r.share_text, url: r.invite_url }).catch(function () {}); });
       row.appendChild(sh);
     }
+    var th = mk('a', BTN + 'text-decoration:none;display:inline-block;', T.threads);
+    th.href = 'https://www.threads.com/intent/post?text=' + encodeURIComponent(r.share_text + ' ' + r.invite_url);
+    th.target = '_blank'; th.rel = 'noopener';
+    th.addEventListener('click', function () { if (window.paljaEv) window.paljaEv('inv_share_threads'); });
+    row.appendChild(th);
     var cp = mk('button', BTN, T.copy);
     cp.type = 'button';
     cp.addEventListener('click', function () {

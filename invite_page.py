@@ -402,7 +402,7 @@ def friend_page(token):
 <div id="res" style="display:none"></div>""" % (e(t["brand_href"], quote=True), e(t["tagline"]), e(who), e(t["intro"]), e(t["date"]), e(t["go"]), e(t["consent"]))
     cfg = {"token": token, "lang": lang, "t": {k: t[k] for k in ("you", "friend", "pattern", "again", "year", "pair", "pair_href",
                                                              "year_href", "wait", "err", "cta_profile", "profile_href")}, "x": _X[lang]}
-    script = ('<script>window.PALJA_INV=%s;</script><script src="/assets/theme/invite.js?v=6"></script>'
+    script = ('<script>window.PALJA_INV=%s;</script><script src="/assets/theme/invite.js?v=7"></script>'
               '<script>(function(){var C=window.PALJA_INV,f=document.getElementById("f"),err=document.getElementById("e"),'
               'res=document.getElementById("res"),go=document.getElementById("go"),bd="";'
               'function say(m){err.textContent=m;err.style.display=m?"block":"none"}'
