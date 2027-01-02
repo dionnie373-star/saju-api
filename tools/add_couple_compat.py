@@ -204,7 +204,7 @@ for lang, c in P.items():
         if t2 != t:
             f.write_text(t2, encoding="utf-8")
     sp = ROOT / "sitemap.xml"; st = sp.read_text(encoding="utf-8")
-    if URL[lang] not in st:
+    if lang == "de" and URL[lang] not in st:   # ES/FR/EN serve their own sitemaps; no cross-domain URLs here
         st = st.replace("</urlset>", f'  <url>\n    <loc>{URL[lang]}</loc>\n    <changefreq>monthly</changefreq>\n    <priority>0.7</priority>\n  </url>\n</urlset>')
         sp.write_text(st, encoding="utf-8")
     print("wrote", out.relative_to(ROOT))
